@@ -2,6 +2,10 @@ import { Component, h, Prop, State, Host } from '@stencil/core';
 import { OpenDirection } from '../menu/menu.types';
 import { Help } from '../help/help.types';
 import { Link } from '../../global/shared-types/link.types';
+import { Languages } from '../date-picker/date.types';
+import translate from '../../global/translations';
+
+const DEFAULT_TRIGGER = '?';
 
 /**
  * A good design is self-explanatory! However, sometimes concepts are
@@ -21,6 +25,7 @@ import { Link } from '../../global/shared-types/link.types';
  *
  * @exampleComponent limel-example-help-basic
  * @exampleComponent limel-example-read-more
+ * @exampleComponent limel-example-help-accessible-label
  * @exampleComponent limel-example-open-direction
  * @exampleComponent limel-example-placement
  */
@@ -31,6 +36,22 @@ import { Link } from '../../global/shared-types/link.types';
 })
 export class HelpComponent implements Help {
     /**
+     * {@inheritdoc Help.accessibleLabel}
+     */
+    @Prop()
+    public accessibleLabel?: string;
+
+    /**
+     * Defines the language for translations.
+     * Will translate the translatable strings on the component, for example
+     * the name of the trigger that `accessibleLabel` is a part of.
+     * Defaults to the language of the page.
+     */
+    @Prop()
+    public language: Languages =
+        (document.documentElement.lang as Languages) || 'en';
+
+    /**
      * {@inheritdoc Help.value}
      */
     @Prop()
@@ -40,7 +61,7 @@ export class HelpComponent implements Help {
      * {@inheritdoc Help.trigger}
      */
     @Prop()
-    public trigger: string = '?';
+    public trigger: string = DEFAULT_TRIGGER;
 
     /**
      * {@inheritdoc Help.readMoreLink}
@@ -68,6 +89,7 @@ export class HelpComponent implements Help {
                     <button
                         slot="trigger"
                         type="button"
+                        aria-label={this.getTriggerLabel()}
                         onClick={this.openPopover}
                         class={{
                             'is-open': this.isOpen,
@@ -82,6 +104,23 @@ export class HelpComponent implements Help {
                 </limel-popover>
             </Host>
         );
+    }
+
+    private getTriggerLabel() {
+        const hasCustomTrigger =
+            !!this.trigger && this.trigger !== DEFAULT_TRIGGER;
+
+        if (!this.accessibleLabel) {
+            return hasCustomTrigger
+                ? undefined
+                : translate.get('help.label', this.language);
+        }
+
+        const label = translate.get('help.about', this.language, {
+            label: this.accessibleLabel,
+        });
+
+        return hasCustomTrigger ? `${this.trigger}: ${label}` : label;
     }
 
     private openPopover = (event: MouseEvent) => {

@@ -26,6 +26,11 @@ const markdown = `
 })
 export class HelpExample {
     public render() {
-        return <limel-help value={markdown} />;
+        return (
+            <limel-help
+                accessibleLabel="the importance of contextual help"
+                value={markdown}
+            />
+        );
     }
 }

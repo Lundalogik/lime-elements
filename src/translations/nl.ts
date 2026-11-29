@@ -160,6 +160,8 @@ Je kunt afbeeldingen geblokkeerd houden (de e-mail kan er onvolledig uitzien) of
     'pagination.page-range': '{ first }–{ last }',
     'pagination.go': 'Ga',
     'dock.show-labels': 'Toon labels van navigatieknoppen',
+    'help.label': 'Help',
+    'help.about': 'Help over { label }',
     'suggestions.available':
         'Suggesties beschikbaar: { count }. Druk op de pijl omlaag om ernaartoe te gaan.',
 };

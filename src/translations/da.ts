@@ -159,6 +159,8 @@ Du kan fortsætte med at blokere billeder (e-mailen kan se ufuldstændig ud) ell
     'pagination.page-range': '{ first }–{ last }',
     'pagination.go': 'Gå',
     'dock.show-labels': 'Vis etiketter på navigationsknapper',
+    'help.label': 'Hjælp',
+    'help.about': 'Hjælp om { label }',
     'suggestions.available':
         'Forslag tilgængelige: { count }. Tryk på pil ned for at gå til dem.',
 };

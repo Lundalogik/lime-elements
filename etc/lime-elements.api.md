@@ -556,6 +556,8 @@ export namespace Components {
         "supportingText"?: string;
     }
     export interface LimelHelp {
+        "accessibleLabel"?: string;
+        "language": Languages;
         "openDirection": OpenDirection;
         "readMoreLink"?: Link;
         "trigger": string;
@@ -1375,6 +1377,7 @@ export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 // @public
 export interface Help {
+    accessibleLabel?: string;
     openDirection: OpenDirection;
     readMoreLink?: Link;
     trigger: string;
@@ -2796,6 +2799,8 @@ export namespace JSX {
     }
 
     export interface LimelHelp {
+        "accessibleLabel"?: string;
+        "language"?: Languages;
         "openDirection"?: OpenDirection;
         "readMoreLink"?: Link;
         "trigger"?: string;
@@ -2804,6 +2809,10 @@ export namespace JSX {
 
     // (undocumented)
     export interface LimelHelpAttributes {
+        // (undocumented)
+        "accessibleLabel": string;
+        // (undocumented)
+        "language": Languages;
         // (undocumented)
         "openDirection": OpenDirection;
         // (undocumented)

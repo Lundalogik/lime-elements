@@ -9,6 +9,17 @@ import { Link } from '../../global/shared-types/link.types';
  */
 export interface Help {
     /**
+     * What the help is about, for example the title of the field that the
+     * help belongs to. A screen reader reads the trigger as "Help about"
+     * followed by this text, in the language of the component.
+     *
+     * This is not the whole name of the trigger, unlike `accessibleLabel`
+     * in other components. Without it, the trigger is named "Help", or by
+     * its own text when a custom `trigger` is set.
+     */
+    accessibleLabel?: string;
+
+    /**
      * Decides the popover's location in relation to the trigger.
      */
     openDirection: OpenDirection;

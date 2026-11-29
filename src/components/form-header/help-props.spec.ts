@@ -15,12 +15,14 @@ test('keeps the properties that limel-help has', () => {
             trigger: 'Tip',
             openDirection: 'top',
             readMoreLink: readMoreLink,
+            accessibleLabel: 'Work number',
         })
     ).toEqual({
         value: 'Use the work number',
         trigger: 'Tip',
         openDirection: 'top',
         readMoreLink: readMoreLink,
+        accessibleLabel: 'Work number',
     });
 });
 

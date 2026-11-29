@@ -32,11 +32,19 @@ export class HelpPlacementExample {
                 <h4>Better layout</h4>
                 <ul>
                     <li>
-                        <limel-help value={helpAutoUpdates} class="pull-left" />
+                        <limel-help
+                            accessibleLabel="Automatic updates"
+                            value={helpAutoUpdates}
+                            class="pull-left"
+                        />
                         <limel-checkbox label="Automatic updates" />
                     </li>
                     <li>
-                        <limel-help value={helpBetaUpdates} class="pull-left" />
+                        <limel-help
+                            accessibleLabel="Beta updates"
+                            value={helpBetaUpdates}
+                            class="pull-left"
+                        />
                         <limel-checkbox label="Beta updates" />
                     </li>
                     <li>
@@ -48,11 +56,17 @@ export class HelpPlacementExample {
                 <ul>
                     <li>
                         <limel-checkbox label="Automatic updates" />
-                        <limel-help value={helpAutoUpdates} />
+                        <limel-help
+                            accessibleLabel="Automatic updates"
+                            value={helpAutoUpdates}
+                        />
                     </li>
                     <li>
                         <limel-checkbox label="Beta updates" />
-                        <limel-help value={helpBetaUpdates} />
+                        <limel-help
+                            accessibleLabel="Beta updates"
+                            value={helpBetaUpdates}
+                        />
                     </li>
                     <li>
                         <limel-checkbox label="Notify after update" />

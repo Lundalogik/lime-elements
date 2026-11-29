@@ -158,6 +158,8 @@ Voit pitää kuvat estettyinä (sähköposti voi näyttää puutteelliselta) tai
     'pagination.page-range': '{ first }–{ last }',
     'pagination.go': 'Siirry',
     'dock.show-labels': 'Näytä siirtymispainikkeiden nimikkeet',
+    'help.label': 'Ohje',
+    'help.about': 'Ohje aiheesta { label }',
     'suggestions.available':
         'Ehdotuksia saatavilla: { count }. Siirry niihin painamalla nuolta alas.',
 };

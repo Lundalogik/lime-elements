@@ -2,6 +2,7 @@ import { pick } from 'lodash-es';
 import { Help } from '../help/help.types';
 
 const HELP_PROPERTIES = [
+    'accessibleLabel',
     'openDirection',
     'readMoreLink',
     'trigger',

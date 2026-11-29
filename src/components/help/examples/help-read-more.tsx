@@ -19,6 +19,12 @@ import { helpAndDocumentation, link } from './help-and-documentation';
 })
 export class HelpReadMoreExample {
     public render() {
-        return <limel-help value={helpAndDocumentation} readMoreLink={link} />;
+        return (
+            <limel-help
+                accessibleLabel="help and documentation"
+                value={helpAndDocumentation}
+                readMoreLink={link}
+            />
+        );
     }
 }

@@ -11,6 +11,7 @@ export class HelpOpenDirectionExample {
     public render() {
         return (
             <limel-help
+                accessibleLabel="the open direction"
                 openDirection="right"
                 value="This popover is opened on the right side of the trigger."
             />
