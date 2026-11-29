@@ -20,6 +20,8 @@ import {
     dynamicSchemaUpdated,
     helpSchema,
     arrayHelpSchema,
+    collapsibleHelpSchema,
+    untitledHelpSchema,
     arrayOfObjectsHelpSchema,
     gridLayoutSchema,
     collapsibleSchema,
@@ -985,6 +987,54 @@ test('renders help icons when schema has lime.help', async () => {
 
     const help = formContent.querySelector('limel-help');
     expect(help).toBeTruthy();
+});
+
+test('says that the help of a field is about the title of the field', async () => {
+    const { formContent } = await renderForm({
+        schema: helpSchema,
+    });
+
+    expect(formContent.querySelector('limel-help').accessibleLabel).toBe(
+        'Name'
+    );
+});
+
+test('says that the help of a collapsible section is about its title', async () => {
+    const { formContent } = await renderForm({
+        schema: collapsibleHelpSchema,
+    });
+
+    expect(formContent.querySelector('limel-help').accessibleLabel).toBe(
+        'Details'
+    );
+});
+
+test('says that the help of a field without a title is about the name the form shows for it', async () => {
+    const { formContent } = await renderForm({
+        schema: untitledHelpSchema,
+    });
+
+    const helps = formContent.querySelectorAll('limel-help');
+    expect(helps[0].accessibleLabel).toBe('nickname');
+});
+
+test('says that the help of a collapsible section without a title is about the name the form shows for it', async () => {
+    const { formContent } = await renderForm({
+        schema: untitledHelpSchema,
+    });
+
+    const helps = formContent.querySelectorAll('limel-help');
+    expect(helps[1].accessibleLabel).toBe('details');
+});
+
+test('says that the help of a custom component is about its title', async () => {
+    const { formContent } = await renderForm({
+        schema: customComponentWithHelpSchema,
+    });
+
+    expect(formContent.querySelector('limel-help').accessibleLabel).toBe(
+        'Enabled'
+    );
 });
 
 test('renders help on an array of simple items when the schema has lime.help', async () => {

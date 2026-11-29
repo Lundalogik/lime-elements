@@ -50,11 +50,17 @@ export class LimeElementsWidgetAdapter extends React.Component<WidgetAdapterProp
             return '';
         }
 
-        const { schema, label, hideLabel } = this.props.widgetProps;
+        const { hideLabel } = this.props.widgetProps;
 
         if (hideLabel) {
             return '';
         }
+
+        return this.getFieldTitle();
+    }
+
+    private getFieldTitle() {
+        const { schema, label } = this.props.widgetProps;
 
         return label || schema.title;
     }
@@ -115,7 +121,11 @@ export class LimeElementsWidgetAdapter extends React.Component<WidgetAdapterProp
                 onChange: this.handleChange,
                 onBlur: this.handleBlur,
             }),
-            getHelpComponent(this.props.widgetProps.schema)
+            getHelpComponent(
+                this.props.widgetProps.schema,
+                undefined,
+                this.getFieldTitle()
+            )
         );
     }
 

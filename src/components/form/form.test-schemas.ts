@@ -224,6 +224,43 @@ export const helpSchema: FormSchema = {
     },
 };
 
+export const collapsibleHelpSchema: FormSchema = {
+    type: 'object',
+    properties: {
+        details: {
+            type: 'object',
+            title: 'Details',
+            properties: {
+                info: { type: 'string', title: 'Info' },
+            },
+            lime: {
+                collapsible: true,
+                help: 'More about the details',
+            },
+        },
+    },
+};
+
+export const untitledHelpSchema: FormSchema = {
+    type: 'object',
+    properties: {
+        nickname: {
+            type: 'string',
+            lime: { help: 'What others call you' },
+        },
+        details: {
+            type: 'object',
+            properties: {
+                info: { type: 'string', title: 'Info' },
+            },
+            lime: {
+                collapsible: true,
+                help: 'More about the details',
+            },
+        },
+    },
+};
+
 export const arrayHelpSchema: FormSchema = {
     type: 'object',
     properties: {

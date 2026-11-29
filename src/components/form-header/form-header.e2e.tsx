@@ -55,6 +55,25 @@ test('gives the properties of a help object to the help', async () => {
     expect(help.trigger).toBe('Tip');
 });
 
+test('says that the help is about the heading', async () => {
+    const { root } = await render(
+        <limel-form-header heading="Contact" help="Use the work number" />
+    );
+
+    expect(root.querySelector('limel-help').accessibleLabel).toBe('Contact');
+});
+
+test('lets the help say what it is about itself', async () => {
+    const { root } = await render(
+        <limel-form-header
+            heading="Contact"
+            help={{ value: 'Use the work number', accessibleLabel: 'Phone' }}
+        />
+    );
+
+    expect(root.querySelector('limel-help').accessibleLabel).toBe('Phone');
+});
+
 test('does not set keys of a help object that the help has no property for', async () => {
     const { root } = await render(
         <limel-form-header

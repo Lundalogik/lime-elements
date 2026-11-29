@@ -58,9 +58,11 @@ function renderCollapsibleField(
     headingLevel: HeadingLevel
 ) {
     const defaultOpen = !isCollapsed(props.schema);
-    const helpElement = getHelpComponent(props.schema as FormSchema, {
-        slot: 'header',
-    });
+    const helpElement = getHelpComponent(
+        props.schema as FormSchema,
+        { slot: 'header' },
+        props.title
+    );
     const revealErrors = props.registry.formContext?.revealErrors === true;
     const invalid = revealErrors && hasNestedErrors(props.errorSchema);
 
