@@ -80,7 +80,12 @@ export class FormHeader {
             return;
         }
 
-        return <limel-help {...getHelpProps(this.help)} />;
+        return (
+            <limel-help
+                accessibleLabel={this.heading}
+                {...getHelpProps(this.help)}
+            />
+        );
     }
 
     private renderDescription() {
