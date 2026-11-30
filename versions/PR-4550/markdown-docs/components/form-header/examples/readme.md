@@ -4,11 +4,28 @@
 
 ## Overview
 
-Heading level
-The `headingLevel` decides which of the heading elements, from `h1` to
-`h6`, draws the heading. `limel-form` sets it by how deep a section is, so
-that a screen reader announces the sections, and the sections inside them,
-at the right level.
+Help
+A string is used as the `value` of the help. To change anything else of
+the help, such as the "Read more" link, give an object with the properties
+of [limel-help](#/component/limel-help/).
+
+:::note
+**Why the form places the help, and this component does not**
+
+Inside `limel-form`, the help is put in the top left corner of its field,
+half a gap above and to the left of it. This component does not do that
+itself, so outside a form the help sits under the heading, as in these
+examples. This is on purpose:
+
+1. The form also places the help of fields that this component does not
+   draw. That rule has to stay in the form, and a second one here would put
+   the same thing in two places.
+2. The distance comes from the gap variables of the form (`--form-row-gap`
+   and `--form-column-gap`). This component does not have them.
+3. A title that the form draws above a custom component
+   ([#4449](https://github.com/Lundalogik/lime-elements/issues/4449)) is
+   also inside a field, so the rule of the form already reaches it.
+:::
 
 ## Dependencies
 
@@ -19,7 +36,7 @@ at the right level.
 ### Graph
 ```mermaid
 graph TD;
-  limel-example-form-header-heading-level --> limel-form-header
+  limel-example-form-header-help --> limel-form-header
   limel-form-header --> limel-help
   limel-form-header --> limel-markdown
   limel-help --> limel-popover
@@ -27,7 +44,7 @@ graph TD;
   limel-popover --> limel-portal
   limel-popover --> limel-popover-surface
   limel-help-content --> limel-markdown
-  style limel-example-form-header-heading-level fill:#f9f,stroke:#333,stroke-width:4px
+  style limel-example-form-header-help fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------
