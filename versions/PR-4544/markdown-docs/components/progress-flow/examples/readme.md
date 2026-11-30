@@ -4,13 +4,11 @@
 
 ## Overview
 
-Example with off-progress steps
+Example with secondary text
 
-Naturally, the Progress Flow component is used to visualize a continuous linear
-process. But sometimes such processes can be abrupted, despite the level of progress.
-
-Abruptions can be excluded and displayed separately (not as a part of the flow)
-using the `isOffProgress` property.
+A `secondaryText` can be used to add further information to steps.
+This could be for instance a timestamp of when a step was activated by the user
+or an explainatory text.
 
 ## Dependencies
 
@@ -21,10 +19,10 @@ using the `isOffProgress` property.
 ### Graph
 ```mermaid
 graph TD;
-  limel-example-progress-flow-off-progress-steps --> limel-progress-flow
+  limel-example-progress-flow-secondary-text --> limel-progress-flow
   limel-progress-flow --> limel-progress-flow-item
   limel-progress-flow-item --> limel-icon
-  style limel-example-progress-flow-off-progress-steps fill:#f9f,stroke:#333,stroke-width:4px
+  style limel-example-progress-flow-secondary-text fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------
