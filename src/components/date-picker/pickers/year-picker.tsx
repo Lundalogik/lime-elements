@@ -108,6 +108,10 @@ export class YearPicker extends Picker {
     }
 
     protected redrawSelection() {
+        if (!this.flatpickr) {
+            return;
+        }
+
         const selected = this.flatpickr.selectedDates[0];
         if (selected) {
             this.showYear(selected.getFullYear());
