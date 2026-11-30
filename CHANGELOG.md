@@ -1,3 +1,10 @@
+## [40.32.0](https://github.com/Lundalogik/lime-elements/compare/v40.31.0...v40.32.0) (2026-11-30)
+
+### Features
+
+
+* **help:** announce the popup when the help opens ([49f2b60](https://github.com/Lundalogik/lime-elements/commit/49f2b607b2ca60c4d906798fe9408772b662992e))
+
 ## [40.31.0](https://github.com/Lundalogik/lime-elements/compare/v40.30.0...v40.31.0) (2026-11-30)
 
 ### Features
