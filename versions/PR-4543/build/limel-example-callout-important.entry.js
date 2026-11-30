@@ -1,0 +1,1 @@
+import{r as t,h as e}from"./index-D3SUrFhp.js";const r=class{constructor(e){t(this,e)}render(){return e("limel-callout",{key:"131bd75bd96991cb1425b323e02caa2e458ca82d",type:"important"},"You should read this.")}};export{r as limel_example_callout_important}
