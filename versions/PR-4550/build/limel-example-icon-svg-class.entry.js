@@ -1,0 +1,1 @@
+import{r as s,h as e}from"./index-H8qBlKKp.js";const a=class{constructor(e){s(this,e)}render(){return e("limel-icon",{key:"1ad83ae4f20f1c01844977d5c9eba5c850dbf304",name:"ok",svgClass:"my-custom-state"})}};export{a as limel_example_icon_svg_class}

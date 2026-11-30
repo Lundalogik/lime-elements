@@ -1,0 +1,1 @@
+import{r as e,h as r}from"./index-H8qBlKKp.js";const t=class{constructor(r){e(this,r)}render(){return r("limel-helper-line",{key:"1a6b6e993e61a627992a9570e353045628745981",length:10,maxLength:20,helperTextId:"tf-helper-text"})}};export{t as limel_example_helper_line_character_counter}

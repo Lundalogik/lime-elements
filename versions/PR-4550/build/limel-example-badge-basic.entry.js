@@ -1,0 +1,1 @@
+import{r as a,h as e}from"./index-H8qBlKKp.js";const r=class{constructor(e){a(this,e)}render(){return e("limel-badge",{key:"3c80b6a6b4d6eccad9c6dba9621baad19d5a8f30"})}};r.style=":host(limel-example-badge-basic){--badge-background-color:rgb(var(--color-red-default))}";export{r as limel_example_badge_basic}
