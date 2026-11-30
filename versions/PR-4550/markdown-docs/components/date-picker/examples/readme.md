@@ -4,7 +4,7 @@
 
 ## Overview
 
-year
+week
 
 ## Dependencies
 
@@ -16,8 +16,8 @@ year
 ### Graph
 ```mermaid
 graph TD;
-  limel-example-date-picker-year --> limel-date-picker
-  limel-example-date-picker-year --> limel-example-value
+  limel-example-date-picker-week --> limel-date-picker
+  limel-example-date-picker-week --> limel-example-value
   limel-date-picker --> limel-input-field
   limel-date-picker --> limel-portal
   limel-date-picker --> limel-flatpickr-adapter
@@ -27,7 +27,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
-  style limel-example-date-picker-year fill:#f9f,stroke:#333,stroke-width:4px
+  style limel-example-date-picker-week fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------
