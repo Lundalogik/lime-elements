@@ -17,6 +17,13 @@ export type Config = {
     defaultLocale?: string;
 
     /**
+     * The language to use for the text of components, for example tooltips
+     * and screen reader labels, when a component has no `language` of its
+     * own. Falls back to the `lang` of the page, and then to English.
+     */
+    defaultLanguage?: string;
+
+    /**
      * Whitelisted html elements for `limel-markdown`.
      *
      * Any custom element added here will not be sanitized and thus rendered.
@@ -33,6 +40,7 @@ export type Config = {
 class ConfigClass implements Config {
     public iconPath = '';
     public defaultLocale = navigator.language;
+    public defaultLanguage?: string;
     public markdownWhitelist?: CustomElementDefinition[];
     public featureSwitches: any = getFeatureSwitches(localStorage);
 }

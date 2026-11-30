@@ -1068,6 +1068,7 @@ export namespace Components {
 export type Config = {
     iconPath?: string;
     defaultLocale?: string;
+    defaultLanguage?: string;
     markdownWhitelist?: CustomElementDefinition[];
     featureSwitches?: Record<string, boolean>;
 };
