@@ -80,6 +80,10 @@ export class MonthPicker extends Picker {
     }
 
     protected redrawSelection() {
+        if (!this.flatpickr) {
+            return;
+        }
+
         this.selectMonth(
             this.flatpickr.selectedDates,
             this.flatpickr.input.value,

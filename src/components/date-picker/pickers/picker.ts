@@ -14,6 +14,18 @@ import { getPrimarySubtag, getSupportedLocale } from '../../../util/language';
 
 const ARIA_DATE_FORMAT = 'F j, Y';
 
+export type FocusableControl =
+    'month' | 'year' | 'hour' | 'minute' | 'second' | 'amPM';
+
+const FOCUSABLE_CONTROLS: FocusableControl[] = [
+    'month',
+    'year',
+    'hour',
+    'minute',
+    'second',
+    'amPM',
+];
+
 export abstract class Picker {
     private formatter = (date: Date) =>
         moment(date).locale(this.getMomentLang()).format(this.dateFormat);
@@ -88,6 +100,42 @@ export abstract class Picker {
      */
     protected redrawSelection(): void {
         // The default day grid is redrawn by Flatpickr itself.
+    }
+
+    public getFocusedControl(
+        root: DocumentOrShadowRoot
+    ): FocusableControl | undefined {
+        const focused = root.activeElement;
+        if (!focused) {
+            return undefined;
+        }
+
+        return FOCUSABLE_CONTROLS.find(
+            (control) => this.getControl(control) === focused
+        );
+    }
+
+    public focusControl(control: FocusableControl): boolean {
+        const element = this.getControl(control);
+        element?.focus();
+
+        return !!element;
+    }
+
+    private getControl(control: FocusableControl): HTMLElement | undefined {
+        const instance = this.flatpickr;
+        if (!instance) {
+            return undefined;
+        }
+
+        return {
+            month: instance.monthsDropdownContainer,
+            year: instance.currentYearElement,
+            hour: instance.hourElement,
+            minute: instance.minuteElement,
+            second: instance.secondElement,
+            amPM: instance.amPM,
+        }[control];
     }
 
     // Flatpickr only does this on key presses in the input it is bound to.

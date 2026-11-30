@@ -81,6 +81,10 @@ export class QuarterPicker extends Picker {
     }
 
     protected redrawSelection() {
+        if (!this.flatpickr) {
+            return;
+        }
+
         this.selectQuarter(
             this.flatpickr.selectedDates,
             this.flatpickr.input.value,

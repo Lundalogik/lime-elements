@@ -214,6 +214,7 @@ export class DatePicker {
 
     // So a consumer that doesn't echo the value back gets no repeated `change`.
     private committedText: string | undefined;
+    private parsingLanguage: string;
 
     private useNative: boolean;
     private nativeType: InputType;
@@ -249,12 +250,24 @@ export class DatePicker {
 
     public componentWillLoad() {
         this.useNative = !this.readonly && (isIOSDevice() || isAndroidDevice());
+        this.parsingLanguage = resolveLanguage(this.language);
 
         this.updateInternalFormatAndType();
     }
 
     public componentWillUpdate() {
         this.updateInternalFormatAndType();
+        this.resetTypedTextWhenLanguageChanged();
+    }
+
+    private resetTypedTextWhenLanguageChanged() {
+        const language = resolveLanguage(this.language);
+        if (language === this.parsingLanguage) {
+            return;
+        }
+
+        this.parsingLanguage = language;
+        this.resetTypedText();
     }
 
     public disconnectedCallback() {
@@ -291,12 +304,8 @@ export class DatePicker {
         return this.dateFormatterFor(resolveLanguage(this.language));
     }
 
-    @Watch('language')
-    protected watchLanguage() {
-        this.resetTypedText();
-    }
-
     public render() {
+        const language = resolveLanguage(this.language) as Languages;
         const inputProps: any = {
             onAction: this.clearValue,
         };
@@ -359,7 +368,7 @@ export class DatePicker {
             >
                 <limel-flatpickr-adapter
                     format={this.internalFormat}
-                    language={this.language}
+                    language={language}
                     type={this.type}
                     value={this.value}
                     previewValue={this.previewValue}

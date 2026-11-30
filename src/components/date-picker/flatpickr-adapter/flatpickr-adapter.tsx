@@ -13,13 +13,15 @@ import translate from '../../../global/translations';
 import { DatePicker as DateOnlyPicker } from '../pickers/date-picker';
 import { DatetimePicker } from '../pickers/datetime-picker';
 import { MonthPicker } from '../pickers/month-picker';
-import { Picker } from '../pickers/picker';
+import { FocusableControl, Picker } from '../pickers/picker';
 import { QuarterPicker } from '../pickers/quarter-picker';
 import { TimePicker } from '../pickers/time-picker';
 import { WeekPicker } from '../pickers/week-picker';
 import { YearPicker } from '../pickers/year-picker';
 import { DeferredDestroy } from './deferred-destroy';
 import { resolveLanguage } from '../../../util/language';
+
+type CalendarFocus = { control?: FocusableControl };
 
 /**
  * This component is internal and only supposed to be used by
@@ -87,6 +89,8 @@ export class DatePickerCalendar {
     public change: EventEmitter<Date>;
 
     private picker: Picker;
+    private pickerLanguage: string;
+    private calendarFocusToRestore?: CalendarFocus;
     private flatPickrCreated: boolean = false;
     private deferredDestroy = new DeferredDestroy();
 
@@ -94,72 +98,75 @@ export class DatePickerCalendar {
     private proxyInput: HTMLInputElement;
 
     public componentWillLoad() {
-        const language = resolveLanguage(this.language);
+        this.pickerLanguage = resolveLanguage(this.language);
+        this.picker = this.createPicker(this.pickerLanguage);
+    }
 
+    public componentWillUpdate() {
+        const language = resolveLanguage(this.language);
+        if (language === this.pickerLanguage) {
+            return;
+        }
+
+        this.calendarFocusToRestore = this.getCalendarFocus();
+        this.picker.destroy();
+        this.flatPickrCreated = false;
+        this.pickerLanguage = language;
+        this.picker = this.createPicker(language);
+    }
+
+    private getCalendarFocus(): CalendarFocus | undefined {
+        const root = this.container?.getRootNode() as ShadowRoot | undefined;
+        const focused = root?.activeElement;
+        if (!focused || !this.container.contains(focused)) {
+            return undefined;
+        }
+
+        return { control: this.picker.getFocusedControl(root) };
+    }
+
+    private createPicker(language: string): Picker {
         switch (this.type) {
             case 'date': {
-                this.picker = new DateOnlyPicker(
-                    language,
-                    this.change,
-                    this.format
-                );
-                break;
+                return new DateOnlyPicker(language, this.change, this.format);
             }
 
             case 'time': {
-                this.picker = new TimePicker(
-                    language,
-                    this.change,
-                    this.format
-                );
-                break;
+                return new TimePicker(language, this.change, this.format);
             }
 
             case 'week': {
-                this.picker = new WeekPicker(
-                    language,
-                    this.change,
-                    this.format
-                );
-                break;
+                return new WeekPicker(language, this.change, this.format);
             }
 
             case 'month': {
-                this.picker = new MonthPicker(
+                return new MonthPicker(
                     language,
                     this.change,
                     translate,
                     this.format
                 );
-                break;
             }
 
             case 'quarter': {
-                this.picker = new QuarterPicker(
+                return new QuarterPicker(
                     language,
                     this.change,
                     translate,
                     this.format
                 );
-                break;
             }
             case 'year': {
-                this.picker = new YearPicker(
+                return new YearPicker(
                     language,
                     this.change,
                     translate,
                     this.format
                 );
-                break;
             }
 
             default: {
-                this.picker = new DatetimePicker(
-                    language,
-                    this.change,
-                    this.format
-                );
-                break;
+                return new DatetimePicker(language, this.change, this.format);
             }
         }
     }
@@ -177,9 +184,24 @@ export class DatePickerCalendar {
     public componentDidUpdate() {
         if (!this.flatPickrCreated) {
             this.createFlatpickr();
+            this.restoreCalendarFocus();
         } else if (!this.isOpen) {
             this.picker.setValue(this.value);
         }
+    }
+
+    private restoreCalendarFocus() {
+        const focus = this.calendarFocusToRestore;
+        this.calendarFocusToRestore = undefined;
+        if (!focus || !this.flatPickrCreated) {
+            return;
+        }
+
+        if (focus.control && this.picker.focusControl(focus.control)) {
+            return;
+        }
+
+        this.picker.focusDay();
     }
 
     private createFlatpickr() {
@@ -247,7 +269,7 @@ export class DatePickerCalendar {
                     style={{
                         '--today-label': `"${translate.get(
                             'date-picker.today',
-                            this.language
+                            resolveLanguage(this.language)
                         )}"`,
                     }}
                 />
