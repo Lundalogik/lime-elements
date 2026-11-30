@@ -1,3 +1,11 @@
+## [40.31.0](https://github.com/Lundalogik/lime-elements/compare/v40.30.0...v40.31.0) (2026-11-30)
+
+### Features
+
+
+* **form:** say what the help of a field is about ([82c5b4e](https://github.com/Lundalogik/lime-elements/commit/82c5b4e870c176c3620b37561bbce6b484e1316e))
+* **help:** add accessibleLabel to say what the help is about ([393415b](https://github.com/Lundalogik/lime-elements/commit/393415bba5d6753bbfb4aa458902228a803c5a7e))
+
 ## [40.30.0](https://github.com/Lundalogik/lime-elements/compare/v40.29.0...v40.30.0) (2026-11-26)
 
 ### Features
