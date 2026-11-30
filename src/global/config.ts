@@ -1,4 +1,6 @@
+import { forceUpdate, getRenderingRef } from '@stencil/core';
 import { CustomElementDefinition } from './shared-types/custom-element.types';
+import { LanguageReaders } from './language-readers';
 
 /**
  * Configuration options for limel-config.
@@ -40,9 +42,34 @@ export type Config = {
 class ConfigClass implements Config {
     public iconPath = '';
     public defaultLocale = navigator.language;
-    public defaultLanguage?: string;
     public markdownWhitelist?: CustomElementDefinition[];
     public featureSwitches: any = getFeatureSwitches(localStorage);
+    declare public defaultLanguage?: string;
+
+    constructor() {
+        const readers = new LanguageReaders((component) =>
+            forceUpdate(component)
+        );
+        let language: string | undefined;
+
+        Object.defineProperty(this, 'defaultLanguage', {
+            enumerable: true,
+            configurable: true,
+            get: () => {
+                readers.remember(getRenderingRef());
+
+                return language;
+            },
+            set: (value: string | undefined) => {
+                if (value === language) {
+                    return;
+                }
+
+                language = value;
+                readers.renderAll();
+            },
+        });
+    }
 }
 
 function getFeatureSwitches(storage: Storage) {
