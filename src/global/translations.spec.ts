@@ -1,3 +1,4 @@
+import { globalConfig } from './config';
 import translate from './translations';
 import da from '../translations/da';
 import de from '../translations/de';
@@ -12,6 +13,18 @@ describe('translations', () => {
     describe('get', () => {
         it('returns the English translation by default', () => {
             expect(translate.get('clear-value')).toBe('Clear value');
+        });
+
+        it('uses the default language when no language is requested', () => {
+            globalConfig.defaultLanguage = 'sv';
+
+            try {
+                expect(translate.get('value-not-set')).toBe(
+                    'Värde inte angivet'
+                );
+            } finally {
+                globalConfig.defaultLanguage = undefined;
+            }
         });
 
         it('returns the translation for the requested language', () => {

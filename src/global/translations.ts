@@ -1,4 +1,5 @@
-import { getPrimarySubtag } from '../util/language';
+import { Languages } from '../components/date-picker/date.types';
+import { getPrimarySubtag, resolveLanguage } from '../util/language';
 import da from '../translations/da';
 import de from '../translations/de';
 import en from '../translations/en';
@@ -8,7 +9,7 @@ import nl from '../translations/nl';
 import no from '../translations/no';
 import sv from '../translations/sv';
 
-const allTranslations = {
+const allTranslations: Record<Languages, Record<string, string>> = {
     da: da,
     de: de,
     en: en,
@@ -23,8 +24,10 @@ const allTranslations = {
 const REGEX = /\{\s*(\w+)\s*\}/g;
 
 export class Translations {
-    public get(key: string, language = 'en', params?: object): string {
-        const languageTranslations = this.getTranslationsFor(language);
+    public get(key: string, language?: string, params?: object): string {
+        const languageTranslations = this.getTranslationsFor(
+            resolveLanguage(language)
+        );
 
         // Fall back per key as well: a mapped language whose file is missing
         // this one key would otherwise render the key itself as UI text.
