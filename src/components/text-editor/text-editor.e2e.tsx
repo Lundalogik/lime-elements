@@ -524,6 +524,75 @@ describe('limel-text-editor', () => {
             });
             expect(bulletItem().text).toBe('Punktlista');
         });
+
+        async function renderEditor(props: { language?: 'sv' }) {
+            const { root, waitForChanges } = await render(
+                <limel-text-editor {...props} value="hej" />
+            );
+            await waitForChanges();
+            const adapter = getAdapter(root);
+            const actionBar = await vi.waitFor(() => {
+                const bar = adapter.shadowRoot.querySelector(
+                    'limel-action-bar'
+                ) as any;
+                expect(bar).toBeTruthy();
+
+                return bar;
+            });
+            const bulletText = () =>
+                actionBar.actions.find(
+                    (item: any) => item.value === 'bullet_list'
+                ).text;
+
+            return { root, bulletText, actionBar };
+        }
+
+        test('the toolbar is disabled when the editor is disabled after it rendered', async () => {
+            const { root, actionBar } = await renderEditor({});
+            const bulletItem = () =>
+                actionBar.actions.find(
+                    (item: any) => item.value === 'bullet_list'
+                );
+
+            root.disabled = true;
+
+            await vi.waitFor(() => {
+                expect(bulletItem().disabled).toBe(true);
+            });
+        });
+
+        test('the labels change when the language changes after it rendered', async () => {
+            const { root, bulletText } = await renderEditor({});
+            expect(bulletText()).toBe('Bulleted list');
+
+            root.language = 'sv';
+
+            await vi.waitFor(() => {
+                expect(bulletText()).toBe('Punktlista');
+            });
+        });
+
+        test('the labels change when the default language changes after it rendered', async () => {
+            const setDefaultLanguage = async (defaultLanguage?: string) => {
+                const config = document.createElement('limel-config');
+                config.config = { defaultLanguage };
+                document.body.append(config);
+                await config.componentOnReady();
+                config.remove();
+            };
+            const { bulletText } = await renderEditor({});
+            expect(bulletText()).toBe('Bulleted list');
+
+            try {
+                await setDefaultLanguage('sv');
+
+                await vi.waitFor(() => {
+                    expect(bulletText()).toBe('Punktlista');
+                });
+            } finally {
+                await setDefaultLanguage();
+            }
+        });
     });
 
     describe('caret position on focus', () => {
