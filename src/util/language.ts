@@ -92,7 +92,9 @@ function isUsableDefault(language: unknown): language is string {
  * English. A default that is not one of `SUPPORTED_LANGUAGES`, such as a page
  * in Spanish, or that `Intl` cannot read, such as "sv-", is skipped, because
  * nothing here is written in it. Read it when rendering, because the default
- * may be set after the component was created.
+ * may be set after the component was created: a component that reads it while
+ * it renders is rendered again when `limel-config` changes the default, and one
+ * that reads it anywhere else is not.
  *
  * Examples:
  *  - ("de", with a page in Swedish) => "de"

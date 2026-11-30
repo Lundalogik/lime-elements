@@ -12,7 +12,11 @@ import { Languages } from '../../date-picker/date.types';
 import translate from '../../../global/translations';
 import { ENTER } from '../../../util/keycodes';
 import { pageFromInput } from '../pagination.util';
-import { getSupportedLocale, resolveLanguage } from '../../../util/language';
+import {
+    getSupportedLocale,
+    rememberPerLanguage,
+    resolveLanguage,
+} from '../../../util/language';
 
 const FIRST_PAGE = 1;
 const FALLBACK_LANGUAGE = 'en';
@@ -83,15 +87,12 @@ export class PaginationJump {
 
     private shouldFocusField = false;
 
-    private numberFormat?: Intl.NumberFormat;
+    private readonly numberFormatFor = rememberPerLanguage((language) =>
+        this.createNumberFormat(language)
+    );
 
     public componentWillLoad() {
         this.handleOpenChange();
-    }
-
-    @Watch('language')
-    protected handleLanguageChange() {
-        this.numberFormat = undefined;
     }
 
     /**
@@ -236,19 +237,20 @@ export class PaginationJump {
      * @returns the number in the current language
      */
     private formatNumber(value: number): string {
-        this.numberFormat ??= this.createNumberFormat();
-
-        return this.numberFormat.format(value);
+        return this.numberFormatFor(resolveLanguage(this.language)).format(
+            value
+        );
     }
 
     /**
      * The pagination hands down the language it settled on, so this only has
      * to survive being handed one directly, as the example page does.
      *
+     * @param language - the language to write numbers in
      * @returns a formatter, in that language where it can be used
      */
-    private createNumberFormat(): Intl.NumberFormat {
-        const locale = getSupportedLocale(resolveLanguage(this.language));
+    private createNumberFormat(language: string): Intl.NumberFormat {
+        const locale = getSupportedLocale(language);
 
         return new Intl.NumberFormat(locale ?? FALLBACK_LANGUAGE);
     }
