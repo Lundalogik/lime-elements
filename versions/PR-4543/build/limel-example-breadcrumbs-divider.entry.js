@@ -1,1 +1,0 @@
-import{r as e,h as t}from"./index-D3SUrFhp.js";const r=class{constructor(t){e(this,t),this.items=[{text:"root"},{text:"src"},{text:"components"},{text:"my-component"}]}render(){return t("limel-breadcrumbs",{key:"18ffbe90b31d787de55c477ceb8e4a2fce4904ed",items:this.items,divider:"/"})}};export{r as limel_example_breadcrumbs_divider}
