@@ -10,7 +10,7 @@ import 'moment/locale/nl';
 import 'moment/locale/sv';
 import moment from 'moment/moment';
 import { isAndroidDevice, isIOSDevice } from '../../../util/device';
-import { getPrimarySubtag } from '../../../util/language';
+import { getPrimarySubtag, getSupportedLocale } from '../../../util/language';
 
 const ARIA_DATE_FORMAT = 'F j, Y';
 
@@ -166,9 +166,10 @@ export abstract class Picker {
     }
 
     private get formatDate() {
-        const longDateFormat = new Intl.DateTimeFormat(this.language, {
-            dateStyle: 'long',
-        });
+        const longDateFormat = new Intl.DateTimeFormat(
+            getSupportedLocale(this.language) ?? 'en',
+            { dateStyle: 'long' }
+        );
 
         return (date: Date | null, format: string): string => {
             if (!date) {

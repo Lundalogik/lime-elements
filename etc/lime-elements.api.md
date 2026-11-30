@@ -187,7 +187,7 @@ export namespace Components {
         "actions": Array<ActionBarItem | ListSeparator>;
         // @deprecated (undocumented)
         "collapsible": boolean;
-        "language": Languages;
+        "language"?: Languages;
         "layout"?: 'fullWidth' | 'floating';
         "openDirection": OpenDirection;
     }
@@ -206,7 +206,7 @@ export namespace Components {
     export interface LimelAiAvatar {
         // @deprecated (undocumented)
         "isThinking": boolean;
-        "language": Languages;
+        "language"?: Languages;
         "mode": AiAvatarMode;
         "variant": AiAvatarVariant;
     }
@@ -240,7 +240,7 @@ export namespace Components {
     export interface LimelCallout {
         "heading"?: string;
         "icon"?: string;
-        "language": Languages;
+        "language"?: Languages;
         "type"?: CalloutType;
     }
     export interface LimelCard {
@@ -267,7 +267,7 @@ export namespace Components {
         "displayItemText": boolean;
         "displayItemValue": boolean;
         "items"?: ChartItem[];
-        "language": Languages;
+        "language"?: Languages;
         "loading": boolean;
         "maxValue"?: number;
         "orientation"?: 'landscape' | 'portrait';
@@ -295,7 +295,7 @@ export namespace Components {
         "image"?: Image_2;
         "initials"?: InitialsName;
         "invalid": boolean;
-        "language": Languages;
+        "language"?: Languages;
         "link"?: Omit<Link, 'text'>;
         "loading"?: boolean;
         "menuItems"?: Array<MenuItem | ListSeparator>;
@@ -320,7 +320,7 @@ export namespace Components {
         "inputType": 'search' | 'text';
         "invalid": boolean;
         "label": string;
-        "language": Languages;
+        "language"?: Languages;
         "leadingIcon": IconName;
         "maxItems": number;
         "readonly": boolean;
@@ -380,7 +380,7 @@ export namespace Components {
         "icon"?: IconName | Icon;
         "invalid": boolean;
         "isOpen": boolean;
-        "language": Languages;
+        "language"?: Languages;
     }
     export interface LimelColorPicker {
         "disabled": boolean;
@@ -420,7 +420,7 @@ export namespace Components {
         "helperText": string;
         "invalid": boolean;
         "label": string;
-        "language": Languages;
+        "language"?: Languages;
         "placeholder": string;
         "readonly": boolean;
         "required": boolean;
@@ -440,7 +440,7 @@ export namespace Components {
         "dockFooterItems"?: DockItem[];
         "dockItems": DockItem[];
         "expanded"?: boolean;
-        "language": Languages;
+        "language"?: Languages;
         "mobileBreakPoint"?: number;
     }
     // @internal (undocumented)
@@ -452,7 +452,7 @@ export namespace Components {
     // @internal
     export interface LimelDragHandle {
         "dragDirection": 'vertical' | 'horizontal';
-        "language": Languages;
+        "language"?: Languages;
         "tooltipOpenDirection": OpenDirection;
     }
     export interface LimelDynamicLabel {
@@ -465,7 +465,7 @@ export namespace Components {
         "allowRemoteImages"?: boolean;
         "email"?: Email;
         "fallbackUrl"?: string;
-        "language": Languages;
+        "language"?: Languages;
     }
     export interface LimelFile {
         "accept": string;
@@ -473,7 +473,7 @@ export namespace Components {
         "helperText": string;
         "invalid": boolean;
         "label": string;
-        "language": Languages;
+        "language"?: Languages;
         "loading": boolean;
         "readonly": boolean;
         "required": boolean;
@@ -502,7 +502,7 @@ export namespace Components {
         "allowOpenInNewTab"?: boolean;
         "alt"?: string;
         "filename"?: string;
-        "language": Languages;
+        "language"?: Languages;
         "officeViewer": OfficeViewer;
         "url": string;
     }
@@ -512,7 +512,7 @@ export namespace Components {
         "format": string;
         "inputElement": HTMLElement;
         "isOpen": boolean;
-        "language": Languages;
+        "language"?: Languages;
         "previewValue"?: Date;
         "type": DateType;
         "value": Date;
@@ -557,7 +557,7 @@ export namespace Components {
     }
     export interface LimelHelp {
         "accessibleLabel"?: string;
-        "language": Languages;
+        "language"?: Languages;
         "openDirection": OpenDirection;
         "readMoreLink"?: Link;
         "trigger": string;
@@ -626,7 +626,7 @@ export namespace Components {
         "helperText": string;
         "invalid": boolean;
         "label": string;
-        "language": Languages;
+        "language"?: Languages;
         "leadingIcon": IconName;
         "locale": string;
         "max": number;
@@ -648,7 +648,7 @@ export namespace Components {
     export interface LimelLinearProgress {
         "accessibleLabel"?: string;
         "indeterminate": boolean;
-        "language": Languages;
+        "language"?: Languages;
         "value": number;
     }
     // (undocumented)
@@ -669,7 +669,7 @@ export namespace Components {
         "iconSize": IconSize;
         "image"?: ListItem['image'];
         "initials"?: ListItem['initials'];
-        "language": Languages;
+        "language"?: Languages;
         "primaryComponent"?: ListItem['primaryComponent'];
         "secondaryText"?: string;
         "selected": boolean;
@@ -733,7 +733,7 @@ export namespace Components {
         "hotkey"?: string;
         "href"?: string;
         "label"?: string;
-        "language": Languages;
+        "language"?: Languages;
         "type": NavigationButtonType;
     }
     // @internal
@@ -751,7 +751,7 @@ export namespace Components {
     }
     // @beta
     export interface LimelPagination {
-        "language": Languages;
+        "language"?: Languages;
         "loading": boolean;
         "page": number;
         "pageSize": number;
@@ -759,7 +759,7 @@ export namespace Components {
     }
     // @internal
     export interface LimelPaginationJump {
-        "language": Languages;
+        "language"?: Languages;
         "loading": boolean;
         "open": boolean;
         "page": number;
@@ -778,7 +778,7 @@ export namespace Components {
         "helperText": string;
         "invalid": boolean;
         "label": string;
-        "language": Languages;
+        "language"?: Languages;
         "leadingIcon": IconName;
         "multiple": boolean;
         "readonly": boolean;
@@ -819,7 +819,7 @@ export namespace Components {
         "imageFit": 'cover' | 'contain';
         "invalid": boolean;
         "label": string;
-        "language": Languages;
+        "language"?: Languages;
         "loading": boolean;
         "readonly": boolean;
         "required": boolean;
@@ -859,7 +859,7 @@ export namespace Components {
         // @alpha
         "inlineImages"?: InlineImages;
         "invalid"?: boolean;
-        "language": Languages;
+        "language"?: Languages;
         "required"?: boolean;
         // Warning: (ae-extra-release-tag) The doc comment should not contain more than one release tag
         //
@@ -886,7 +886,7 @@ export namespace Components {
     }
     // @internal
     export interface LimelResizeHandle {
-        "language": Languages;
+        "language"?: Languages;
         "location": 'left' | 'right' | 'top' | 'bottom';
         "max"?: number;
         "min"?: number;
@@ -923,7 +923,7 @@ export namespace Components {
         "closeOnEscape": boolean;
         "fullScreen": boolean;
         "label"?: string;
-        "language": Languages;
+        "language"?: Languages;
         "stack": SidePanelEntry[];
     }
     // (undocumented)
@@ -934,7 +934,7 @@ export namespace Components {
         "helperText": string;
         "invalid": boolean;
         "label": string;
-        "language": Languages;
+        "language"?: Languages;
         "readonly": boolean;
         "required": boolean;
         "step": number;
@@ -946,7 +946,7 @@ export namespace Components {
     export interface LimelSnackbar {
         "actionText": string;
         "dismissible": boolean;
-        "language": Languages;
+        "language"?: Languages;
         "message": string;
         // @deprecated
         "multiline": boolean;
@@ -990,7 +990,7 @@ export namespace Components {
         "columns": Column[];
         "data": object[];
         "emptyMessage": string;
-        "language": Languages;
+        "language"?: Languages;
         "layout": Layout;
         "loading": boolean;
         "mode": 'local' | 'remote';
@@ -1028,7 +1028,7 @@ export namespace Components {
         "inlineImages"?: InlineImages;
         "invalid"?: boolean;
         "label"?: string;
-        "language": Languages;
+        "language"?: Languages;
         "placeholder"?: string;
         "readonly"?: boolean;
         "required"?: boolean;
@@ -1044,7 +1044,7 @@ export namespace Components {
     // @beta
     export interface LimelTextEditorLinkMenu {
         "isOpen": boolean;
-        "language": Languages;
+        "language"?: Languages;
         "link": EditorTextLink;
     }
     export interface LimelTooltip {

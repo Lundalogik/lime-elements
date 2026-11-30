@@ -12,6 +12,7 @@ import { Languages } from '../../date-picker/date.types';
 import translate from '../../../global/translations';
 import { ENTER } from '../../../util/keycodes';
 import { pageFromInput } from '../pagination.util';
+import { getSupportedLocale, resolveLanguage } from '../../../util/language';
 
 const FIRST_PAGE = 1;
 const FALLBACK_LANGUAGE = 'en';
@@ -61,9 +62,12 @@ export class PaginationJump {
 
     /**
      * The language used for the labels and for the way numbers are written.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Asks for the page that was typed, already brought within the set.
@@ -244,11 +248,9 @@ export class PaginationJump {
      * @returns a formatter, in that language where it can be used
      */
     private createNumberFormat(): Intl.NumberFormat {
-        try {
-            return new Intl.NumberFormat(this.language);
-        } catch {
-            return new Intl.NumberFormat(FALLBACK_LANGUAGE);
-        }
+        const locale = getSupportedLocale(resolveLanguage(this.language));
+
+        return new Intl.NumberFormat(locale ?? FALLBACK_LANGUAGE);
     }
 
     private readonly translate = (key: string, params?: object): string => {

@@ -49,11 +49,11 @@ export class HelpComponent implements Help {
      * Defines the language for translations.
      * Will translate the translatable strings on the component, for example
      * the name of the trigger that `accessibleLabel` is a part of.
-     * Defaults to the language of the page.
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages =
-        (document.documentElement.lang as Languages) || 'en';
+    public language?: Languages;
 
     /**
      * {@inheritdoc Help.value}

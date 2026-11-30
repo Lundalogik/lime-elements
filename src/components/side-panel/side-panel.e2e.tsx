@@ -317,6 +317,15 @@ test('limel-side-panel: shows a button for each action, labeled with its label',
     ).toEqual(['Expand', 'Open in a new tab']);
 });
 
+test('limel-side-panel: gives its actions the language that is set', async () => {
+    await renderPanel({
+        language: 'en',
+        actions: [{ type: 'expand' }],
+    });
+
+    expect(getActionButtons().map((button) => button.language)).toEqual(['en']);
+});
+
 test('limel-side-panel: shows a navigation button of the type of each action', async () => {
     await renderPanel({
         actions: [

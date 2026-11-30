@@ -115,9 +115,12 @@ export class Picker {
      * Defines the language for translations. Affects the labels
      * rendered by the picker itself, such as the "Results matching"
      * header shown above the suggestion list while the user is typing.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * True if the control requires a value

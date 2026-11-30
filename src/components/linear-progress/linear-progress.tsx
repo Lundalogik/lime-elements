@@ -22,9 +22,12 @@ export class LinearProgress {
     /**
      * Defines the language for translations.
      * Will translate the translatable strings on the components.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * The value of the progress bar. Should be between `0` and `1`.

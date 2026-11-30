@@ -149,9 +149,12 @@ export class AiAvatar {
 
     /**
      * Defines the language for translations.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = document.documentElement.lang as Languages;
+    public language?: Languages;
 
     public render() {
         // Bridge the deprecated `isThinking` prop to `mode="thinking"` during

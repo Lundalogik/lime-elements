@@ -74,9 +74,12 @@ export class ResizeHandle {
 
     /**
      * Defines the language for translations.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * The size of the element, in pixels: the width when `location` is `left`

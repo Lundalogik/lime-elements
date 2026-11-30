@@ -110,9 +110,12 @@ export class Snackbar {
 
     /**
      * Defines the language for translations.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages = 'en';
+    public language?: Languages;
 
     @Element()
     private readonly host: HTMLLimelSnackbarElement;

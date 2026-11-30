@@ -90,9 +90,12 @@ export class Dock {
      * The language used for the label of the button that expands and shrinks
      * the dock. The labels of the dock items are always the ones you give
      * them.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Fired when a dock item has been selected from the dock.

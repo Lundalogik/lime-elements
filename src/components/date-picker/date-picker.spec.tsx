@@ -406,3 +406,47 @@ describe('limel-date-picker typed input', () => {
         expect(asLocalDateString(details[0])).toBe('2026-1-24');
     });
 });
+
+async function setDefaultLanguage(defaultLanguage?: string) {
+    const { waitForChanges } = await render(
+        <limel-config config={{ defaultLanguage }} />
+    );
+    await waitForChanges();
+}
+
+describe('limel-date-picker without a language', () => {
+    afterEach(async () => {
+        await setDefaultLanguage();
+        document.documentElement.lang = '';
+    });
+
+    async function shownDate() {
+        const { root, waitForChanges } = await render(
+            <limel-date-picker type="date" value={new Date(2026, 0, 24)} />
+        );
+        await waitForChanges();
+
+        return root.shadowRoot.querySelector('limel-input-field').value;
+    }
+
+    it('writes the date the way the default language does', async () => {
+        await setDefaultLanguage('sv');
+
+        expect(await shownDate()).toBe('2026-01-24');
+    });
+
+    it('writes the date the way the language of the page does', async () => {
+        document.documentElement.lang = 'sv';
+
+        expect(await shownDate()).toBe('2026-01-24');
+    });
+
+    it.each(['es', 'en_US'])(
+        'writes the date in English when the page is in %s',
+        async (lang) => {
+            document.documentElement.lang = lang;
+
+            expect(await shownDate()).toBe('01/24/2026');
+        }
+    );
+});

@@ -77,11 +77,13 @@ describe('limel-text-editor', () => {
         expect((adapter as any).contentType).toBe('markdown');
     });
 
-    test('language attribute is set to en', async () => {
-        const { root } = await createComponent();
+    test('passes its language on to the adapter', async () => {
+        const { root, waitForChanges } = await createComponent();
+        root.language = 'sv';
+        await waitForChanges();
         const adapter = getAdapter(root);
         expect(adapter).not.toBeNull();
-        expect(adapter.getAttribute('language')).toBe('en');
+        expect(adapter.getAttribute('language')).toBe('sv');
     });
 
     test('html content type is passed to adapter', async () => {

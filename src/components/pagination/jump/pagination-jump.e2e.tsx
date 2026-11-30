@@ -202,5 +202,36 @@ describe('limel-pagination-jump', () => {
 
             expect(field(root).placeholder).toBe('1–492');
         });
+
+        describe('when it is given none', () => {
+            const setDefaultLanguage = async (defaultLanguage?: string) => {
+                const { waitForChanges } = await render(
+                    <limel-config config={{ defaultLanguage }} />
+                );
+                await waitForChanges();
+            };
+
+            afterEach(async () => {
+                await setDefaultLanguage();
+                document.documentElement.lang = '';
+            });
+
+            test('writes numbers the way the default language does', async () => {
+                await setDefaultLanguage('sv');
+                const { root } = await setup({ pageCount: 9840 });
+
+                expect(field(root).placeholder).toBe('1–9\u{A0}840');
+            });
+
+            test.each(['es', 'zz-ZZ'])(
+                'writes numbers in English when the page is in %s',
+                async (lang) => {
+                    document.documentElement.lang = lang;
+                    const { root } = await setup({ pageCount: 9840 });
+
+                    expect(field(root).placeholder).toBe('1–9,840');
+                }
+            );
+        });
     });
 });

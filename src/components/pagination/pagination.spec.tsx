@@ -2,6 +2,13 @@ import { render, h } from '@stencil/vitest';
 import { vi } from 'vitest';
 import { GoToPageEvent } from './pagination.types';
 
+async function setDefaultLanguage(defaultLanguage?: string) {
+    const { waitForChanges } = await render(
+        <limel-config config={{ defaultLanguage }} />
+    );
+    await waitForChanges();
+}
+
 describe('limel-pagination', () => {
     let rendered: { unmount: () => void } | undefined;
 
@@ -624,6 +631,22 @@ describe('limel-pagination', () => {
             // A non-breaking space, which is what Swedish groups with. It
             // looks exactly like a plain one, hence the escape.
             expect(pageButton(root, 9840).textContent).toBe('9\u{A0}840');
+        });
+
+        it('writes numbers the way the default language does', async () => {
+            await setDefaultLanguage('sv');
+
+            try {
+                const { root } = await setup({
+                    page: 1,
+                    pageSize: 1,
+                    totalItems: 9840,
+                });
+
+                expect(pageButton(root, 9840).textContent).toBe('9\u{A0}840');
+            } finally {
+                await setDefaultLanguage();
+            }
         });
 
         it('still renders when the language cannot be used', async () => {
