@@ -7,7 +7,7 @@ import { Component, h, Host } from '@stencil/core';
  * hears only "Help" for each of them, unless the help says what it is about.
  * Set `accessibleLabel` to what the help is about, for example the label of
  * the field that the help is next to. The trigger is then named
- * "Help about" followed by this text.
+ * "Help about" followed by this text, and so is the popup that opens.
  *
  * :::note
  * The help in a `limel-form` gets the title of its field, section or list

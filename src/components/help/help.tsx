@@ -23,6 +23,10 @@ const DEFAULT_TRIGGER = '?';
  * of an app more effortlessly, minimizes the learning curve,
  * transforming complex features into accessible opportunities for exploration.
  *
+ * When the help opens, its popup is a dialog that takes the focus, so that
+ * a screen reader announces it. Esc, or a click outside, closes it and
+ * gives the focus back to the trigger.
+ *
  * @exampleComponent limel-example-help-basic
  * @exampleComponent limel-example-read-more
  * @exampleComponent limel-example-help-accessible-label
@@ -85,6 +89,8 @@ export class HelpComponent implements Help {
                     open={this.isOpen}
                     onClose={this.onPopoverClose}
                     openDirection={this.openDirection}
+                    popupRole="dialog"
+                    accessibleLabel={this.getNameWithoutTriggerText()}
                 >
                     <button
                         slot="trigger"
@@ -106,21 +112,27 @@ export class HelpComponent implements Help {
         );
     }
 
+    private getNameWithoutTriggerText() {
+        if (!this.accessibleLabel) {
+            return translate.get('help.label', this.language);
+        }
+
+        return translate.get('help.about', this.language, {
+            label: this.accessibleLabel,
+        });
+    }
+
     private getTriggerLabel() {
         const hasCustomTrigger =
             !!this.trigger && this.trigger !== DEFAULT_TRIGGER;
 
-        if (!this.accessibleLabel) {
-            return hasCustomTrigger
-                ? undefined
-                : translate.get('help.label', this.language);
+        if (!hasCustomTrigger) {
+            return this.getNameWithoutTriggerText();
         }
 
-        const label = translate.get('help.about', this.language, {
-            label: this.accessibleLabel,
-        });
-
-        return hasCustomTrigger ? `${this.trigger}: ${label}` : label;
+        return this.accessibleLabel
+            ? `${this.trigger}: ${this.getNameWithoutTriggerText()}`
+            : undefined;
     }
 
     private openPopover = (event: MouseEvent) => {
