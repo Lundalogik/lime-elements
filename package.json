@@ -67,7 +67,7 @@
     "@types/codemirror": "^5.60.17",
     "@types/html-escaper": "^3.0.4",
     "@types/lodash-es": "^4.17.12",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/tabulator-tables": "^6.3.6",
     "@vitest/browser-playwright": "^4.1.12",
