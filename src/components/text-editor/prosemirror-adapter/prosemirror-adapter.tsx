@@ -25,6 +25,7 @@ import translate from '../../../global/translations';
 import { createRandomString } from '../../../util/random-string';
 import { isItem } from '../../action-bar/is-item';
 import { cloneDeep, debounce } from 'lodash-es';
+import { resolveLanguage } from '../../../util/language';
 import { Languages } from '../../date-picker/date.types';
 import { CustomElementDefinition } from '../../../global/shared-types/custom-element.types';
 import {
@@ -49,6 +50,8 @@ import {
 } from '../utils/metadata-utils';
 
 const DEBOUNCE_TIMEOUT = 300;
+
+type ToolbarItem = ActionBarItem<EditorMenuTypes> | ListSeparator;
 
 /**
  * The ProseMirror adapter offers a rich text editing experience with markdown support.
@@ -177,9 +180,14 @@ export class ProsemirrorAdapter {
     private view: EditorView;
 
     @State()
-    private actionBarItems: Array<
-        ActionBarItem<EditorMenuTypes> | ListSeparator
-    > = [];
+    private actionBarItems: ToolbarItem[] = [];
+
+    private toolbarCache?: {
+        source: ToolbarItem[];
+        language: string;
+        disabled: boolean;
+        items: ToolbarItem[];
+    };
 
     @State()
     private link: EditorTextLink = { href: 'https://' };
@@ -436,14 +444,33 @@ export class ProsemirrorAdapter {
         );
     }
 
-    private getToolbarItems() {
-        if (!this.disabled) {
-            return this.actionBarItems;
+    private getToolbarItems(): ToolbarItem[] {
+        const language = resolveLanguage(this.language);
+        const cached = this.toolbarCache;
+        if (
+            cached?.source === this.actionBarItems &&
+            cached.language === language &&
+            cached.disabled === this.disabled
+        ) {
+            return cached.items;
         }
 
-        return this.actionBarItems.map((item) =>
-            isItem(item) ? { ...item, disabled: true } : item
+        const translated = this.actionBarItems.map((item) =>
+            this.getTranslatedItem(item, language)
         );
+        const items = this.disabled
+            ? translated.map((item) =>
+                  isItem(item) ? { ...item, disabled: true } : item
+              )
+            : translated;
+        this.toolbarCache = {
+            source: this.actionBarItems,
+            language,
+            disabled: this.disabled,
+            items,
+        };
+
+        return items;
     }
 
     renderLinkMenu() {
@@ -515,24 +542,22 @@ export class ProsemirrorAdapter {
     }
 
     private getActionBarItems = () => {
-        this.actionBarItems = getTextEditorMenuItems().map(
-            this.getTranslatedItem
-        );
+        this.actionBarItems = getTextEditorMenuItems();
     };
 
-    private getTranslatedItem = (item) => {
+    private getTranslatedItem(item: ToolbarItem, language: string) {
         const newItem = cloneDeep(item);
 
-        if (isItem(item)) {
-            const translationId = menuTranslationIDs[item.value];
+        if (isItem(newItem)) {
+            const translationId = menuTranslationIDs[newItem.value];
 
             if (translationId) {
-                newItem.text = translate.get(translationId, this.language);
+                newItem.text = translate.get(translationId, language);
             }
         }
 
         return newItem;
-    };
+    }
 
     private async initializeTextEditor() {
         this.schema = this.initializeSchema();
@@ -662,20 +687,18 @@ export class ProsemirrorAdapter {
         activeTypes: Record<EditorMenuTypes, boolean>,
         allowedTypes: Record<EditorMenuTypes, boolean>
     ) => {
-        this.actionBarItems = getTextEditorMenuItems()
-            .map(this.getTranslatedItem)
-            .map((item) => {
-                if (isItem(item)) {
-                    return {
-                        ...item,
-                        selected: activeTypes[item.value],
-                        // eslint-disable-next-line unicorn/no-computed-property-existence-check -- reads a boolean value, not key existence
-                        disabled: !allowedTypes[item.value],
-                    };
-                }
+        this.actionBarItems = getTextEditorMenuItems().map((item) => {
+            if (isItem(item)) {
+                return {
+                    ...item,
+                    selected: activeTypes[item.value],
+                    // eslint-disable-next-line unicorn/no-computed-property-existence-check -- reads a boolean value, not key existence
+                    disabled: !allowedTypes[item.value],
+                };
+            }
 
-                return item;
-            });
+            return item;
+        });
     };
 
     private async updateView(content: string) {
