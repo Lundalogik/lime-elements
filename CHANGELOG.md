@@ -1,3 +1,15 @@
+## [40.34.0](https://github.com/Lundalogik/lime-elements/compare/v40.33.0...v40.34.0) (2026-11-30)
+
+### Features
+
+
+* **config:** render components again when defaultLanguage changes ([a6b48c2](https://github.com/Lundalogik/lime-elements/commit/a6b48c20385605faf568db991d3a095b308ce2a9))
+### Bug Fixes
+
+
+* **date-picker:** rebuild the calendar when the language changes ([7f3929f](https://github.com/Lundalogik/lime-elements/commit/7f3929fea488746b754f6b972623d4913fce5a96))
+* **text-editor:** translate the toolbar when the language changes ([f025bd4](https://github.com/Lundalogik/lime-elements/commit/f025bd4673b0f3ef853e90ac73cb5cc227c2d4d9))
+
 ## [40.33.0](https://github.com/Lundalogik/lime-elements/compare/v40.32.0...v40.33.0) (2026-11-30)
 
 ### Features
