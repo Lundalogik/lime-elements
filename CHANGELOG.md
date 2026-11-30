@@ -1,3 +1,11 @@
+## [40.33.0](https://github.com/Lundalogik/lime-elements/compare/v40.32.0...v40.33.0) (2026-11-30)
+
+### Features
+
+
+* **config:** add defaultLanguage to limel-config ([f1ef287](https://github.com/Lundalogik/lime-elements/commit/f1ef28730f67988ff842c42ef044fe0324a68ac8))
+* let components follow the default language ([bc8faee](https://github.com/Lundalogik/lime-elements/commit/bc8faee84e41ee381c205b62150b2946edc780f4))
+
 ## [40.32.0](https://github.com/Lundalogik/lime-elements/compare/v40.31.0...v40.32.0) (2026-11-30)
 
 ### Features
