@@ -78,6 +78,7 @@ import {
     ThemeReader,
     watchTheme,
 } from './theme';
+import { resolveLanguage } from '../../util/language';
 
 const orientations: NavigationOrientation[] = ['horizontal', 'vertical'];
 
@@ -153,9 +154,12 @@ export class Chart {
     /**
      * Defines the language for translations, and for the way values are
      * written, such as `1 234,5` in Swedish.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Helps users of assistive technologies to understand
@@ -402,11 +406,12 @@ export class Chart {
     }
 
     private getLanguageWarning(): string | undefined {
-        if (canWriteIn(this.language)) {
+        const language = resolveLanguage(this.language);
+        if (canWriteIn(language)) {
             return;
         }
 
-        return `limel-chart: \`language\` must be one that this browser can write values in, such as \`sv\`, but was ${JSON.stringify(this.language)}. Writing the values in English instead.`;
+        return `limel-chart: \`language\` must be one that this browser can write values in, such as \`sv\`, but was ${JSON.stringify(language)}. Writing the values in English instead.`;
     }
 
     private getCurrencyWarning(): string | undefined {
@@ -498,7 +503,7 @@ export class Chart {
     private get valueStyle(): ValueStyle {
         return {
             type: this.chartType,
-            language: this.language,
+            language: resolveLanguage(this.language),
             valueFormat: this.valueFormat,
             currency: this.currency,
         };

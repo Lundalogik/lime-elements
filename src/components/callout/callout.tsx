@@ -61,9 +61,12 @@ export class Callout {
     /**
      * Defines the language for translations.
      * Will translate the default headings for supported languages.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages = 'en';
+    public language?: Languages;
 
     public render() {
         return (

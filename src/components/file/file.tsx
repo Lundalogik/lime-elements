@@ -149,9 +149,12 @@ export class File {
 
     /**
      * Defines the localisation for translations.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Dispatched when a file is selected/deselected

@@ -101,9 +101,12 @@ export class Chip implements ChipInterface {
     /**
      * Defines the language for translations.
      * Will translate the translatable strings on the components.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Label displayed on the chip

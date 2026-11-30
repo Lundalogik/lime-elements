@@ -315,3 +315,24 @@ test('a type that cannot draw series shows the items of the first series in its 
     ]);
     warn.mockRestore();
 });
+
+async function setDefaultLanguage(defaultLanguage?: string) {
+    const { waitForChanges } = await render(
+        <limel-config config={{ defaultLanguage }} />
+    );
+    await waitForChanges();
+}
+
+test('without a language the values are written the way the default language writes them', async () => {
+    await setDefaultLanguage('sv');
+
+    try {
+        const shadow = await renderChart(
+            <limel-chart items={[{ text: 'Big', value: 1234.5 }]} />
+        );
+
+        expect(texts(shadow.querySelectorAll('td'))).toContain('1\u{A0}234,5');
+    } finally {
+        await setDefaultLanguage();
+    }
+});

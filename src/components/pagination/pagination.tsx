@@ -7,12 +7,15 @@ import {
     Host,
     Prop,
     State,
-    Watch,
 } from '@stencil/core';
 import { Languages } from '../date-picker/date.types';
 import translate from '../../global/translations';
 import { createRandomString } from '../../util/random-string';
-import { getSupportedLocale } from '../../util/language';
+import {
+    getSupportedLocale,
+    rememberPerLanguage,
+    resolveLanguage,
+} from '../../util/language';
 import { GoToPageEvent, GoToPageReason } from './pagination.types';
 import { getPageSlots, PageSlot } from './pagination.util';
 
@@ -99,9 +102,12 @@ export class Pagination {
     /**
      * The language used for the labels and the tooltips, and for the way
      * numbers are written.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Asks for a page to be loaded, and says which items it holds.
@@ -137,7 +143,9 @@ export class Pagination {
     /** The value each prop was last complained about with. */
     private readonly warnedAbout = new Map<PaginationProp, unknown>();
 
-    private numberFormat?: Intl.NumberFormat;
+    private readonly numberFormatFor = rememberPerLanguage((language) =>
+        this.createNumberFormat(language as Languages)
+    );
 
     /** The language `numberFormat` settled on, which may not be the prop. */
     private settledLanguage: Languages = FALLBACK_LANGUAGE;
@@ -357,11 +365,6 @@ export class Pagination {
 
         this.reportedAsk = asked;
         this.pendingCorrection = page;
-    }
-
-    @Watch('language')
-    protected handleLanguageChange() {
-        this.numberFormat = undefined;
     }
 
     /**
@@ -933,16 +936,16 @@ export class Pagination {
     }
 
     /**
-     * The formatter is built once and kept until `language` changes: a page and
-     * its tooltip need six formatted numbers between them.
+     * The formatter is built once and kept until the language it writes in
+     * changes: a page and its tooltip need six formatted numbers between them.
      *
      * @param value - the number to write out
      * @returns the number in the current language
      */
     private formatNumber(value: number): string {
-        this.numberFormat ??= this.createNumberFormat();
-
-        return this.numberFormat.format(value);
+        return this.numberFormatFor(resolveLanguage(this.language)).format(
+            value
+        );
     }
 
     /**
@@ -950,7 +953,7 @@ export class Pagination {
      * this browser cannot write numbers in describes both of us.
      */
     private get languageForNumbers(): Languages {
-        this.numberFormat ??= this.createNumberFormat();
+        this.numberFormatFor(resolveLanguage(this.language));
 
         return this.settledLanguage;
     }
@@ -962,10 +965,10 @@ export class Pagination {
      * `getSupportedLocale` in `src/util/language.ts` decides which languages
      * those are.
      *
+     * @param language - the language to write numbers in
      * @returns a formatter, in the given language where that is possible
      */
-    private createNumberFormat(): Intl.NumberFormat {
-        const { language } = this;
+    private createNumberFormat(language: Languages): Intl.NumberFormat {
         const locale = getSupportedLocale(language);
 
         if (locale) {

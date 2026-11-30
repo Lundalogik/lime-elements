@@ -111,9 +111,12 @@ export class FileViewer {
 
     /**
      * Defines the localization for translations.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Defines the third-party viewer that should be used to render

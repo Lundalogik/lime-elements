@@ -49,9 +49,12 @@ export class DragHandleComponent {
 
     /**
      * Language to use for translations.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     private readonly dragHandleId = 'drag-handle-' + crypto.randomUUID();
 

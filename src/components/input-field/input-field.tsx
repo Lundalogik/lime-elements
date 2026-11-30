@@ -241,9 +241,12 @@ export class InputField {
     /**
      * Defines the language for translations. Used for the message that a
      * screen reader speaks about the suggestions.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * For inputs of type `email`, `tel`, `url`, and `urlAsText`, set this to

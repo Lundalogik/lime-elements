@@ -119,9 +119,12 @@ export class NavigationButton {
     /**
      * Defines the language of the name that the button gets when it has no
      * `label`.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Additional text in the tooltip, below the label. For example what the

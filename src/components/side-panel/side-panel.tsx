@@ -85,9 +85,12 @@ export class SidePanel {
 
     /**
      * Defines the language for translations.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Label of the close button. Shown as a tooltip and used as the accessible
@@ -278,6 +281,7 @@ export class SidePanel {
                 href={action.href}
                 label={action.label}
                 helperLabel={action.helperLabel}
+                language={this.language}
                 onClick={this.handleClickAction(action)}
             />
         );

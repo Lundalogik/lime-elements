@@ -54,7 +54,17 @@ describe('limel-text-editor', { timeout: 15_000 }, () => {
         );
         expect(prosemirrorAdapter).not.toBeFalsy();
         expect((prosemirrorAdapter as any).contentType).toBe('markdown');
-        expect((prosemirrorAdapter as any).language).toBe('en');
+    });
+
+    test('passes its language on to the editor', async () => {
+        const { root, waitForChanges } = await createComponent();
+        root.language = 'sv';
+        await waitForChanges();
+
+        const prosemirrorAdapter = root.shadowRoot.querySelector(
+            'limel-prosemirror-adapter'
+        );
+        expect((prosemirrorAdapter as any).language).toBe('sv');
     });
 
     test.each([

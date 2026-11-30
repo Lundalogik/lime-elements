@@ -16,6 +16,7 @@ import { InputType } from '../input-field/input-field.types';
 import { DateFormatter } from './date-formatter';
 import { MDCTextField } from '@material/textfield';
 import translate from '../../global/translations';
+import { rememberPerLanguage, resolveLanguage } from '../../util/language';
 
 // tslint:disable:no-duplicate-string
 const nativeTypeForConsumerType: { [key: string]: InputType } = {
@@ -142,9 +143,12 @@ export class DatePicker {
     /**
      * Defines the localisation for translations and date formatting.
      * Property `format` customizes the localized date format.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Custom formatting function. Will be used for date formatting.
@@ -218,7 +222,9 @@ export class DatePicker {
     private inputElement: HTMLInputElement;
     private datePickerCalendar: HTMLLimelFlatpickrAdapterElement;
     private portalId = `date-picker-calendar-${createRandomString()}`;
-    private dateFormatter: DateFormatter;
+    private readonly dateFormatterFor = rememberPerLanguage(
+        (language) => new DateFormatter(language)
+    );
 
     // Screen readers don't announce a changed description of the focused
     // field, so the error is spoken through a live region.
@@ -231,7 +237,6 @@ export class DatePicker {
         this.handleInputElementChange =
             this.handleInputElementChange.bind(this);
         this.showCalendar = this.showCalendar.bind(this);
-        this.dateFormatter = new DateFormatter(this.language);
         this.clearValue = this.clearValue.bind(this);
         this.hideCalendar = this.hideCalendar.bind(this);
         this.onInputClick = this.onInputClick.bind(this);
@@ -282,9 +287,12 @@ export class DatePicker {
         this.resetTypedText();
     }
 
+    private get dateFormatter(): DateFormatter {
+        return this.dateFormatterFor(resolveLanguage(this.language));
+    }
+
     @Watch('language')
     protected watchLanguage() {
-        this.dateFormatter = new DateFormatter(this.language);
         this.resetTypedText();
     }
 

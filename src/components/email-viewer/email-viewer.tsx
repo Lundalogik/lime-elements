@@ -57,9 +57,12 @@ export class EmailViewer {
 
     /**
      * Defines the localization for translations.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Controls whether remote images (http/https) are loaded.

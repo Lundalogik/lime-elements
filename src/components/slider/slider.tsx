@@ -114,9 +114,12 @@ export class Slider {
 
     /**
      * Defines the language for translations of the accessible labels.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * The value of the input. Set it to `null` to leave the slider unset,

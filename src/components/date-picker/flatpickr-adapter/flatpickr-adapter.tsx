@@ -19,6 +19,7 @@ import { TimePicker } from '../pickers/time-picker';
 import { WeekPicker } from '../pickers/week-picker';
 import { YearPicker } from '../pickers/year-picker';
 import { DeferredDestroy } from './deferred-destroy';
+import { resolveLanguage } from '../../../util/language';
 
 /**
  * This component is internal and only supposed to be used by
@@ -72,9 +73,12 @@ export class DatePickerCalendar {
     /**
      * Defines the localisation for translations and date formatting.
      * Property `format` customizes the localized date format.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Emitted when the date picker value is changed.
@@ -90,10 +94,12 @@ export class DatePickerCalendar {
     private proxyInput: HTMLInputElement;
 
     public componentWillLoad() {
+        const language = resolveLanguage(this.language);
+
         switch (this.type) {
             case 'date': {
                 this.picker = new DateOnlyPicker(
-                    this.language,
+                    language,
                     this.change,
                     this.format
                 );
@@ -102,7 +108,7 @@ export class DatePickerCalendar {
 
             case 'time': {
                 this.picker = new TimePicker(
-                    this.language,
+                    language,
                     this.change,
                     this.format
                 );
@@ -111,7 +117,7 @@ export class DatePickerCalendar {
 
             case 'week': {
                 this.picker = new WeekPicker(
-                    this.language,
+                    language,
                     this.change,
                     this.format
                 );
@@ -120,7 +126,7 @@ export class DatePickerCalendar {
 
             case 'month': {
                 this.picker = new MonthPicker(
-                    this.language,
+                    language,
                     this.change,
                     translate,
                     this.format
@@ -130,7 +136,7 @@ export class DatePickerCalendar {
 
             case 'quarter': {
                 this.picker = new QuarterPicker(
-                    this.language,
+                    language,
                     this.change,
                     translate,
                     this.format
@@ -139,7 +145,7 @@ export class DatePickerCalendar {
             }
             case 'year': {
                 this.picker = new YearPicker(
-                    this.language,
+                    language,
                     this.change,
                     translate,
                     this.format
@@ -149,7 +155,7 @@ export class DatePickerCalendar {
 
             default: {
                 this.picker = new DatetimePicker(
-                    this.language,
+                    language,
                     this.change,
                     this.format
                 );

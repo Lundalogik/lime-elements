@@ -239,9 +239,12 @@ export class ChipSet {
     /**
      * Defines the language for translations.
      * Will translate the translatable strings on the components. For example, the clear all chips label.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop()
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Dispatched when a chip is interacted with

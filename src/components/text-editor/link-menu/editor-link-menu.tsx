@@ -25,9 +25,12 @@ export class TextEditorLinkMenu {
 
     /**
      * Defines the language for translations.
+     *
+     * Defaults to the `defaultLanguage` of `limel-config`, then to the language
+     * of the page, then to English.
      */
     @Prop({ reflect: true })
-    public language: Languages = 'en';
+    public language?: Languages;
 
     /**
      * Open state of the link-menu dialog
