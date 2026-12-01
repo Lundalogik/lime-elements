@@ -1005,6 +1005,28 @@ export namespace Components {
         "sorting": ColumnSorter[];
         "totalRows": number;
     }
+    // @internal
+    export interface LimelTableNext {
+        "activeRow": RowData;
+        "aggregates": ColumnAggregate[];
+        "columns": Column[];
+        "data": object[];
+        "emptyMessage": string;
+        "language"?: Languages;
+        "layout": Layout;
+        "loading": boolean;
+        "mode": 'local' | 'remote';
+        "movableColumns": boolean;
+        "movableRows": boolean;
+        "page": number;
+        "pageSize": number;
+        "paginationLocation": 'top' | 'bottom';
+        "selectable": boolean;
+        "selection": object[];
+        "sortableColumns": boolean;
+        "sorting": ColumnSorter[];
+        "totalRows": number;
+    }
     export interface LimelTabPanel {
         "allowTabReorder": boolean;
         "orientation": 'horizontal' | 'vertical';
@@ -1736,6 +1758,10 @@ export namespace JSX {
         "limel-tab-panel": Omit<LimelTabPanel, keyof LimelTabPanelAttributes> & { [K in keyof LimelTabPanel & keyof LimelTabPanelAttributes]?: LimelTabPanel[K] } & { [K in keyof LimelTabPanel & keyof LimelTabPanelAttributes as `attr:${K}`]?: LimelTabPanelAttributes[K] } & { [K in keyof LimelTabPanel & keyof LimelTabPanelAttributes as `prop:${K}`]?: LimelTabPanel[K] };
         // (undocumented)
         "limel-table": Omit<LimelTable, keyof LimelTableAttributes> & { [K in keyof LimelTable & keyof LimelTableAttributes]?: LimelTable[K] } & { [K in keyof LimelTable & keyof LimelTableAttributes as `attr:${K}`]?: LimelTableAttributes[K] } & { [K in keyof LimelTable & keyof LimelTableAttributes as `prop:${K}`]?: LimelTable[K] };
+        // Warning: (ae-incompatible-release-tags) The symbol ""limel-table-next"" is marked as @public, but its signature references "JSX" which is marked as @internal
+        //
+        // (undocumented)
+        "limel-table-next": Omit<LimelTableNext, keyof LimelTableNextAttributes> & { [K in keyof LimelTableNext & keyof LimelTableNextAttributes]?: LimelTableNext[K] } & { [K in keyof LimelTableNext & keyof LimelTableNextAttributes as `attr:${K}`]?: LimelTableNextAttributes[K] } & { [K in keyof LimelTableNext & keyof LimelTableNextAttributes as `prop:${K}`]?: LimelTableNext[K] };
         // Warning: (ae-incompatible-release-tags) The symbol ""limel-text-editor"" is marked as @public, but its signature references "JSX" which is marked as @beta
         //
         // (undocumented)
@@ -4033,6 +4059,67 @@ export namespace JSX {
         "totalRows": number;
     }
 
+    // @internal
+    export interface LimelTableNext {
+        "activeRow"?: RowData;
+        "aggregates"?: ColumnAggregate[];
+        "columns"?: Column[];
+        "data"?: object[];
+        "emptyMessage"?: string;
+        "language"?: Languages;
+        "layout"?: Layout;
+        "loading"?: boolean;
+        "mode"?: 'local' | 'remote';
+        "movableColumns"?: boolean;
+        "movableRows"?: boolean;
+        "onActivate"?: (event: LimelTableNextCustomEvent<object>) => void;
+        "onChangeColumns"?: (event: LimelTableNextCustomEvent<Column[]>) => void;
+        "onChangePage"?: (event: LimelTableNextCustomEvent<number>) => void;
+        "onLoad"?: (event: LimelTableNextCustomEvent<TableParams>) => void;
+        "onReorder"?: (event: LimelTableNextCustomEvent<RowReorderEvent<unknown>>) => void;
+        "onSelect"?: (event: LimelTableNextCustomEvent<object[]>) => void;
+        "onSelectAll"?: (event: LimelTableNextCustomEvent<boolean>) => void;
+        "onSort"?: (event: LimelTableNextCustomEvent<ColumnSorter[]>) => void;
+        "page"?: number;
+        "pageSize"?: number;
+        "paginationLocation"?: 'top' | 'bottom';
+        "selectable"?: boolean;
+        "selection"?: object[];
+        "sortableColumns"?: boolean;
+        "sorting"?: ColumnSorter[];
+        "totalRows"?: number;
+    }
+
+    // (undocumented)
+    export interface LimelTableNextAttributes {
+        // (undocumented)
+        "emptyMessage": string;
+        // (undocumented)
+        "language": Languages;
+        // (undocumented)
+        "layout": Layout;
+        // (undocumented)
+        "loading": boolean;
+        // (undocumented)
+        "mode": 'local' | 'remote';
+        // (undocumented)
+        "movableColumns": boolean;
+        // (undocumented)
+        "movableRows": boolean;
+        // (undocumented)
+        "page": number;
+        // (undocumented)
+        "pageSize": number;
+        // (undocumented)
+        "paginationLocation": 'top' | 'bottom';
+        // (undocumented)
+        "selectable": boolean;
+        // (undocumented)
+        "sortableColumns": boolean;
+        // (undocumented)
+        "totalRows": number;
+    }
+
     export interface LimelTabPanel {
         "allowTabReorder"?: boolean;
         "onChangeTab"?: (event: LimelTabPanelCustomEvent<Tab>) => void;
@@ -4714,6 +4801,16 @@ export interface LimelTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     // (undocumented)
     target: HTMLLimelTableElement;
+}
+
+// Warning: (ae-missing-release-tag) "LimelTableNextCustomEvent" is part of the package's API, but it is missing a release tag (@alpha, @beta, @public, or @internal)
+//
+// @public (undocumented)
+export interface LimelTableNextCustomEvent<T> extends CustomEvent<T> {
+    // (undocumented)
+    detail: T;
+    // (undocumented)
+    target: HTMLLimelTableNextElement;
 }
 
 // Warning: (ae-missing-release-tag) "LimelTabPanelCustomEvent" is part of the package's API, but it is missing a release tag (@alpha, @beta, @public, or @internal)
