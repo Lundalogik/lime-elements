@@ -1,3 +1,7 @@
+// The Tabulator table, kept while the `useNewLimelTable` switch exists.
+// Change `limel-table-next` instead. Fix this file only for a bug that hits
+// customers on it, then fix both tables and list it in
+// https://github.com/Lundalogik/crm-client/issues/1627
 import {
     Component,
     h,
