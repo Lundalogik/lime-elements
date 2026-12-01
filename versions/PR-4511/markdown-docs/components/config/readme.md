@@ -18,9 +18,9 @@ Then you _might_ need to use this component.
 
 ## Properties
 
-| Property | Attribute | Description                             | Type                                                                                                                                       | Default     |
-| -------- | --------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| `config` | --        | Global configuration for Lime Elements. | `{ iconPath?: string; defaultLocale?: string; markdownWhitelist?: CustomElementDefinition[]; featureSwitches?: Record<string, boolean>; }` | `undefined` |
+| Property | Attribute | Description                             | Type                                                                                                                                                                 | Default     |
+| -------- | --------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `config` | --        | Global configuration for Lime Elements. | `{ iconPath?: string; defaultLocale?: string; defaultLanguage?: string; markdownWhitelist?: CustomElementDefinition[]; featureSwitches?: Record<string, boolean>; }` | `undefined` |
 
 
 ----------------------------------------------

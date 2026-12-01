@@ -27,6 +27,7 @@
  - [limel-picker](../picker)
  - [limel-profile-picture](../profile-picture)
  - [limel-table](../table)
+ - [limel-table-next](../table-next)
 
 ### Graph
 ```mermaid
@@ -44,6 +45,7 @@ graph TD;
   limel-picker --> limel-spinner
   limel-profile-picture --> limel-spinner
   limel-table --> limel-spinner
+  limel-table-next --> limel-spinner
   style limel-spinner fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

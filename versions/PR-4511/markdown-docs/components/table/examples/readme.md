@@ -33,9 +33,12 @@ graph TD;
   limel-example-table-sorting-disabled --> limel-example-controls
   limel-example-table-sorting-disabled --> limel-checkbox
   limel-table --> limel-spinner
-  limel-table --> limel-pagination
+  limel-table --> limel-table-next
   limel-table --> limel-checkbox
-  limel-table --> limel-drag-handle
+  limel-table-next --> limel-spinner
+  limel-table-next --> limel-pagination
+  limel-table-next --> limel-checkbox
+  limel-table-next --> limel-drag-handle
   limel-pagination --> limel-popover
   limel-pagination --> limel-pagination-jump
   limel-pagination --> limel-spinner

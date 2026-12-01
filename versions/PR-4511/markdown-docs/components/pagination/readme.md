@@ -17,13 +17,13 @@ the set, so no page is more than one move away however long the set is.
 
 ## Properties
 
-| Property     | Attribute     | Description                                                                                                                                                                               | Type                                                                   | Default |
-| ------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------- |
-| `language`   | `language`    | The language used for the labels and the tooltips, and for the way numbers are written.                                                                                                   | `"da" \| "de" \| "en" \| "fi" \| "fr" \| "nb" \| "nl" \| "no" \| "sv"` | `'en'`  |
-| `loading`    | `loading`     | Set this to `true` while you are fetching a page.                                                                                                                                         | `boolean`                                                              | `false` |
-| `page`       | `page`        | Which page to show. The first page is `1`, not `0`. Set it to the page from `goToPage` to move the control.                                                                               | `number`                                                               | `1`     |
-| `pageSize`   | `page-size`   | Number of items that fit on one page. Together with `totalItems`, used by the component to calculate the total number of pages.                                                           | `number`                                                               | `100`   |
-| `totalItems` | `total-items` | How many items there are in total, across every page. `null` means the count has not arrived yet. Together with `pageSize`, used by the component to calculate the total number of pages. | `number`                                                               | `null`  |
+| Property     | Attribute     | Description                                                                                                                                                                                      | Type                                                                   | Default     |
+| ------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | ----------- |
+| `language`   | `language`    | The language used for the labels and the tooltips, and for the way numbers are written.  Defaults to the `defaultLanguage` of `limel-config`, then to the language of the page, then to English. | `"da" \| "de" \| "en" \| "fi" \| "fr" \| "nb" \| "nl" \| "no" \| "sv"` | `undefined` |
+| `loading`    | `loading`     | Set this to `true` while you are fetching a page.                                                                                                                                                | `boolean`                                                              | `false`     |
+| `page`       | `page`        | Which page to show. The first page is `1`, not `0`. Set it to the page from `goToPage` to move the control.                                                                                      | `number`                                                               | `1`         |
+| `pageSize`   | `page-size`   | Number of items that fit on one page. Together with `totalItems`, used by the component to calculate the total number of pages.                                                                  | `number`                                                               | `100`       |
+| `totalItems` | `total-items` | How many items there are in total, across every page. `null` means the count has not arrived yet. Together with `pageSize`, used by the component to calculate the total number of pages.        | `number`                                                               | `null`      |
 
 
 ## Events
@@ -44,7 +44,7 @@ the set, so no page is more than one move away however long the set is.
  - [limel-example-pagination-page-size](examples)
  - [limel-example-pagination-single-page](examples)
  - [limel-example-pagination-total-items](examples)
- - [limel-table](../table)
+ - [limel-table-next](../table-next)
 
 ### Depends on
 
@@ -82,7 +82,7 @@ graph TD;
   limel-example-pagination-page-size --> limel-pagination
   limel-example-pagination-single-page --> limel-pagination
   limel-example-pagination-total-items --> limel-pagination
-  limel-table --> limel-pagination
+  limel-table-next --> limel-pagination
   style limel-pagination fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

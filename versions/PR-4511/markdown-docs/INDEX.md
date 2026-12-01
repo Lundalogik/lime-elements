@@ -1,6 +1,6 @@
 # Lime Elements Documentation
 
-**Version 40.30.0**
+**Version 40.34.0**
 
 A comprehensive design system and component library built with Stencil.
 
@@ -16,7 +16,7 @@ npm install @limetech/lime-elements
 <limel-button primary label="Hello World"></limel-button>
 ```
 
-## Components (76)
+## Components (77)
 
 | [3d Hover Effect Glow](components/3d-hover-effect-glow/readme.md) | [Action Bar](components/action-bar/readme.md) | [Ai Avatar](components/ai-avatar/readme.md) |
 | --- | --- | --- | 
@@ -43,8 +43,8 @@ npm install @limetech/lime-elements
 | [Select](components/select/readme.md) | [Shortcut](components/shortcut/readme.md) | [Side Panel](components/side-panel/readme.md) |
 | [Slider](components/slider/readme.md) | [Snackbar](components/snackbar/readme.md) | [Spinner](components/spinner/readme.md) |
 | [Split Button](components/split-button/readme.md) | [Switch](components/switch/readme.md) | [Tab Bar](components/tab-bar/readme.md) |
-| [Tab Panel](components/tab-panel/readme.md) | [Table](components/table/readme.md) | [Text Editor](components/text-editor/readme.md) |
-| [Tooltip](components/tooltip/readme.md) |
+| [Tab Panel](components/tab-panel/readme.md) | [Table](components/table/readme.md) | [Table Next](components/table-next/readme.md) |
+| [Text Editor](components/text-editor/readme.md) | [Tooltip](components/tooltip/readme.md) |
 
 
 ## Design Guidelines
