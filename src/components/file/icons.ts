@@ -14,7 +14,7 @@ const DOCUMENT_ICON = 'overview_pages_2';
 const SPREADSHEET_ICON = 'data_sheet';
 const AUDIO_ICON = 'audio_wave';
 const VIDEO_ICON = 'video_file';
-const COMPRESSED_ICON = 'condom_package';
+const COMPRESSED_ICON = 'ZIP';
 const MESSAGE_ICON = 'ms_outlook_copyrighted';
 const DATA_ICON = 'database';
 
