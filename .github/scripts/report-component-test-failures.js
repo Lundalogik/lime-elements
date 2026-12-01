@@ -13,7 +13,9 @@
 // Usage: node report-component-test-failures.js
 // Env (all optional except where noted):
 //   TEST_OUTCOME       - outcome of the test step ('success' | 'failure'); used
-//                        as a fallback when the JSON report is missing.
+//                        as a fallback when the JSON report is missing. Only
+//                        'success' resolves a failure comment, so a cancelled
+//                        run can't mark it passing.
 //   RUN_URL            - URL of the current workflow run (for the artifact link).
 //   PR_NUMBER          - PR number; if absent (e.g. merge_group/push) the
 //                        comment is skipped and only the job summary is written.
@@ -358,10 +360,15 @@ async function main() {
         const body = buildFailureBody(failures);
         writeSummary(body);
         await upsertComment(body);
-    } else {
+    } else if (testOutcome === 'success') {
         // Passing run: only touch the comment if a stale failure one exists,
         // so we don't post noise on green PRs.
         await upsertCommentIfStale();
+    } else {
+        console.log(
+            `Test step outcome was ${testOutcome || 'unknown'}; ` +
+                'leaving the PR comment alone.'
+        );
     }
 }
 
