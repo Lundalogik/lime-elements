@@ -349,6 +349,31 @@ jobs:
             ~/.sonar/cache
             ${{ runner.tool_cache }}/sonar-scanner-cli
           key: ${{ steps.sonar-cache.outputs.cache-primary-key }}
+  old-table:
+    name: Warn About Changes to the Tabulator Table
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Warn when the old table changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff --name-only "$BASE_SHA...$HEAD_SHA" -- src/components/table \
+            ':!src/components/table/examples' \
+            ':!src/components/table/table.types.ts' \
+            ':!src/components/table/layout.ts' \
+            ':!src/components/table/CLAUDE.md' \
+            ':!src/components/table/new-table.ts' \
+            ':!src/components/table/table-switch.e2e.tsx' \
+          | while read -r file; do
+            echo "::warning file=$file::The Tabulator table gets no fixes while the useNewLimelTable switch exists. Change limel-table-next instead, unless this fixes a bug that hits customers on the old table; then fix both and list it in https://github.com/Lundalogik/crm-client/issues/1627"
+          done
+
   autosquash:
     name: Block Autosquash Commits
     runs-on: ubuntu-24.04
