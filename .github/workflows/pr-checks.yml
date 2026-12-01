@@ -2,8 +2,13 @@ name: Pull Request Checks
 on: [pull_request, merge_group]
 
 concurrency:
-  # Only allow one active run of this workflow, per PR.
-  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  # A rebase by the Dependabot automerge app can start two runs on one commit,
+  # attributed to Dependabot and to the app. If they cancel each other, the PR
+  # can stay blocked, so each of those bots gets its own group. That is only
+  # safe because the docs job never publishes for them (buildOnly below).
+  # Everyone else shares one group per PR, so only the newest run publishes
+  # the docs preview.
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}${{ (github.actor == 'dependabot[bot]' || github.actor == 'lime-dependabot-automerge[bot]') && format('-{0}', github.actor) || '' }}
   cancel-in-progress: true
 
 jobs:
