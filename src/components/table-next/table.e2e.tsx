@@ -3,7 +3,40 @@ import { cdp, userEvent } from 'vitest/browser';
 import { applyProps } from './cells';
 import { Column } from '../table/table.types';
 
-describe('limel-table-next', () => {
+describe.each([
+    { name: 'limel-table-next', tag: 'limel-table-next', switchedOn: false },
+    {
+        name: 'limel-table with the new table switched on',
+        tag: 'limel-table',
+        switchedOn: true,
+    },
+])('$name', ({ tag, switchedOn }) => {
+    const Table = tag;
+
+    const setSwitch = async (value: boolean) => {
+        const config = await render(
+            <limel-config
+                config={{ featureSwitches: { useNewLimelTable: value } }}
+            ></limel-config>
+        );
+        await config.waitForChanges();
+    };
+
+    beforeAll(async () => {
+        if (switchedOn) {
+            await setSwitch(true);
+        }
+    });
+
+    afterAll(async () => {
+        if (switchedOn) {
+            await setSwitch(false);
+        }
+    });
+
+    const getTable = (root: HTMLElement): HTMLElement =>
+        root.shadowRoot.querySelector('limel-table-next') ?? root;
+
     const createColumns = (): Column[] => [
         { field: 'name', title: 'Name' },
         { field: 'age', title: 'Age' },
@@ -23,8 +56,19 @@ describe('limel-table-next', () => {
         data = createData();
     });
 
+    let consoleError: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+        consoleError = vi.spyOn(console, 'error');
+    });
+
     afterEach(() => {
+        const errors = consoleError.mock.calls
+            .flat()
+            .filter((value) => value instanceof Error);
         vi.restoreAllMocks();
+
+        expect(errors, 'errors logged by the table').toEqual([]);
     });
 
     const nextTask = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -61,9 +105,7 @@ describe('limel-table-next', () => {
     }
 
     async function renderTable(props: Record<string, any>) {
-        const result = await render(
-            <limel-table-next {...props}></limel-table-next>
-        );
+        const result = await render(<Table {...props}></Table>);
         Object.assign(result.root.style, { width: '600px', height: '400px' });
         await result.waitForChanges();
         await vi.waitFor(() => {
@@ -139,7 +181,9 @@ describe('limel-table-next', () => {
     };
 
     const getHeaders = (root: HTMLElement) => [
-        ...root.shadowRoot.querySelectorAll<HTMLElement>('th[scope="col"]'),
+        ...getTable(root).shadowRoot.querySelectorAll<HTMLElement>(
+            'th[scope="col"]'
+        ),
     ];
 
     const getHeader = (root: HTMLElement, index: number) =>
@@ -160,7 +204,7 @@ describe('limel-table-next', () => {
         getHeader(root, index).getAttribute('aria-sort') ?? 'none';
 
     const getRows = (root: HTMLElement) => [
-        ...root.shadowRoot.querySelectorAll<HTMLElement>(
+        ...getTable(root).shadowRoot.querySelectorAll<HTMLElement>(
             'div > table > tbody > tr'
         ),
     ];
@@ -261,7 +305,7 @@ describe('limel-table-next', () => {
 
     const getSelectAll = (root: HTMLElement) =>
         found(
-            root.shadowRoot.querySelector<HTMLLimelCheckboxElement>(
+            getTable(root).shadowRoot.querySelector<HTMLLimelCheckboxElement>(
                 'th.select limel-checkbox'
             ),
             '"select all" checkbox'
@@ -301,7 +345,7 @@ describe('limel-table-next', () => {
         getComputedStyle(row).backgroundColor;
 
     const getPagination = (root: HTMLElement) =>
-        root.shadowRoot.querySelector('limel-pagination');
+        getTable(root).shadowRoot.querySelector('limel-pagination');
 
     const getShownPagination = (root: HTMLElement) =>
         found(getPagination(root), 'pagination');
@@ -333,7 +377,7 @@ describe('limel-table-next', () => {
     const getPageCount = (root: HTMLElement) => getPageButtons(root).length;
 
     const getAggregateRow = (root: HTMLElement) =>
-        root.shadowRoot.querySelector<HTMLElement>('tfoot tr');
+        getTable(root).shadowRoot.querySelector<HTMLElement>('tfoot tr');
 
     const getAggregates = (root: HTMLElement) => {
         const row = getAggregateRow(root);
@@ -342,11 +386,11 @@ describe('limel-table-next', () => {
     };
 
     const getScrollContainer = (root: HTMLElement) =>
-        root.shadowRoot.querySelector('table')?.parentElement ?? null;
+        getTable(root).shadowRoot.querySelector('table')?.parentElement ?? null;
 
     const getTableBox = (root: HTMLElement) =>
         found(
-            root.shadowRoot.querySelector<HTMLElement>('table'),
+            getTable(root).shadowRoot.querySelector<HTMLElement>('table'),
             'table'
         ).getBoundingClientRect();
 
@@ -354,13 +398,14 @@ describe('limel-table-next', () => {
         !!element && getComputedStyle(element).display !== 'none';
 
     const getEmptyMessage = (root: HTMLElement) => {
-        const message = root.shadowRoot.querySelector<HTMLElement>('p');
+        const message =
+            getTable(root).shadowRoot.querySelector<HTMLElement>('p');
 
         return isShown(message) ? textOf(message) : null;
     };
 
     const isLoading = (root: HTMLElement) =>
-        isShown(root.shadowRoot.querySelector('limel-spinner'));
+        isShown(getTable(root).shadowRoot.querySelector('limel-spinner'));
 
     const getRowHandle = (root: HTMLElement, rowIndex: number) =>
         found(
@@ -378,8 +423,8 @@ describe('limel-table-next', () => {
 
     const waitForTransitions = (root: HTMLElement) =>
         Promise.allSettled(
-            root.shadowRoot
-                .getAnimations()
+            getTable(root)
+                .shadowRoot.getAnimations()
                 .map((animation) => animation.finished)
         );
 
@@ -833,7 +878,7 @@ describe('limel-table-next', () => {
         });
 
         it('gives a component in a cell the properties it declares before the component is connected', async () => {
-            const tagName = 'test-cell-that-reads-props-when-connected';
+            const tagName = `test-cell-that-reads-props-when-connected-${switchedOn ? 'on' : 'off'}`;
             const seenWhenConnected: unknown[] = [];
             customElements.define(
                 tagName,
@@ -869,7 +914,7 @@ describe('limel-table-next', () => {
         });
 
         it('gives a component in a cell a native property it declares again before it is connected', async () => {
-            const tagName = 'test-cell-that-reads-its-title-when-connected';
+            const tagName = `test-cell-that-reads-its-title-when-connected-${switchedOn ? 'on' : 'off'}`;
             const seenWhenConnected: unknown[] = [];
             customElements.define(
                 tagName,
@@ -915,7 +960,7 @@ describe('limel-table-next', () => {
             });
 
             expect(getFirstColumn(root)[0]).toBe('Cid');
-            expect(root.shadowRoot.querySelector('badge')).toBeNull();
+            expect(getTable(root).shadowRoot.querySelector('badge')).toBeNull();
             expect(warn).toHaveBeenCalledWith(expect.stringContaining('badge'));
         });
 
@@ -1031,7 +1076,7 @@ describe('limel-table-next', () => {
             });
 
             expect(getFirstColumn(root)[0]).toBe('Cid');
-            expect(root.shadowRoot.querySelector(name)).toBeNull();
+            expect(getTable(root).shadowRoot.querySelector(name)).toBeNull();
             expect(warn).toHaveBeenCalledWith(expect.stringContaining(name));
         });
 
@@ -1469,7 +1514,7 @@ describe('limel-table-next', () => {
                 getHeader(root, 0).getBoundingClientRect().left
             ).toBeGreaterThanOrEqual(
                 found(
-                    root.shadowRoot.querySelector('thead .select'),
+                    getTable(root).shadowRoot.querySelector('thead .select'),
                     'header above the checkboxes'
                 ).getBoundingClientRect().right - 1
             );
@@ -2770,7 +2815,7 @@ describe('limel-table-next', () => {
                 columns,
             });
             const getCheckboxCells = () =>
-                root.shadowRoot.querySelectorAll('.select');
+                getTable(root).shadowRoot.querySelectorAll('.select');
             expect(getCheckboxCells()).toHaveLength(0);
 
             setProps({ selectable: true });
@@ -3586,13 +3631,17 @@ describe('limel-table-next', () => {
             press(getRow(root, 0), 'ArrowDown');
             await waitForChanges();
 
-            expect(root.shadowRoot.activeElement).toBe(getRow(root, 1));
+            expect(getTable(root).shadowRoot.activeElement).toBe(
+                getRow(root, 1)
+            );
             expect(getRowsInTabOrder(root)).toEqual([1]);
 
             press(getRow(root, 1), 'ArrowUp');
             await waitForChanges();
 
-            expect(root.shadowRoot.activeElement).toBe(getRow(root, 0));
+            expect(getTable(root).shadowRoot.activeElement).toBe(
+                getRow(root, 0)
+            );
         });
 
         it('keeps the focused row in the tab order when the table is drawn again', async () => {
@@ -3643,7 +3692,9 @@ describe('limel-table-next', () => {
             await waitForChanges();
 
             expect(getFirstColumn(root).at(-1)).toBe(data[0].name);
-            expect(root.shadowRoot.activeElement).toBe(getRows(root).at(-1));
+            expect(getTable(root).shadowRoot.activeElement).toBe(
+                getRows(root).at(-1)
+            );
         });
 
         it('keeps the focus on a row that moves when there are fewer rows than before', async () => {
@@ -3657,7 +3708,9 @@ describe('limel-table-next', () => {
             await waitForChanges();
 
             expect(getFirstColumn(root)[0]).toBe(data.at(-1).name);
-            expect(root.shadowRoot.activeElement).toBe(getRow(root, 0));
+            expect(getTable(root).shadowRoot.activeElement).toBe(
+                getRow(root, 0)
+            );
         });
 
         it('leaves a key alone that is pressed on a row of a table that a cell draws inside itself', async () => {
@@ -3728,7 +3781,7 @@ describe('limel-table-next', () => {
             );
             const getFocusedRow = () =>
                 getRows(root).indexOf(
-                    root.shadowRoot.activeElement as HTMLElement
+                    getTable(root).shadowRoot.activeElement as HTMLElement
                 );
             for (let tabs = 0; tabs < 10 && getFocusedRow() === -1; tabs++) {
                 await userEvent.tab();
@@ -4890,7 +4943,7 @@ describe('limel-table-next', () => {
             await waitForChanges();
 
             const cellsInside = [
-                ...root.shadowRoot.querySelectorAll<HTMLElement>(
+                ...getTable(root).shadowRoot.querySelectorAll<HTMLElement>(
                     `${tagName} td`
                 ),
             ];
@@ -5181,7 +5234,7 @@ describe('limel-table-next', () => {
                 );
                 expect(
                     found(
-                        root.shadowRoot.querySelector('tbody'),
+                        getTable(root).shadowRoot.querySelector('tbody'),
                         'table body'
                     ).classList.contains('has-an-item-which-is-being-dragged')
                 ).toBe(true);
