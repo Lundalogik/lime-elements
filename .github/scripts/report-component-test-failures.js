@@ -17,6 +17,9 @@
 //   RUN_URL            - URL of the current workflow run (for the artifact link).
 //   PR_NUMBER          - PR number; if absent (e.g. merge_group/push) the
 //                        comment is skipped and only the job summary is written.
+//   HEAD_SHA           - commit the run tested. The comment is left alone when
+//                        the PR has moved on to another commit, so an outdated
+//                        run can't overwrite the result for the newer one.
 //   GITHUB_TOKEN       - token for the comment API (read-only on fork PRs, so a
 //                        failed POST is downgraded to a warning, never fatal).
 //   GITHUB_REPOSITORY  - "owner/repo".
@@ -35,6 +38,7 @@ const token = process.env.GITHUB_TOKEN;
 const repo = process.env.GITHUB_REPOSITORY || '';
 const prNumber = parseInt(process.env.PR_NUMBER || '', 10);
 const runUrl = process.env.RUN_URL || '';
+const headSha = process.env.HEAD_SHA || '';
 const testOutcome = process.env.TEST_OUTCOME || '';
 const summaryPath = process.env.GITHUB_STEP_SUMMARY;
 
@@ -206,7 +210,21 @@ function buildFailureBody(failures) {
 
 const RESOLVED_BODY =
     '### ✅ Component tests passing\n\n' +
-    'An earlier component-test failure was resolved on the latest commit.';
+    'The component tests passed after an earlier failure on this PR.';
+
+// Two runs can report on the same PR, so every comment says which one wrote it.
+function commentBody(body) {
+    const commit = headSha ? `commit \`${headSha.slice(0, 7)}\`` : '';
+    const run = runUrl ? `[this run](${runUrl})` : '';
+    let source = '';
+    if (commit && run) {
+        source = `Reported for ${commit} by ${run}.`;
+    } else if (commit || run) {
+        source = `Reported ${commit ? `for ${commit}` : `by ${run}`}.`;
+    }
+
+    return `${MARKER}\n${body}` + (source ? `\n\n<sub>${source}</sub>` : '');
+}
 
 function writeSummary(body) {
     if (!summaryPath) {
@@ -240,6 +258,51 @@ async function findMarkerComment(owner, name) {
     }
 }
 
+// Throws on a read failure so callers fall into their "never fatal" catch.
+async function isOutdated(owner, name) {
+    if (!headSha) {
+        return false;
+    }
+    const res = await request(
+        'GET',
+        `/repos/${owner}/${name}/pulls/${prNumber}`
+    );
+    if (res.status !== 200 || !res.data || !res.data.head) {
+        throw new Error(`could not read the PR (status ${res.status})`);
+    }
+    if (res.data.head.sha === headSha) {
+        return false;
+    }
+    console.log(
+        `PR head is ${res.data.head.sha}, this run tested ${headSha}; ` +
+            'leaving the PR comment alone.'
+    );
+
+    return true;
+}
+
+// Two runs on the same commit can both find no comment and both post one, and
+// only the oldest is ever updated. The newer poster deletes its own copy.
+async function dropIfDuplicate(owner, name, postedId) {
+    try {
+        const first = await findMarkerComment(owner, name);
+        if (!first || first.id === postedId) {
+            return;
+        }
+        const res = await request(
+            'DELETE',
+            `/repos/${owner}/${name}/issues/comments/${postedId}`
+        );
+        console.log(
+            res.status === 204
+                ? 'Another run had already posted a PR comment; deleted this one.'
+                : `Failed to delete duplicate comment (status ${res.status}).`
+        );
+    } catch (err) {
+        console.warn('Could not remove a duplicate PR comment:', err.message);
+    }
+}
+
 async function upsertComment(body) {
     if (!token || !repo || !Number.isInteger(prNumber)) {
         console.log(
@@ -252,8 +315,11 @@ async function upsertComment(body) {
     const base = `/repos/${owner}/${name}/issues/${prNumber}/comments`;
 
     try {
+        if (await isOutdated(owner, name)) {
+            return;
+        }
         const mine = await findMarkerComment(owner, name);
-        const payload = { body: `${MARKER}\n${body}` };
+        const payload = { body: commentBody(body) };
 
         if (mine) {
             const res = await request(
@@ -273,6 +339,9 @@ async function upsertComment(body) {
                     ? 'Posted PR comment.'
                     : `Failed to post comment (status ${res.status}).`
             );
+            if (res.status === 201) {
+                await dropIfDuplicate(owner, name, res.data.id);
+            }
         }
     } catch (err) {
         // Read-only token on fork PRs, network blips, etc. — never fatal.
@@ -304,12 +373,15 @@ async function upsertCommentIfStale() {
     }
     const [owner, name] = repo.split('/');
     try {
+        if (await isOutdated(owner, name)) {
+            return;
+        }
         const mine = await findMarkerComment(owner, name);
         if (mine && !mine.body.includes('✅')) {
             const res = await request(
                 'PATCH',
                 `/repos/${owner}/${name}/issues/comments/${mine.id}`,
-                { body: `${MARKER}\n${RESOLVED_BODY}` }
+                { body: commentBody(RESOLVED_BODY) }
             );
             console.log(
                 res.status === 200
