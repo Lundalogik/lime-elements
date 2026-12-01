@@ -7,6 +7,7 @@ import {
     EventEmitter,
     Event,
     Host,
+    forceUpdate,
 } from '@stencil/core';
 import {
     TabulatorFull,
@@ -39,6 +40,11 @@ import { _mapLayout, Layout } from './layout';
 import { areRowsEqual } from './utils';
 import { Languages } from '../date-picker/date.types';
 import translate from '../../global/translations';
+import {
+    copyClassesFromTable,
+    getClassesForTable,
+    isNewTableSwitchedOn,
+} from './new-table';
 
 const FIRST_PAGE = 1;
 
@@ -271,6 +277,11 @@ export class Table {
     private shouldSort = false;
     private hasWarnedOnConflictingMovableAndSortable = false;
 
+    private readonly usesNewTable = isNewTableSwitchedOn();
+    private newTable: HTMLElement;
+    private classObserver: MutationObserver;
+    private readonly classesFromNewTable = new Set<string>();
+
     constructor() {
         this.handleDataSorting = this.handleDataSorting.bind(this);
         this.handlePageLoaded = this.handlePageLoaded.bind(this);
@@ -288,18 +299,42 @@ export class Table {
         this.columnFactory = new ColumnDefinitionFactory(this.pool);
     }
 
+    public connectedCallback() {
+        if (!this.usesNewTable) {
+            return;
+        }
+
+        this.classObserver = new MutationObserver(this.handleClassChange);
+        this.classObserver.observe(this.host, { attributeFilter: ['class'] });
+        if (this.newTable) {
+            this.classObserver.observe(this.newTable, {
+                attributeFilter: ['class'],
+            });
+        }
+    }
+
     public componentWillLoad() {
+        if (this.usesNewTable) {
+            return;
+        }
+
         this.warnOnConflictingMovableAndSortable();
         this.initRowDragManager();
         this.initTableSelection();
     }
 
     public componentDidLoad() {
+        if (this.usesNewTable) {
+            return;
+        }
+
         this.destroyed = false;
         this.init();
     }
 
     public disconnectedCallback() {
+        this.classObserver?.disconnect();
+        this.classObserver = null;
         this.destroyed = true;
         this.initialized = false;
         this.pendingColumnRefresh = false;
@@ -322,19 +357,30 @@ export class Table {
 
     @Watch('totalRows')
     protected totalRowsChanged() {
-        this.updateMaxPage();
-        this.refreshRemotePaginator();
+        this.refreshPageCount();
     }
 
     @Watch('pageSize')
     protected pageSizeChanged() {
+        this.refreshPageCount();
+    }
+
+    private refreshPageCount() {
+        if (this.usesNewTable) {
+            return;
+        }
+
         this.updateMaxPage();
         this.refreshRemotePaginator();
     }
 
     @Watch('page')
     protected pageChanged() {
-        if (!this.tabulator || this.tabulator.getPage() === this.page) {
+        if (
+            this.usesNewTable ||
+            !this.tabulator ||
+            this.tabulator.getPage() === this.page
+        ) {
             return;
         }
 
@@ -343,7 +389,7 @@ export class Table {
 
     @Watch('activeRow')
     protected activeRowChanged() {
-        if (!this.tabulator) {
+        if (this.usesNewTable || !this.tabulator) {
             return;
         }
 
@@ -352,6 +398,10 @@ export class Table {
 
     @Watch('data')
     protected updateData(newData: RowData[] = [], oldData: RowData[] = []) {
+        if (this.usesNewTable) {
+            return;
+        }
+
         const newIds = this.getRowIds(newData);
         const oldIds = this.getRowIds(oldData);
         const shouldReplace =
@@ -392,6 +442,10 @@ export class Table {
 
     @Watch('columns')
     protected updateColumns(newColumns: Column[], oldColumns: Column[]) {
+        if (this.usesNewTable) {
+            return;
+        }
+
         if (!this.tabulator || !this.initialized) {
             this.pendingColumnRefresh = true;
 
@@ -423,6 +477,10 @@ export class Table {
         newAggregates: ColumnAggregate[],
         oldAggregates: ColumnAggregate[]
     ) {
+        if (this.usesNewTable) {
+            return;
+        }
+
         if (!this.tabulator || !this.initialized) {
             this.pendingColumnRefresh = true;
 
@@ -443,7 +501,7 @@ export class Table {
 
     @Watch('selection')
     protected updateSelection(newSelection: any[]) {
-        if (!this.tableSelection) {
+        if (this.usesNewTable || !this.tableSelection) {
             return;
         }
 
@@ -452,6 +510,10 @@ export class Table {
 
     @Watch('selectable')
     protected updateSelectable() {
+        if (this.usesNewTable) {
+            return;
+        }
+
         if (this.tableSelection && !this.selectable) {
             this.tableSelection = null;
         }
@@ -462,6 +524,10 @@ export class Table {
 
     @Watch('movableRows')
     protected updateMovableRows() {
+        if (this.usesNewTable) {
+            return;
+        }
+
         this.warnOnConflictingMovableAndSortable();
         this.pool.releaseAll();
         this.rowDragManager?.destroy();
@@ -472,6 +538,10 @@ export class Table {
 
     @Watch('sortableColumns')
     protected updateSortableColumns() {
+        if (this.usesNewTable) {
+            return;
+        }
+
         this.warnOnConflictingMovableAndSortable();
         if (!this.tabulator || !this.initialized) {
             this.pendingColumnRefresh = true;
@@ -503,6 +573,10 @@ export class Table {
         newValue: ColumnSorter[],
         oldValue: ColumnSorter[]
     ) {
+        if (this.usesNewTable) {
+            return;
+        }
+
         if (!this.tabulator || !this.initialized) {
             this.shouldSort = true;
 
@@ -1163,6 +1237,10 @@ export class Table {
     };
 
     render() {
+        if (this.usesNewTable) {
+            return this.renderNewTable();
+        }
+
         const totalRows = this.totalRows ?? this.data.length;
 
         return (
@@ -1192,6 +1270,74 @@ export class Table {
             </Host>
         );
     }
+
+    private renderNewTable() {
+        return (
+            <Host data-new-table>
+                <limel-table-next
+                    ref={this.setNewTable}
+                    class={getClassesForTable(
+                        this.host,
+                        this.classesFromNewTable,
+                        this
+                    )}
+                    data={this.data}
+                    columns={this.columns}
+                    mode={this.mode}
+                    layout={this.layout}
+                    pageSize={this.pageSize}
+                    totalRows={this.totalRows}
+                    sorting={this.sorting}
+                    activeRow={this.activeRow}
+                    movableColumns={this.movableColumns}
+                    movableRows={this.movableRows}
+                    sortableColumns={this.sortableColumns}
+                    loading={this.loading}
+                    page={this.page}
+                    emptyMessage={this.emptyMessage}
+                    aggregates={this.aggregates}
+                    selectable={this.selectable}
+                    selection={this.selection}
+                    language={this.language}
+                    paginationLocation={this.paginationLocation}
+                    onActivate={this.handleNewTableActivate}
+                />
+            </Host>
+        );
+    }
+
+    private readonly setNewTable = (element: HTMLElement) => {
+        if (element === this.newTable) {
+            return;
+        }
+
+        this.newTable = element;
+        if (element) {
+            this.classObserver?.observe(element, {
+                attributeFilter: ['class'],
+            });
+        }
+    };
+
+    private readonly handleClassChange = () => {
+        if (this.newTable) {
+            copyClassesFromTable(
+                this.newTable,
+                this.host,
+                this.classesFromNewTable
+            );
+        }
+
+        forceUpdate(this);
+    };
+
+    private readonly handleNewTableActivate = (event: CustomEvent<RowData>) => {
+        if (event.composedPath()[0] !== this.newTable) {
+            return;
+        }
+
+        this.activeRow = event.detail;
+    };
 
     private renderSelectAll() {
         if (!this.selectable) {

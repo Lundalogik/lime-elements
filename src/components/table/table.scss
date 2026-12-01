@@ -169,3 +169,15 @@
 limel-chip {
     transform: translateY(-0.15rem);
 }
+
+:host([data-new-table]) {
+    display: flex;
+    flex-direction: column;
+}
+
+limel-table-next {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}

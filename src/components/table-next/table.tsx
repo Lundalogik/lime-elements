@@ -102,8 +102,12 @@ const canChangeInPlace = (value: unknown): boolean =>
 /**
  * The table of `limel-table`, drawn on a native `<table>` without Tabulator.
  *
- * Temporary: it is meant to replace the Tabulator table of `limel-table`,
- * and will become `limel-table` itself. Use `limel-table`, not this.
+ * Temporary: `limel-table` draws this component instead of its Tabulator
+ * table when the feature switch `useNewLimelTable` is on. Once the switch is
+ * removed, this becomes `limel-table` itself. Use `limel-table`, not this.
+ *
+ * To see the examples of `limel-table` drawn with it, run
+ * `localStorage.setItem('useNewLimelTable', 'true')` and reload the page.
  *
  * @private
  */
