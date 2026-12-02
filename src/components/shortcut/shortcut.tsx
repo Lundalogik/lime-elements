@@ -80,6 +80,7 @@ export class Shortcut {
     public render() {
         const rel = getRel(this.link?.target, this.link?.rel);
         const href = this.disabled ? undefined : this.getSafeHref();
+        const isLink = !!href || this.disabled;
 
         return (
             <Host
@@ -92,15 +93,15 @@ export class Shortcut {
                     role={this.disabled ? 'link' : undefined}
                     target={this.link?.target}
                     rel={rel}
-                    aria-label={this.getAriaLabel()}
+                    aria-label={isLink ? this.getAriaLabel() : undefined}
                     title={this.link?.title}
                     onClick={this.stopClickWhenDisabled}
                 >
                     <limel-icon name={this.icon} />
                     {href && <limel-3d-hover-effect-glow />}
                 </a>
-                {this.renderLabel()}
-                {this.renderNotification()}
+                {this.renderLabel(isLink)}
+                {this.renderNotification(isLink)}
             </Host>
         );
     }
@@ -134,10 +135,13 @@ export class Shortcut {
         );
     }
 
-    private renderLabel = () => {
+    private renderLabel = (isLink: boolean) => {
         if (this.label) {
             return (
-                <span aria-hidden="true" onClick={this.stopClickWhenDisabled}>
+                <span
+                    aria-hidden={isLink ? 'true' : undefined}
+                    onClick={this.stopClickWhenDisabled}
+                >
                     {this.label}
                 </span>
             );
@@ -145,23 +149,18 @@ export class Shortcut {
     };
 
     private getAriaLabel = () => {
-        if (this.label && this.link?.title) {
-            return this.label + '. ' + this.link.title;
-        }
+        const parts = [this.label, this.link?.title, this.badge].filter(
+            Boolean
+        );
 
-        if (this.label) {
-            return this.label;
-        }
-
-        if (this.link?.title) {
-            return this.link.title;
-        }
+        return parts.join('. ') || undefined;
     };
 
-    private renderNotification = () => {
+    private renderNotification = (isLink: boolean) => {
         if (this.badge) {
             return (
                 <limel-badge
+                    aria-hidden={isLink ? 'true' : undefined}
                     label={this.badge}
                     onClick={this.stopClickWhenDisabled}
                 />

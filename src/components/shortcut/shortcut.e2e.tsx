@@ -16,7 +16,10 @@ describe('limel-shortcut', () => {
 
         beforeEach(async () => {
             const result = await render(
-                <limel-shortcut label="iSpiffy"></limel-shortcut>
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href: '#' }}
+                ></limel-shortcut>
             );
             root = result.root;
             waitForChanges = result.waitForChanges;
@@ -60,7 +63,7 @@ describe('limel-shortcut', () => {
         beforeEach(async () => {
             const result = await render(
                 <limel-shortcut
-                    link={{ title: 'Open the iSpiffy app' }}
+                    link={{ href: '#', title: 'Open the iSpiffy app' }}
                 ></limel-shortcut>
             );
             root = result.root;
@@ -83,7 +86,9 @@ describe('limel-shortcut', () => {
 
         describe('when changing the `link` `title`', () => {
             beforeEach(async () => {
-                await setProps({ link: { title: 'I need a cup of tea' } });
+                await setProps({
+                    link: { href: '#', title: 'I need a cup of tea' },
+                });
                 await waitForChanges();
             });
 
@@ -112,7 +117,7 @@ describe('limel-shortcut', () => {
             const result = await render(
                 <limel-shortcut
                     label="iSpiffy"
-                    link={{ title: 'Open the iSpiffy app' }}
+                    link={{ href: '#', title: 'Open the iSpiffy app' }}
                 ></limel-shortcut>
             );
             root = result.root;
@@ -150,7 +155,7 @@ describe('limel-shortcut', () => {
         describe('when changing the `link` `title`', () => {
             beforeEach(async () => {
                 await setProps({
-                    link: { title: 'I need a cup of tea' },
+                    link: { href: '#', title: 'I need a cup of tea' },
                 });
                 await waitForChanges();
             });
@@ -421,6 +426,70 @@ describe('limel-shortcut', () => {
 
             expect(cursor).toEqual('not-allowed');
             expect(hasGlow).toBe(false);
+        });
+    });
+
+    describe('with a label, a `link` `title` and a badge', () => {
+        it('includes all of them in `aria-label`', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    badge={3}
+                    link={{ href: '#', title: 'Open the iSpiffy app' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.getAttribute('aria-label')).toEqual(
+                'iSpiffy. Open the iSpiffy app. 3'
+            );
+        });
+
+        it('does not read the badge a second time', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    badge={3}
+                    link={{ href: '#' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const badge = root.shadowRoot!.querySelector('limel-badge');
+            expect(badge.getAttribute('aria-hidden')).toEqual('true');
+        });
+
+        it('has no `aria-label` when it has none of them', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut link={{ href: '#' }}></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.hasAttribute('aria-label')).toBe(false);
+        });
+    });
+
+    describe('without a link', () => {
+        it('keeps the label and the badge readable, because nothing names the tile', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut label="iSpiffy" badge={3}></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const shadowRoot = root.shadowRoot!;
+            expect(
+                shadowRoot.querySelector('a').hasAttribute('aria-label')
+            ).toBe(false);
+            expect(
+                shadowRoot.querySelector('span').hasAttribute('aria-hidden')
+            ).toBe(false);
+            expect(
+                shadowRoot
+                    .querySelector('limel-badge')
+                    .hasAttribute('aria-hidden')
+            ).toBe(false);
         });
     });
 
