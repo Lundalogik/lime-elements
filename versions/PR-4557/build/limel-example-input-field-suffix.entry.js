@@ -1,0 +1,1 @@
+import{r as e,h as i}from"./index-DO3fOmao.js";const t=class{constructor(i){e(this,i),this.value="50",this.handleChange=e=>{this.value=e.detail}}render(){return i("limel-input-field",{key:"b7bd75ca0ba40348c02dcad15c3c2301d720c7b2",label:"Quantity",suffix:"pcs",value:this.value,type:"number",onChange:this.handleChange})}};export{t as limel_example_input_field_suffix}

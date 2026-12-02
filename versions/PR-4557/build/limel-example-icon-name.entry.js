@@ -1,0 +1,1 @@
+import{r as e,h as r}from"./index-DO3fOmao.js";const a=class{constructor(r){e(this,r)}render(){return r("limel-icon",{key:"d449180b10f26efb9be0694567f2e023a1d97e3d",name:"happy"})}};export{a as limel_example_icon_name}
