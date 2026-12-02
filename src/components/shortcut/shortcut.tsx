@@ -154,7 +154,7 @@ export class Shortcut {
         );
     }
 
-    private renderLabel = (isLink: boolean) => {
+    private readonly renderLabel = (isLink: boolean) => {
         if (this.label) {
             return (
                 <span
@@ -167,7 +167,7 @@ export class Shortcut {
         }
     };
 
-    private getAriaLabel = () => {
+    private readonly getAriaLabel = () => {
         const parts = [this.label, this.link?.title, this.badge].filter(
             Boolean
         );
@@ -175,7 +175,7 @@ export class Shortcut {
         return parts.join('. ') || undefined;
     };
 
-    private renderNotification = (isLink: boolean) => {
+    private readonly renderNotification = (isLink: boolean) => {
         if (this.badge) {
             return (
                 <limel-badge
