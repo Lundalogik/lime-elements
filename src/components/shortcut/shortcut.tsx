@@ -1,6 +1,6 @@
-import { Component, Prop, h, Element, Host } from '@stencil/core';
+import { Component, Prop, h, Element, Host, Watch } from '@stencil/core';
 import { Link } from '../../global/shared-types/link.types';
-import { getRel } from '../../util/link-helper';
+import { getRel, hasUnsafeProtocol } from '../../util/link-helper';
 import { getMouseEventHandlers } from '../../util/3d-tilt-hover-effect';
 import { IconName } from '../../global/shared-types/icon.types';
 
@@ -62,8 +62,10 @@ export class Shortcut {
     private handleMouseEnter: () => void;
     private handleMouseLeave: () => void;
     private cleanup3dHoverEffect?: () => void;
+    private hrefWarnedAbout?: string;
 
     public componentWillLoad() {
+        this.warnAboutUnsafeHref();
         const { handleMouseEnter, handleMouseLeave, cleanup } =
             getMouseEventHandlers(this.host);
         this.handleMouseEnter = handleMouseEnter;
@@ -85,7 +87,7 @@ export class Shortcut {
             >
                 <a
                     aria-disabled={this.disabled ? 'true' : 'false'}
-                    href={this.disabled ? undefined : this.link?.href}
+                    href={this.disabled ? undefined : this.getSafeHref()}
                     role={this.disabled ? 'link' : undefined}
                     target={this.link?.target}
                     rel={rel}
@@ -99,6 +101,35 @@ export class Shortcut {
                 {this.renderLabel()}
                 {this.renderNotification()}
             </Host>
+        );
+    }
+
+    private getSafeHref(): string | undefined {
+        const href = this.link?.href;
+        if (href && !hasUnsafeProtocol(href)) {
+            return href;
+        }
+    }
+
+    // The watcher is active before the component has loaded, so without the
+    // memory of the last warning, a `link` that is set right after the
+    // element is created would be warned about twice.
+    @Watch('link')
+    protected warnAboutUnsafeHref() {
+        const href = this.link?.href;
+        const unsafeHref = href && hasUnsafeProtocol(href) ? href : undefined;
+        if (unsafeHref === this.hrefWarnedAbout) {
+            return;
+        }
+
+        this.hrefWarnedAbout = unsafeHref;
+        if (!unsafeHref) {
+            return;
+        }
+
+        console.warn(
+            'limel-shortcut: the `href` of the `link` is ignored, because it is not a string, or because a URL with its protocol can run a script.',
+            this.host
         );
     }
 

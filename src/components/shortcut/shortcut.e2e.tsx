@@ -314,6 +314,73 @@ describe('limel-shortcut', () => {
         });
     });
 
+    describe('when the href of the link can run a script', () => {
+        afterEach(() => {
+            vi.restoreAllMocks();
+        });
+
+        it.each([
+            ['javascript:alert(1)'],
+            [' JavaScript:alert(1)'],
+            ['data:text/html,x'],
+        ])('is not a link for %j', async (href) => {
+            vi.spyOn(console, 'warn').mockImplementation(() => {});
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.hasAttribute('href')).toBe(false);
+        });
+
+        it('warns once about it', async () => {
+            const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+            const { waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href: 'javascript:alert(1)' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            expect(warn).toHaveBeenCalledTimes(1);
+        });
+
+        it('names the shortcut in the warning', async () => {
+            const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href: 'javascript:alert(1)' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            expect(warn.mock.calls[0][1]).toBe(root);
+        });
+
+        it('is a link again when the href is replaced by a safe one', async () => {
+            vi.spyOn(console, 'warn').mockImplementation(() => {});
+            const { root, setProps, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href: 'javascript:alert(1)' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            await setProps({ link: { href: 'https://example.com' } });
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.getAttribute('href')).toEqual('https://example.com');
+        });
+    });
+
     describe('when the shortcut is removed while it is still hovered', () => {
         // `mouseleave` never fires in this case, so the 3d tilt effect's
         // `document` level `mousemove` listener has to be removed by the
