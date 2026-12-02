@@ -1,1 +1,0 @@
-import{h as r}from"./index-DO3fOmao.js";const o=({image:o,style:e,onError:l})=>{var a;return r("img",{src:o.src,alt:o.alt,loading:null!==(a=o.loading)&&void 0!==a?a:"lazy",referrerPolicy:o.referrerpolicy,style:e,onError:l})};export{o as I}
