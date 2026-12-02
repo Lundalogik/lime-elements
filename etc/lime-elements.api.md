@@ -911,6 +911,7 @@ export namespace Components {
     }
     export interface LimelShortcut {
         "badge"?: number | string;
+        "clickable"?: boolean;
         "disabled"?: boolean;
         "icon": IconName;
         "label"?: string;
@@ -3785,6 +3786,7 @@ export namespace JSX {
 
     export interface LimelShortcut {
         "badge"?: number | string;
+        "clickable"?: boolean;
         "disabled"?: boolean;
         "icon"?: IconName;
         "label"?: string;
@@ -3795,6 +3797,8 @@ export namespace JSX {
     export interface LimelShortcutAttributes {
         // (undocumented)
         "badge": string;
+        // (undocumented)
+        "clickable": boolean;
         // (undocumented)
         "disabled": boolean;
         // (undocumented)

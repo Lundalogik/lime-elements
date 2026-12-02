@@ -92,11 +92,12 @@ limel-3d-hover-effect-glow {
     @include mixins.parent-of-the-3d-element;
 }
 
-a:not([href]) {
+a:not([href], [role='button'][aria-disabled='false']) {
     border: 1px solid rgb(var(--contrast-800), 0.3);
 }
 
-a[href] {
+a[href],
+a[role='button'][aria-disabled='false'] {
     @include mixins.the-3d-element;
 
     @include mixins.the-3d-element--clickable;

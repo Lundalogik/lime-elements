@@ -14,6 +14,10 @@ import { Component, h } from '@stencil/core';
  *
  * A disabled shortcut does not pass on clicks, so the handler does not
  * need to check for that.
+ *
+ * If the click does not lead anywhere, such as when it opens a dialog,
+ * use `clickable` instead of a placeholder `href`. See the clickable
+ * example.
  */
 @Component({
     tag: 'limel-example-shortcut-with-click-handler',
