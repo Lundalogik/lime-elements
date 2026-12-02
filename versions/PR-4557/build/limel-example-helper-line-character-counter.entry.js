@@ -1,0 +1,1 @@
+import{r as e,h as r}from"./index-DO3fOmao.js";const t=class{constructor(r){e(this,r)}render(){return r("limel-helper-line",{key:"1c538e65367fe743a99f5705133b855dd4b8bdcf",length:10,maxLength:20,helperTextId:"tf-helper-text"})}};export{t as limel_example_helper_line_character_counter}

@@ -1,0 +1,1 @@
+import{r as n,h as e}from"./index-DO3fOmao.js";const r=class{constructor(e){n(this,e)}render(){return e("limel-markdown",{key:"2d983f98436e7d9de7adf5086d6cd948d0209989",value:"\nThree or more of…\n\n---\n\nHyphens,\n\n***\n\nAsterisks,\n\n___\n\nOr Underscores\n"})}};export{r as limel_example_markdown_horizontal_rule}

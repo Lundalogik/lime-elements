@@ -1,0 +1,1 @@
+import{r as t,h as i}from"./index-DO3fOmao.js";const e=class{constructor(i){t(this,i),this.link={href:"https://github.com",title:"Open Github",target:"_blank"}}render(){return i("limel-chip",{key:"4af3af930bd4ec5c702c9ba8b90dbbcdc6a2bf6b",text:"Github",icon:"github_copyrighted",link:this.link})}};export{e as limel_example_chip_link}
