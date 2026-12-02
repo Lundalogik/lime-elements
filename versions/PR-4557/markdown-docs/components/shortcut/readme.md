@@ -17,6 +17,11 @@ and does not look clickable. The same goes for a shortcut that is
 `disabled`, or one where the `href` of the `link` can run a script,
 such as a `javascript:` URL. Such an `href` is ignored.
 
+To handle a click yourself, for example with a router, still supply
+an `href` and call `preventDefault()` on the click. Without an `href`,
+the shortcut cannot be focused and does not look clickable. See the
+click handler example.
+
 ## Properties
 
 | Property   | Attribute  | Description                                                                                                                                                                                                         | Type               | Default     |
