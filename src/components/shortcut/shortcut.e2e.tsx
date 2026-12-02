@@ -381,13 +381,118 @@ describe('limel-shortcut', () => {
         });
     });
 
+    describe('interactivity', () => {
+        const getState = async (props: Record<string, any>) => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut label="iSpiffy" {...props}></limel-shortcut>
+            );
+            await waitForChanges();
+            const link = root.shadowRoot!.querySelector('a');
+
+            return {
+                cursor: getComputedStyle(link).cursor,
+                hasGlow: !!root.shadowRoot!.querySelector(
+                    'limel-3d-hover-effect-glow'
+                ),
+            };
+        };
+
+        it('invites a click when there is a link', async () => {
+            const { cursor, hasGlow } = await getState({
+                link: { href: 'https://example.com' },
+            });
+
+            expect(cursor).toEqual('pointer');
+            expect(hasGlow).toBe(true);
+        });
+
+        it('does not invite a click when there is no link', async () => {
+            const { cursor, hasGlow } = await getState({});
+
+            expect(cursor).not.toEqual('pointer');
+            expect(hasGlow).toBe(false);
+        });
+
+        it('shows that it is not allowed to click when disabled', async () => {
+            const { cursor, hasGlow } = await getState({
+                disabled: true,
+                link: { href: 'https://example.com' },
+            });
+
+            expect(cursor).toEqual('not-allowed');
+            expect(hasGlow).toBe(false);
+        });
+    });
+
+    describe('when hovered', () => {
+        const hoverAndMoveMouse = async (props: Record<string, any>) => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut label="iSpiffy" {...props}></limel-shortcut>
+            );
+            await waitForChanges();
+
+            root.dispatchEvent(new MouseEvent('mouseenter'));
+            moveMouse();
+
+            return root.style.getPropertyValue(TILT);
+        };
+
+        it('tilts when there is a link', async () => {
+            expect(await hoverAndMoveMouse({ link: { href: '#' } })).not.toBe(
+                ''
+            );
+        });
+
+        it('does not tilt when there is no link', async () => {
+            expect(await hoverAndMoveMouse({})).toBe('');
+        });
+
+        it('does not tilt when disabled', async () => {
+            expect(
+                await hoverAndMoveMouse({
+                    disabled: true,
+                    link: { href: '#' },
+                })
+            ).toBe('');
+        });
+    });
+
+    describe('without a link, the tile', () => {
+        it('has an edge of its own, because it has no shadow', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut label="iSpiffy"></limel-shortcut>
+            );
+            root.style.setProperty('--contrast-800', '128, 128, 128');
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(getComputedStyle(link).borderTopWidth).toEqual('1px');
+        });
+
+        it('has no border when it is a link', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href: '#' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(getComputedStyle(link).borderTopWidth).toEqual('0px');
+        });
+    });
+
     describe('when the shortcut is removed while it is still hovered', () => {
         // `mouseleave` never fires in this case, so the 3d tilt effect's
         // `document` level `mousemove` listener has to be removed by the
         // shortcut's `disconnectedCallback` instead.
         it('stops tilting', async () => {
             const { root, waitForChanges, unmount } = await render(
-                <limel-shortcut label="iSpiffy"></limel-shortcut>
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href: '#' }}
+                ></limel-shortcut>
             );
             await waitForChanges();
 
