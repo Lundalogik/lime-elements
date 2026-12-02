@@ -1,3 +1,19 @@
+## [40.36.0](https://github.com/Lundalogik/lime-elements/compare/v40.35.0...v40.36.0) (2026-12-02)
+
+### Features
+
+
+* **shortcut:** add a clickable property ([2faef43](https://github.com/Lundalogik/lime-elements/commit/2faef430ead73872d6244a2deb757d4de0ebbe20))
+* **shortcut:** show the label and the link title in a tooltip ([982ea0e](https://github.com/Lundalogik/lime-elements/commit/982ea0ee8cd27ed5abcd5f0f42f2bb83b300d351))
+### Bug Fixes
+
+
+* **shortcut:** announce the badge ([734b573](https://github.com/Lundalogik/lime-elements/commit/734b5735cb2683f338b3a648ac019ccff21a889f))
+* **shortcut:** do not follow the link of a disabled shortcut ([3bc217f](https://github.com/Lundalogik/lime-elements/commit/3bc217f3988894c4cccb2163dc4b6c524b2a2a1d))
+* **shortcut:** ignore a link href that can run a script ([7dcc242](https://github.com/Lundalogik/lime-elements/commit/7dcc242c88097ab94c58c82e4e0b59233753dcd6))
+* **shortcut:** only look clickable when it is a link ([af311a0](https://github.com/Lundalogik/lime-elements/commit/af311a0d4b3e85a53b8f29befa6674abe8859355))
+* **tooltip:** do not read a sentence of the name again in the description ([6b6cd22](https://github.com/Lundalogik/lime-elements/commit/6b6cd227977388e85bf72dc8680533205052b832))
+
 ## [40.35.0](https://github.com/Lundalogik/lime-elements/compare/v40.34.0...v40.35.0) (2026-12-02)
 
 ### Features
