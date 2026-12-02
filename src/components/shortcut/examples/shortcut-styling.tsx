@@ -18,13 +18,23 @@ export class ShortcutStylingExample {
 
     public render() {
         return [
-            <limel-shortcut icon="visual_studio" label="Visual Studio Code" />,
+            <limel-shortcut
+                icon="visual_studio"
+                label="Visual Studio Code"
+                link={{ href: 'https://code.visualstudio.com/' }}
+            />,
             <limel-shortcut
                 icon="skype_copyrighted"
                 label="Skype"
                 badge={this.label1}
+                link={{ href: 'https://www.skype.com/' }}
             />,
-            <limel-shortcut icon="slack" label="Slack" badge={this.label2} />,
+            <limel-shortcut
+                icon="slack"
+                label="Slack"
+                badge={this.label2}
+                link={{ href: 'https://slack.com/' }}
+            />,
         ];
     }
 }

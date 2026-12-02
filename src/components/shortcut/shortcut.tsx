@@ -15,8 +15,19 @@ const ANCHOR_ID = 'shortcut';
  * However, it is possible to override that behavior, by specifying a `target`
  * for the `link` property
  *
+ * A shortcut without a `link` is not interactive. It cannot be focused,
+ * and does not look clickable. The same goes for a shortcut that is
+ * `disabled`, or one where the `href` of the `link` can run a script,
+ * such as a `javascript:` URL. Such an `href` is ignored.
+ *
+ * To handle a click yourself, for example with a router, still supply
+ * an `href` and call `preventDefault()` on the click. Without an `href`,
+ * the shortcut cannot be focused and does not look clickable. See the
+ * click handler example.
+ *
  * @exampleComponent limel-example-shortcut-basic
  * @exampleComponent limel-example-shortcut-notification
+ * @exampleComponent limel-example-shortcut-disabled
  * @exampleComponent limel-example-shortcut-styling
  * @exampleComponent limel-example-shortcut-with-click-handler
  */
@@ -34,26 +45,36 @@ export class Shortcut {
     public icon: IconName;
 
     /**
-     * The text to show below the shortcut. Long label will be truncated.
+     * The text to show below the shortcut. A long label will be truncated.
+     * The label, and the `title` of the `link`, are shown in a tooltip
+     * when the shortcut is hovered.
      */
     @Prop({ reflect: true })
     public label?: string = null;
 
     /**
      * Set to `true` if shortcut is disabled.
+     * A disabled shortcut cannot be focused, does not navigate, and does
+     * not pass on clicks on it.
      */
     @Prop({ reflect: true })
     public disabled?: boolean = false;
 
     /**
      * If specified, will display a notification badge
-     * on the shortcut.
+     * on the shortcut. The badge is also announced by assistive technology,
+     * as the last part of the shortcut's accessible name.
+     * `0` and an empty string display no badge.
      */
     @Prop({ reflect: true })
     public badge?: number | string;
 
     /**
      * If supplied, the shortcut will be a clickable link.
+     *
+     * An `href` that is empty, or that can run a script, such as one with
+     * the protocol `javascript:`, is ignored, and the shortcut is then not
+     * a link.
      */
     @Prop()
     public link?: Link;
