@@ -6,6 +6,19 @@
 
 Example with click handler
 
+An application that has its own router can handle the navigation itself,
+to avoid reloading the whole page. To do that, still supply an `href`
+for the `link`. Without one, the shortcut cannot be focused with the
+keyboard and does not look clickable.
+
+In the click handler, let the browser do its work when the user holds
+down a modifier key (`Ctrl`, `Shift`, `Alt` or `Cmd`) while clicking,
+for example to open the link in a new tab. Otherwise, call
+`preventDefault()` on the event, and navigate with the router.
+
+A disabled shortcut does not pass on clicks, so the handler does not
+need to check for that.
+
 ## Dependencies
 
 ### Depends on
