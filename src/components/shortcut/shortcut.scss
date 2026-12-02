@@ -31,6 +31,14 @@
 }
 
 :host(limel-shortcut[disabled]) {
+    pointer-events: none;
+
+    a,
+    span,
+    limel-badge {
+        pointer-events: auto;
+    }
+
     a {
         opacity: 0.5;
         box-shadow: unset;

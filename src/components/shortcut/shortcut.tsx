@@ -84,13 +84,14 @@ export class Shortcut {
                 onMouseLeave={this.handleMouseLeave}
             >
                 <a
-                    aria-disabled={this.disabled}
-                    href={this.link?.href}
+                    aria-disabled={this.disabled ? 'true' : 'false'}
+                    href={this.disabled ? undefined : this.link?.href}
+                    role={this.disabled ? 'link' : undefined}
                     target={this.link?.target}
                     rel={rel}
-                    tabindex="0"
                     aria-label={this.getAriaLabel()}
                     title={this.link?.title}
+                    onClick={this.stopClickWhenDisabled}
                 >
                     <limel-icon name={this.icon} />
                     <limel-3d-hover-effect-glow />
@@ -103,7 +104,11 @@ export class Shortcut {
 
     private renderLabel = () => {
         if (this.label) {
-            return <span aria-hidden="true">{this.label}</span>;
+            return (
+                <span aria-hidden="true" onClick={this.stopClickWhenDisabled}>
+                    {this.label}
+                </span>
+            );
         }
     };
 
@@ -123,7 +128,21 @@ export class Shortcut {
 
     private renderNotification = () => {
         if (this.badge) {
-            return <limel-badge label={this.badge} />;
+            return (
+                <limel-badge
+                    label={this.badge}
+                    onClick={this.stopClickWhenDisabled}
+                />
+            );
         }
+    };
+
+    private readonly stopClickWhenDisabled = (event: MouseEvent) => {
+        if (!this.disabled) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
     };
 }
