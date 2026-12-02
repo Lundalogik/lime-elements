@@ -1,1 +1,0 @@
-import{h as o}from"./index-DO3fOmao.js";function n(n,r){var i;if(!(null===(i=null==n?void 0:n.name)||void 0===i?void 0:i.includes("-")))return;const t=n.name,e=n.props||{},l=[r,e.class].filter(Boolean).join(" ")||void 0;return o(t,Object.assign({},e,{class:l}))}export{n as r}

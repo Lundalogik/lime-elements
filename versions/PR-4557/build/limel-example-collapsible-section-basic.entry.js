@@ -1,1 +1,0 @@
-import{r as e,h as a}from"./index-DO3fOmao.js";const s=class{constructor(a){e(this,a)}render(){return a("limel-collapsible-section",{key:"2b63c98e023e861ac95682c8442d76d950d82028",header:"Header"},a("p",{key:"647024bda97a6036bdef20f5f6b224fb9e4d8526"},"Body"))}};export{s as limel_example_collapsible_section_basic}
