@@ -5,8 +5,9 @@ import { getHotkeyAriaLabel } from '../hotkey/get-hotkey-aria-label';
 /**
  * Get the text that a screen reader should read as the description of the
  * element that a tooltip describes. The label and the helper label are left
- * out when they only repeat the name of the element, or the text of one of
- * its parts, so that they are not read twice.
+ * out when they only repeat the name of the element, one or more
+ * consecutive sentences of its `aria-label`, or the text of one of its
+ * parts, so that they are not read twice.
  *
  * @param element
  * @param label
@@ -39,7 +40,7 @@ function getHotkeyText(hotkey?: string): string | undefined {
 function getNames(element: HTMLElement): string[] {
     const ariaLabel = element.getAttribute('aria-label')?.trim();
     if (ariaLabel) {
-        return [ariaLabel];
+        return getRunsOfSentences(ariaLabel);
     }
 
     const labelled = [...element.querySelectorAll('[aria-label]')];
@@ -51,6 +52,18 @@ function getNames(element: HTMLElement): string[] {
             labelledElement.getAttribute('aria-label')
         ),
     ].filter(Boolean);
+}
+
+function getRunsOfSentences(text: string): string[] {
+    const sentences = text.split('. ');
+    const runs: string[] = [];
+    for (let start = 0; start < sentences.length; start++) {
+        for (let end = start + 1; end <= sentences.length; end++) {
+            runs.push(sentences.slice(start, end).join('. '));
+        }
+    }
+
+    return runs;
 }
 
 function normalize(text: string): string {
