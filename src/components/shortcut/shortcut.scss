@@ -41,7 +41,6 @@
 
     a {
         opacity: 0.5;
-        box-shadow: unset;
         cursor: not-allowed;
     }
 }
@@ -93,7 +92,11 @@ limel-3d-hover-effect-glow {
     @include mixins.parent-of-the-3d-element;
 }
 
-a {
+a:not([href]) {
+    border: 1px solid rgb(var(--contrast-800), 0.3);
+}
+
+a[href] {
     @include mixins.the-3d-element;
 
     @include mixins.the-3d-element--clickable;

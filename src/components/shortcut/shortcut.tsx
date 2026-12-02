@@ -79,15 +79,16 @@ export class Shortcut {
 
     public render() {
         const rel = getRel(this.link?.target, this.link?.rel);
+        const href = this.disabled ? undefined : this.getSafeHref();
 
         return (
             <Host
-                onMouseEnter={this.handleMouseEnter}
+                onMouseEnter={href ? this.handleMouseEnter : undefined}
                 onMouseLeave={this.handleMouseLeave}
             >
                 <a
                     aria-disabled={this.disabled ? 'true' : 'false'}
-                    href={this.disabled ? undefined : this.getSafeHref()}
+                    href={href}
                     role={this.disabled ? 'link' : undefined}
                     target={this.link?.target}
                     rel={rel}
@@ -96,7 +97,7 @@ export class Shortcut {
                     onClick={this.stopClickWhenDisabled}
                 >
                     <limel-icon name={this.icon} />
-                    <limel-3d-hover-effect-glow />
+                    {href && <limel-3d-hover-effect-glow />}
                 </a>
                 {this.renderLabel()}
                 {this.renderNotification()}
