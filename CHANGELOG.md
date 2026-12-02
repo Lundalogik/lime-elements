@@ -1,3 +1,11 @@
+## [40.35.0](https://github.com/Lundalogik/lime-elements/compare/v40.34.0...v40.35.0) (2026-12-02)
+
+### Features
+
+
+* **table:** add limel-table-next, a table drawn without Tabulator ([d806691](https://github.com/Lundalogik/lime-elements/commit/d806691b4d05c58283ea4446798fe0c686dd8855))
+* **table:** draw limel-table-next when useNewLimelTable is on ([b783aa5](https://github.com/Lundalogik/lime-elements/commit/b783aa5f6063a6df1dae8973ee93e150e3c2e9b8))
+
 ## [40.34.0](https://github.com/Lundalogik/lime-elements/compare/v40.33.0...v40.34.0) (2026-11-30)
 
 ### Features
