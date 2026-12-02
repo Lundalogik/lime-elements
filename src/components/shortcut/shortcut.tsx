@@ -4,6 +4,8 @@ import { getRel, hasUnsafeProtocol } from '../../util/link-helper';
 import { getMouseEventHandlers } from '../../util/3d-tilt-hover-effect';
 import { IconName } from '../../global/shared-types/icon.types';
 
+const ANCHOR_ID = 'shortcut';
+
 /**
  * This component can be used on places such as a start page or a dashboard.
  * Clicking on the component should navigate the user to a new screen,
@@ -88,13 +90,13 @@ export class Shortcut {
                 onMouseLeave={this.handleMouseLeave}
             >
                 <a
+                    id={ANCHOR_ID}
                     aria-disabled={this.disabled ? 'true' : 'false'}
                     href={href}
                     role={this.disabled ? 'link' : undefined}
                     target={this.link?.target}
                     rel={rel}
                     aria-label={isLink ? this.getAriaLabel() : undefined}
-                    title={this.link?.title}
                     onClick={this.stopClickWhenDisabled}
                 >
                     <limel-icon name={this.icon} />
@@ -102,9 +104,26 @@ export class Shortcut {
                 </a>
                 {this.renderLabel(isLink)}
                 {this.renderNotification(isLink)}
+                {this.renderTooltip()}
             </Host>
         );
     }
+
+    private readonly renderTooltip = () => {
+        const title = this.link?.title;
+        const label = this.label || title;
+        if (!label) {
+            return;
+        }
+
+        return (
+            <limel-tooltip
+                elementId={ANCHOR_ID}
+                label={label}
+                helperLabel={this.label ? title : undefined}
+            />
+        );
+    };
 
     private getSafeHref(): string | undefined {
         const href = this.link?.href;
