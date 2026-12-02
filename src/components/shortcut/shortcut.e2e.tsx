@@ -72,9 +72,16 @@ describe('limel-shortcut', () => {
             await waitForChanges();
         });
 
-        it('sets the `title` attribute on the `link`', () => {
+        it('shows the `title` in a tooltip', () => {
+            const tooltip = root.shadowRoot!.querySelector('limel-tooltip');
+            expect(tooltip.getAttribute('label')).toEqual(
+                'Open the iSpiffy app'
+            );
+        });
+
+        it('does not also set a native `title` on the `link`', () => {
             const link = root.shadowRoot!.querySelector('a');
-            expect(link.getAttribute('title')).toEqual('Open the iSpiffy app');
+            expect(link.hasAttribute('title')).toBe(false);
         });
 
         it('includes the `title` in `aria-label`', () => {
@@ -92,9 +99,9 @@ describe('limel-shortcut', () => {
                 await waitForChanges();
             });
 
-            it('uses the new `title`', () => {
-                const link = root.shadowRoot!.querySelector('a');
-                expect(link.getAttribute('title')).toEqual(
+            it('shows the new `title` in the tooltip', () => {
+                const tooltip = root.shadowRoot!.querySelector('limel-tooltip');
+                expect(tooltip.getAttribute('label')).toEqual(
                     'I need a cup of tea'
                 );
             });
@@ -490,6 +497,73 @@ describe('limel-shortcut', () => {
                     .querySelector('limel-badge')
                     .hasAttribute('aria-hidden')
             ).toBe(false);
+        });
+    });
+
+    describe('tooltip', () => {
+        const getTooltip = async (props: Record<string, any>) => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut {...props}></limel-shortcut>
+            );
+            await waitForChanges();
+
+            return {
+                anchor: root.shadowRoot!.querySelector('a'),
+                tooltip: root.shadowRoot!.querySelector('limel-tooltip'),
+            };
+        };
+
+        it('describes the link', async () => {
+            const { anchor, tooltip } = await getTooltip({
+                label: 'iSpiffy',
+            });
+
+            expect(tooltip.getAttribute('element-id')).toEqual(anchor.id);
+        });
+
+        it('shows the label, and the `link` `title` as helper text', async () => {
+            const { tooltip } = await getTooltip({
+                label: 'iSpiffy',
+                link: { href: '#', title: 'Open the iSpiffy app' },
+            });
+
+            expect(tooltip.getAttribute('label')).toEqual('iSpiffy');
+            expect(tooltip.getAttribute('helper-label')).toEqual(
+                'Open the iSpiffy app'
+            );
+        });
+
+        it('shows the `link` `title` when there is no label', async () => {
+            const { tooltip } = await getTooltip({
+                link: { href: '#', title: 'Open the iSpiffy app' },
+            });
+
+            expect(tooltip.getAttribute('label')).toEqual(
+                'Open the iSpiffy app'
+            );
+            expect(tooltip.hasAttribute('helper-label')).toBe(false);
+        });
+
+        it('is there even when the label is not truncated', async () => {
+            const { tooltip } = await getTooltip({ label: 'Hi' });
+
+            expect(tooltip.getAttribute('label')).toEqual('Hi');
+        });
+
+        it('does not make a screen reader read the name again as the description', async () => {
+            const { anchor } = await getTooltip({
+                label: 'iSpiffy',
+                badge: 3,
+                link: { href: '#', title: 'Open the iSpiffy app' },
+            });
+
+            expect(anchor.hasAttribute('aria-description')).toBe(false);
+        });
+
+        it('is not there when there is neither a label nor a `title`', async () => {
+            const { tooltip } = await getTooltip({});
+
+            expect(tooltip).toBeNull();
         });
     });
 
