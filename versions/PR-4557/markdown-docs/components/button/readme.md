@@ -106,6 +106,7 @@ primary and secondary actions, see our
  - [limel-example-scroller-vertical](../scroller/examples)
  - [limel-example-select-change-options](../select/examples)
  - [limel-example-select-dialog](../select/examples)
+ - [limel-example-shortcut-clickable](../shortcut/examples)
  - [limel-example-side-panel-accessibility](../side-panel/examples)
  - [limel-example-side-panel-actions](../side-panel/examples)
  - [limel-example-side-panel-basic](../side-panel/examples)
@@ -218,6 +219,7 @@ graph TD;
   limel-example-scroller-vertical --> limel-button
   limel-example-select-change-options --> limel-button
   limel-example-select-dialog --> limel-button
+  limel-example-shortcut-clickable --> limel-button
   limel-example-side-panel-accessibility --> limel-button
   limel-example-side-panel-actions --> limel-button
   limel-example-side-panel-basic --> limel-button

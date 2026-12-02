@@ -19,6 +19,10 @@ for example to open the link in a new tab. Otherwise, call
 A disabled shortcut does not pass on clicks, so the handler does not
 need to check for that.
 
+If the click does not lead anywhere, such as when it opens a dialog,
+use `clickable` instead of a placeholder `href`. See the clickable
+example.
+
 ## Dependencies
 
 ### Depends on
