@@ -1,0 +1,1 @@
+import{r as e,h as r}from"./index-DO3fOmao.js";const a=class{constructor(r){e(this,r)}render(){return r("limel-form-header",{key:"194f3637aaa2f03bfde9c700994d623ec11a5fab",heading:"Contact",description:"How we reach **you**. Use your work details.",help:"We only use these details to answer your questions."})}};export{a as limel_example_form_header_basic}
