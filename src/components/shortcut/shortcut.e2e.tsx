@@ -197,6 +197,123 @@ describe('limel-shortcut', () => {
         });
     });
 
+    describe('when disabled and a link is supplied', () => {
+        let root: HTMLElement;
+
+        beforeEach(async () => {
+            const result = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    badge="3"
+                    disabled={true}
+                    link={{ href: 'https://example.com' }}
+                ></limel-shortcut>
+            );
+            root = result.root;
+            await result.waitForChanges();
+        });
+
+        it('is not a followable link', () => {
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.hasAttribute('href')).toBe(false);
+        });
+
+        it('is announced as an unavailable link', () => {
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.getAttribute('role')).toEqual('link');
+            expect(link.getAttribute('aria-disabled')).toEqual('true');
+        });
+
+        it('cannot be reached with the keyboard', () => {
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.hasAttribute('tabindex')).toBe(false);
+        });
+
+        it.each([['a'], ['span'], ['limel-badge']])(
+            'does not pass a click on the %s to the host',
+            (selector) => {
+                let clicks = 0;
+                root.addEventListener('click', () => clicks++);
+
+                root.shadowRoot!.querySelector(selector).dispatchEvent(
+                    new MouseEvent('click', { bubbles: true, composed: true })
+                );
+
+                expect(clicks).toBe(0);
+            }
+        );
+    });
+
+    describe('the space around the tile', () => {
+        const getElementInTheCorner = async (props: Record<string, any>) => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href: '#' }}
+                    {...props}
+                ></limel-shortcut>
+            );
+            root.style.width = '5rem';
+            root.style.height = '6rem';
+            await waitForChanges();
+
+            const { left, top } = root.getBoundingClientRect();
+
+            return {
+                root,
+                hit: document.elementFromPoint(left + 1, top + 1),
+            };
+        };
+
+        it('is part of the shortcut when it is not disabled', async () => {
+            const { root, hit } = await getElementInTheCorner({});
+
+            expect(hit).toBe(root);
+        });
+
+        it('is not hit when it is disabled, so clicks do not reach the host', async () => {
+            const { root, hit } = await getElementInTheCorner({
+                disabled: true,
+            });
+
+            expect(hit).not.toBe(root);
+        });
+    });
+
+    describe('when not disabled and a link is supplied', () => {
+        it('is a link that can be reached with the keyboard', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href: 'https://example.com' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.getAttribute('href')).toEqual('https://example.com');
+            expect(link.hasAttribute('role')).toBe(false);
+        });
+
+        it('passes a click on to the host', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    link={{ href: '#' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+            let clicks = 0;
+            root.addEventListener('click', () => clicks++);
+
+            root.shadowRoot!.querySelector('a').dispatchEvent(
+                new MouseEvent('click', { bubbles: true, composed: true })
+            );
+
+            expect(clicks).toBe(1);
+        });
+    });
+
     describe('when the shortcut is removed while it is still hovered', () => {
         // `mouseleave` never fires in this case, so the 3d tilt effect's
         // `document` level `mousemove` listener has to be removed by the
