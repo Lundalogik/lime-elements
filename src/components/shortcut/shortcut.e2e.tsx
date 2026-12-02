@@ -567,6 +567,169 @@ describe('limel-shortcut', () => {
         });
     });
 
+    describe('when clickable and there is no link', () => {
+        let root: HTMLElement;
+        let link: HTMLAnchorElement;
+        let clicks: number;
+
+        const renderShortcut = async (props: Record<string, any> = {}) => {
+            const result = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    badge={3}
+                    clickable={true}
+                    {...props}
+                ></limel-shortcut>
+            );
+            root = result.root;
+            await result.waitForChanges();
+            link = root.shadowRoot!.querySelector('a');
+            clicks = 0;
+            root.addEventListener('click', () => clicks++);
+        };
+
+        const press = (key: string) =>
+            link.dispatchEvent(
+                new KeyboardEvent('keydown', {
+                    key,
+                    bubbles: true,
+                    composed: true,
+                    cancelable: true,
+                })
+            );
+
+        it('is announced as a button, and can be reached with the keyboard', async () => {
+            await renderShortcut();
+
+            expect(link.getAttribute('role')).toEqual('button');
+            expect(link.getAttribute('tabindex')).toEqual('0');
+            expect(link.hasAttribute('href')).toBe(false);
+        });
+
+        it('is named like a link', async () => {
+            await renderShortcut();
+
+            expect(link.getAttribute('aria-label')).toEqual('iSpiffy. 3');
+            expect(
+                root
+                    .shadowRoot!.querySelector('span')
+                    .getAttribute('aria-hidden')
+            ).toEqual('true');
+        });
+
+        it('looks clickable', async () => {
+            await renderShortcut();
+
+            expect(getComputedStyle(link).cursor).toEqual('pointer');
+            expect(
+                root.shadowRoot!.querySelector('limel-3d-hover-effect-glow')
+            ).not.toBeNull();
+        });
+
+        it.each([['Enter'], [' ']])('is clicked by %j', async (key) => {
+            await renderShortcut();
+
+            press(key);
+
+            expect(clicks).toBe(1);
+        });
+
+        it('is not clicked by other keys', async () => {
+            await renderShortcut();
+
+            press('a');
+
+            expect(clicks).toBe(0);
+        });
+
+        it('tilts when hovered', async () => {
+            await renderShortcut();
+
+            root.dispatchEvent(new MouseEvent('mouseenter'));
+            moveMouse();
+
+            expect(root.style.getPropertyValue(TILT)).not.toBe('');
+        });
+
+        it('is treated as a button when the href of the link can run a script', async () => {
+            vi.spyOn(console, 'warn').mockImplementation(() => {});
+            await renderShortcut({ link: { href: 'javascript:alert(1)' } });
+            vi.restoreAllMocks();
+
+            expect(link.getAttribute('role')).toEqual('button');
+            expect(link.hasAttribute('href')).toBe(false);
+        });
+
+        describe('and a link is supplied', () => {
+            it('stays a link, and is not announced as a button', async () => {
+                await renderShortcut({
+                    link: { href: 'https://example.com' },
+                });
+
+                expect(link.getAttribute('href')).toEqual(
+                    'https://example.com'
+                );
+                expect(link.hasAttribute('role')).toBe(false);
+            });
+
+            it('does not click on a key press', async () => {
+                await renderShortcut({
+                    link: { href: 'https://example.com' },
+                });
+
+                press('Enter');
+
+                expect(clicks).toBe(0);
+            });
+        });
+
+        describe('and the shortcut is disabled', () => {
+            beforeEach(async () => {
+                await renderShortcut({ disabled: true });
+            });
+
+            it.each([['Enter'], [' ']])('is not clicked by %j', (key) => {
+                press(key);
+
+                expect(clicks).toBe(0);
+            });
+
+            it('is announced as a disabled button, that cannot be reached with the keyboard', () => {
+                expect(link.getAttribute('role')).toEqual('button');
+                expect(link.getAttribute('aria-disabled')).toEqual('true');
+                expect(link.hasAttribute('tabindex')).toBe(false);
+            });
+
+            it('does not look clickable', () => {
+                expect(getComputedStyle(link).cursor).toEqual('not-allowed');
+                expect(
+                    root.shadowRoot!.querySelector('limel-3d-hover-effect-glow')
+                ).toBeNull();
+            });
+
+            it('does not pass on a click', () => {
+                link.dispatchEvent(
+                    new MouseEvent('click', { bubbles: true, composed: true })
+                );
+
+                expect(clicks).toBe(0);
+            });
+        });
+    });
+
+    describe('when not clickable and there is no link', () => {
+        it('is not a button, and cannot be reached with the keyboard', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut label="iSpiffy"></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.hasAttribute('role')).toBe(false);
+            expect(link.hasAttribute('tabindex')).toBe(false);
+        });
+    });
+
     describe('when hovered', () => {
         const hoverAndMoveMouse = async (props: Record<string, any>) => {
             const { root, waitForChanges } = await render(

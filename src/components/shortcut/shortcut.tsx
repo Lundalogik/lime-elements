@@ -3,6 +3,7 @@ import { Link } from '../../global/shared-types/link.types';
 import { getRel, hasUnsafeProtocol } from '../../util/link-helper';
 import { getMouseEventHandlers } from '../../util/3d-tilt-hover-effect';
 import { IconName } from '../../global/shared-types/icon.types';
+import { clickOnEnterOrSpace } from '../../util/click-on-enter-or-space';
 
 const ANCHOR_ID = 'shortcut';
 
@@ -20,15 +21,17 @@ const ANCHOR_ID = 'shortcut';
  * `disabled`, or one where the `href` of the `link` can run a script,
  * such as a `javascript:` URL. Such an `href` is ignored.
  *
- * To handle a click yourself, for example with a router, still supply
- * an `href` and call `preventDefault()` on the click. Without an `href`,
- * the shortcut cannot be focused and does not look clickable. See the
- * click handler example.
+ * If a click should act on something other than navigation, such as
+ * opening a dialog, set `clickable` and listen for the `click` event.
+ * To handle navigation yourself, for example with a router, still supply
+ * an `href` and call `preventDefault()` on the click. See the click
+ * handler example.
  *
  * @exampleComponent limel-example-shortcut-basic
  * @exampleComponent limel-example-shortcut-notification
  * @exampleComponent limel-example-shortcut-disabled
  * @exampleComponent limel-example-shortcut-styling
+ * @exampleComponent limel-example-shortcut-clickable
  * @exampleComponent limel-example-shortcut-with-click-handler
  */
 
@@ -79,6 +82,23 @@ export class Shortcut {
     @Prop()
     public link?: Link;
 
+    /**
+     * Set to `true` if the shortcut should act on a click, but has no URL to
+     * navigate to. For instance, when a click opens a dialog.
+     * Listen for the `click` event on the shortcut itself.
+     *
+     * The shortcut then looks and behaves like one with a `link`: it gets
+     * a shadow, `cursor: pointer`, and on hover the elevation, the tilt that
+     * follows the cursor, and the glow. It can also be reached with the
+     * keyboard, where it is announced as a button, and pressing `Enter`
+     * or `Space` clicks it.
+     *
+     * Has no effect when a `link` is supplied, since the shortcut then is a
+     * link. Prefer a `link` whenever there is somewhere to go.
+     */
+    @Prop({ reflect: true })
+    public clickable? = false;
+
     @Element()
     private host: HTMLElement;
 
@@ -103,28 +123,36 @@ export class Shortcut {
     public render() {
         const rel = getRel(this.link?.target, this.link?.rel);
         const href = this.disabled ? undefined : this.getSafeHref();
-        const isLink = !!href || this.disabled;
+        const actsAsButton = this.clickable && !this.getSafeHref();
+        const isClickable = !!href || (actsAsButton && !this.disabled);
+        const isNamed = !!href || this.disabled || actsAsButton;
 
         return (
             <Host
-                onMouseEnter={href ? this.handleMouseEnter : undefined}
+                onMouseEnter={isClickable ? this.handleMouseEnter : undefined}
                 onMouseLeave={this.handleMouseLeave}
             >
                 <a
                     id={ANCHOR_ID}
                     aria-disabled={this.disabled ? 'true' : 'false'}
                     href={href}
-                    role={this.disabled ? 'link' : undefined}
+                    role={this.getRole(actsAsButton)}
+                    tabindex={actsAsButton && !this.disabled ? 0 : undefined}
                     target={this.link?.target}
                     rel={rel}
-                    aria-label={isLink ? this.getAriaLabel() : undefined}
+                    aria-label={isNamed ? this.getAriaLabel() : undefined}
                     onClick={this.stopClickWhenDisabled}
+                    onKeyDown={
+                        actsAsButton && !this.disabled
+                            ? this.handleKeyDown
+                            : undefined
+                    }
                 >
                     <limel-icon name={this.icon} />
-                    {href && <limel-3d-hover-effect-glow />}
+                    {isClickable && <limel-3d-hover-effect-glow />}
                 </a>
-                {this.renderLabel(isLink)}
-                {this.renderNotification(isLink)}
+                {this.renderLabel(isNamed)}
+                {this.renderNotification(isNamed)}
                 {this.renderTooltip()}
             </Host>
         );
@@ -145,6 +173,14 @@ export class Shortcut {
             />
         );
     };
+
+    private getRole(actsAsButton: boolean): string | undefined {
+        if (actsAsButton) {
+            return 'button';
+        }
+
+        return this.disabled ? 'link' : undefined;
+    }
 
     private getSafeHref(): string | undefined {
         const href = this.link?.href;
@@ -175,11 +211,11 @@ export class Shortcut {
         );
     }
 
-    private readonly renderLabel = (isLink: boolean) => {
+    private readonly renderLabel = (isNamed: boolean) => {
         if (this.label) {
             return (
                 <span
-                    aria-hidden={isLink ? 'true' : undefined}
+                    aria-hidden={isNamed ? 'true' : undefined}
                     onClick={this.stopClickWhenDisabled}
                 >
                     {this.label}
@@ -196,16 +232,20 @@ export class Shortcut {
         return parts.join('. ') || undefined;
     };
 
-    private readonly renderNotification = (isLink: boolean) => {
+    private readonly renderNotification = (isNamed: boolean) => {
         if (this.badge) {
             return (
                 <limel-badge
-                    aria-hidden={isLink ? 'true' : undefined}
+                    aria-hidden={isNamed ? 'true' : undefined}
                     label={this.badge}
                     onClick={this.stopClickWhenDisabled}
                 />
             );
         }
+    };
+
+    private readonly handleKeyDown = (event: KeyboardEvent) => {
+        clickOnEnterOrSpace(event, this.host);
     };
 
     private readonly stopClickWhenDisabled = (event: MouseEvent) => {
