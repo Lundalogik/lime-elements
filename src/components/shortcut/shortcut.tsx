@@ -224,6 +224,9 @@ export class Shortcut {
         }
     };
 
+    // The badge is added to the name without saying what it counts, until
+    // `limel-badge` can tell:
+    // https://github.com/Lundalogik/lime-elements/issues/4558
     private readonly getAriaLabel = () => {
         const parts = [this.label, this.link?.title, this.badge].filter(
             Boolean
