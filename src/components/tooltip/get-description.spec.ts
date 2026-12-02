@@ -90,6 +90,36 @@ describe('getDescription()', () => {
         });
     });
 
+    describe('when the aria-label is made of sentences', () => {
+        it('leaves out a label and a helper label that repeat the sentences', () => {
+            const owner = createOwner({
+                ariaLabel: 'Messages. Open the inbox. 3',
+            });
+
+            expect(getDescription(owner, 'Messages', 'Open the inbox')).toBe(
+                ''
+            );
+        });
+
+        it('leaves out a label that is made of several sentences of the name', () => {
+            const owner = createOwner({
+                ariaLabel: 'Messages. Open the inbox. Go',
+            });
+
+            expect(
+                getDescription(owner, 'Messages. Open the inbox', 'Go')
+            ).toBe('');
+        });
+
+        it('keeps a label that is only part of a sentence', () => {
+            const owner = createOwner({
+                ariaLabel: 'Messages. Open the inbox',
+            });
+
+            expect(getDescription(owner, 'Open')).toBe('Open');
+        });
+    });
+
     describe('when the owner is made of parts', () => {
         it('leaves out a label and a helper label that repeat the parts', () => {
             const owner = createOwner({ parts: ['Jan', '42'] });
