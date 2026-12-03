@@ -1,1 +1,1 @@
-import{r as e,h as t}from"./index-DO3fOmao.js";const o=class{constructor(t){e(this,t)}render(){return t("limel-button",{key:"25c0cd38fc3b865f338e39d486b91d4a2888c372",label:"My Button",disabled:!0,loading:!0})}};export{o as limel_example_button_loading}
+import{r as e,h as t}from"./index-DO3fOmao.js";const o=class{constructor(t){e(this,t)}render(){return t("limel-button",{key:"3f5c628b1d1e0f8c6653c5333c39cc440012ac56",label:"My Button",disabled:!0,loading:!0})}};export{o as limel_example_button_loading}

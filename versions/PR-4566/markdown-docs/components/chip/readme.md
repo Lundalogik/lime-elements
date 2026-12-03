@@ -74,6 +74,7 @@ or navigating to a page with more information about the item in the shopping lis
  - [limel-chip-set](../chip-set)
  - [limel-email-viewer](../email-viewer)
  - [limel-example-badge-colors](../badge/examples)
+ - [limel-example-badge-max-width](../badge/examples)
  - [limel-example-chip-aria-role](examples)
  - [limel-example-chip-badge](examples)
  - [limel-example-chip-button](examples)
@@ -137,6 +138,7 @@ graph TD;
   limel-chip-set --> limel-chip
   limel-email-viewer --> limel-chip
   limel-example-badge-colors --> limel-chip
+  limel-example-badge-max-width --> limel-chip
   limel-example-chip-aria-role --> limel-chip
   limel-example-chip-badge --> limel-chip
   limel-example-chip-button --> limel-chip

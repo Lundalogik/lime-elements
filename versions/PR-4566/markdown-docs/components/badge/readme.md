@@ -31,6 +31,7 @@ who hover the badge see the same text in a tooltip.
  - [limel-example-badge-basic](examples)
  - [limel-example-badge-colors](examples)
  - [limel-example-badge-description](examples)
+ - [limel-example-badge-max-width](examples)
  - [limel-example-badge-number](examples)
  - [limel-example-badge-string](examples)
  - [limel-info-tile](../info-tile)
@@ -57,6 +58,7 @@ graph TD;
   limel-example-badge-basic --> limel-badge
   limel-example-badge-colors --> limel-badge
   limel-example-badge-description --> limel-badge
+  limel-example-badge-max-width --> limel-badge
   limel-example-badge-number --> limel-badge
   limel-example-badge-string --> limel-badge
   limel-info-tile --> limel-badge
