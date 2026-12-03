@@ -270,4 +270,47 @@ describe('a component that shows a limel-badge', () => {
             );
         });
     });
+
+    describe('limel-menu-item-meta', () => {
+        it('reads the description of the badge', async () => {
+            await renderAndWait(<limel-menu-item-meta badge={badge} />);
+
+            expect(await getAccessibleNames('StaticText')).toEqual([
+                '1234 unread emails',
+            ]);
+        });
+
+        it('gives the badge its colors', async () => {
+            const { root } = await renderAndWait(
+                <limel-menu-item-meta badge={badge} />
+            );
+
+            expect(
+                colorsOf(root.shadowRoot.querySelector('limel-badge'))
+            ).toEqual(colored);
+        });
+
+        it('shows a number as it is, without abbreviating it', async () => {
+            const { root } = await renderAndWait(
+                <limel-menu-item-meta badge={1234} />
+            );
+
+            expect(root.shadowRoot.querySelector('limel-badge').label).toBe(
+                '1234'
+            );
+        });
+    });
+
+    describe('limel-menu-list', () => {
+        it('passes the whole badge of an item on to the badge', async () => {
+            const { root } = await renderAndWait(
+                <limel-menu-list items={[{ text: 'Inbox', badge: badge }]} />
+            );
+            const meta = root.shadowRoot.querySelector('limel-menu-item-meta');
+
+            expect(
+                colorsOf(meta.shadowRoot.querySelector('limel-badge'))
+            ).toEqual(colored);
+        });
+    });
 });

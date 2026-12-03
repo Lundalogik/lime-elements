@@ -1,5 +1,7 @@
 import { Component, Host, Prop, h } from '@stencil/core';
 import { normalizeHotkeyString } from '../../../util/hotkeys';
+import { Badge } from '../../../global/shared-types/badge.types';
+import { getBadgeProps } from '../../badge/get-badge-props';
 
 /**
  * Meta content for menu list items
@@ -36,10 +38,11 @@ export class MenuItemMeta {
     public disabled = false;
 
     /**
-     * Optional badge value
+     * Optional badge. Use a `Badge` to also say what the badge counts,
+     * and to give it colors.
      */
     @Prop()
-    public badge?: string | number;
+    public badge?: string | number | Badge;
 
     /**
      * Shows a submenu chevron to indicate nested items
@@ -77,7 +80,14 @@ export class MenuItemMeta {
             return;
         }
 
-        return <limel-badge label={String(this.badge)} />;
+        const { label, ...props } = getBadgeProps(this.badge);
+
+        return (
+            <limel-badge
+                {...props}
+                label={label === undefined ? undefined : String(label)}
+            />
+        );
     }
 
     private renderChevron() {
