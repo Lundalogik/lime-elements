@@ -34,7 +34,7 @@ export const DEFAULT_MARKDOWN_WHITELIST: CustomElementDefinition[] = [
     },
     {
         tagName: 'limel-badge',
-        attributes: ['label'],
+        attributes: ['label', 'description'],
     },
     {
         tagName: 'limel-callout',
