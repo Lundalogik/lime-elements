@@ -36,6 +36,12 @@ describe('getBadgeProps()', () => {
         });
     });
 
+    it('passes on the maximum width as a CSS property of the badge', () => {
+        expect(getBadgeProps({ label: 5, maxWidth: '5rem' }).style).toEqual({
+            '--badge-max-width': '5rem',
+        });
+    });
+
     it('sets only the color that is given', () => {
         expect(getBadgeProps({ backgroundColor: 'red' }).style).toEqual({
             '--badge-background-color': 'red',

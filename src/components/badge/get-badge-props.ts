@@ -82,5 +82,9 @@ function getBadgeStyle(badge: Badge) {
         style['--badge-text-color'] = badge.color;
     }
 
+    if (badge.maxWidth) {
+        style['--badge-max-width'] = badge.maxWidth;
+    }
+
     return Object.keys(style).length > 0 ? style : undefined;
 }

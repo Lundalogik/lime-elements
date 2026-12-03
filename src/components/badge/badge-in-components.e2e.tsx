@@ -49,6 +49,17 @@ describe('a component that shows a limel-badge', () => {
             ).toEqual(colored);
         });
 
+        it('limits the width of the badge', async () => {
+            const { root } = await renderAndWait(
+                <limel-tab-bar tabs={tabs({ label: 5, maxWidth: '10rem' })} />
+            );
+            const span = root.shadowRoot
+                .querySelector('limel-badge')
+                .shadowRoot.querySelector('span');
+
+            expect(getComputedStyle(span).maxWidth).toBe('160px');
+        });
+
         it('shows a badge that is a number as before', async () => {
             await renderAndWait(<limel-tab-bar tabs={tabs(5)} />);
 

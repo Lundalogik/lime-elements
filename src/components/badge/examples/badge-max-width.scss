@@ -1,0 +1,9 @@
+:host(limel-example-badge-max-width) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+section:nth-of-type(2) {
+    --badge-max-width: 5rem;
+}
