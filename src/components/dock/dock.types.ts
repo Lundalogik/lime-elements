@@ -1,3 +1,4 @@
+import { Badge } from '../../global/shared-types/badge.types';
 import { IconName } from '../../global/shared-types/icon.types';
 
 /**
@@ -48,8 +49,10 @@ export interface DockItem {
 
     /**
      * If specified, will display a notification badge on the buttons in the dock.
+     * Use a `Badge` to also say what the badge counts, and to give it colors.
+     * A `Badge` with the label `0` shows a badge, as the number `0` does.
      */
-    badge?: number | string;
+    badge?: number | string | Badge;
 }
 
 /**
