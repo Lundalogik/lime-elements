@@ -14,6 +14,8 @@ import { Languages } from '../date-picker/date.types';
 import { Link } from '../../global/shared-types/link.types';
 import { getRel } from '../../util/link-helper';
 import { getIconName } from '../icon/get-icon-props';
+import { Badge } from '../../global/shared-types/badge.types';
+import { getBadgeProps, hasBadge } from '../badge/get-badge-props';
 import {
     makeEnterClickable,
     removeEnterClickable,
@@ -42,7 +44,7 @@ interface ChipInterface extends Omit<OldChipInterface, 'id' | 'badge'> {
     /**
      * The value of the badge.
      */
-    badge?: string | number;
+    badge?: string | number | Badge;
 }
 
 /**
@@ -150,10 +152,12 @@ export class Chip implements ChipInterface {
     public link?: Omit<Link, 'text'>;
 
     /**
-     * The value of the badge, displayed on the chip.
+     * The badge, displayed on the chip. Use a number or a string for the
+     * label of the badge, or a `Badge` to also say what the badge counts,
+     * and to give it colors.
      */
-    @Prop({ reflect: true })
-    public badge?: string | number;
+    @Prop()
+    public badge?: string | number | Badge;
 
     /**
      * Set to `true` to disable the chip.
@@ -366,11 +370,11 @@ export class Chip implements ChipInterface {
     };
 
     private renderBadge() {
-        if (!this.badge) {
+        if (!hasBadge(this.badge)) {
             return;
         }
 
-        return <limel-badge label={this.badge} />;
+        return <limel-badge {...getBadgeProps(this.badge)} />;
     }
 
     private renderRemoveButton() {

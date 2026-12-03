@@ -76,4 +76,67 @@ describe('a component that shows a limel-badge', () => {
             expect(root.shadowRoot.querySelector('limel-badge')).toBeNull();
         });
     });
+
+    describe('limel-chip', () => {
+        it('reads the description as a part of the name of the chip', async () => {
+            await renderAndWait(<limel-chip text="Batman" badge={badge} />);
+
+            expect(await getAccessibleNames('button')).toEqual([
+                'Batman 1234 unread emails',
+            ]);
+        });
+
+        it('gives the badge its colors', async () => {
+            const { root } = await renderAndWait(
+                <limel-chip text="Batman" badge={badge} />
+            );
+
+            expect(
+                colorsOf(root.shadowRoot.querySelector('limel-badge'))
+            ).toEqual(colored);
+        });
+
+        it('shows a badge that is a string as before', async () => {
+            await renderAndWait(<limel-chip text="Batman" badge="New" />);
+
+            expect(await getAccessibleNames('button')).toEqual(['Batman New']);
+        });
+
+        it('shows no badge for a count of zero, also when it is a Badge', async () => {
+            const { root } = await renderAndWait(
+                <limel-chip
+                    text="Batman"
+                    badge={{ label: 0, description: 'unread emails' }}
+                />
+            );
+
+            expect(root.shadowRoot.querySelector('limel-badge')).toBeNull();
+        });
+
+        it('does not keep the attribute of an earlier badge that was a number', async () => {
+            const { root, waitForChanges } = await renderAndWait(
+                <limel-chip text="Batman" badge={5} />
+            );
+
+            (root as any).badge = { label: 5, description: 'unread emails' };
+            await waitForChanges();
+
+            expect(root.hasAttribute('badge')).toBe(false);
+        });
+    });
+
+    describe('limel-chip-set', () => {
+        it('passes the whole badge of a chip on to the chip', async () => {
+            const { root } = await renderAndWait(
+                <limel-chip-set
+                    value={[{ id: 1, text: 'Batman', badge: badge }]}
+                />
+            );
+            const chip = root.shadowRoot.querySelector('limel-chip');
+
+            expect(
+                colorsOf(chip.shadowRoot.querySelector('limel-badge'))
+            ).toEqual(colored);
+        });
+    });
 });

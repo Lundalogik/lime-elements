@@ -1,3 +1,4 @@
+import { Badge } from '@limetech/lime-elements';
 import { Component, h, Host } from '@stencil/core';
 
 /**
@@ -22,9 +23,9 @@ import { Component, h, Host } from '@stencil/core';
  * If a badge gets both, the `maxWidth` of the `Badge` wins over the CSS
  * property.
  *
- * In the example, the first badge keeps the default width, so its label is
- * truncated. The second badge gets a wider one from the CSS property of its
- * section.
+ * In the example, the first chip and the first badge keep the default width,
+ * so their labels are truncated. The second chip gets a wider badge from its
+ * `Badge`, and the second badge from the CSS property of its section.
  */
 @Component({
     tag: 'limel-example-badge-max-width',
@@ -32,9 +33,22 @@ import { Component, h, Host } from '@stencil/core';
     shadow: true,
 })
 export class BadgeMaxWidthExample {
+    private readonly narrow: Badge = {
+        label: 'Urgent',
+        description: 'tasks',
+    };
+
+    private readonly wide: Badge = {
+        label: 'Urgent',
+        description: 'tasks',
+        maxWidth: '5rem',
+    };
+
     public render() {
         return (
             <Host>
+                <limel-chip text="Tasks" badge={this.narrow} />
+                <limel-chip text="Tasks" badge={this.wide} />
                 <section>
                     <limel-badge label="Urgent" description="tasks" />
                 </section>
