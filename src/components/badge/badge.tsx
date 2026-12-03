@@ -5,6 +5,10 @@ import { abbreviate } from './format';
  * The Badge component can be used to display a notification badge,
  * optionally with a number or a text label.
  *
+ * A screen reader reads the full number, even when the badge shows an
+ * abbreviated one. Users who hover an abbreviated or truncated badge see the
+ * full label in a tooltip.
+ *
  * @exampleComponent limel-example-badge-basic
  * @exampleComponent limel-example-badge-number
  * @exampleComponent limel-example-badge-string
@@ -25,14 +29,16 @@ export class Badge {
     public label?: number | string;
 
     public render() {
+        const text = this.getText();
+        const hasTooltip = this.labelIsLarge();
+
         return (
-            <Host
-                title={this.labelIsLarge() ? this.label : ''}
-                class={{
-                    'has-large-label': this.labelIsLarge(),
-                }}
-            >
-                <span>{this.renderLabel()}</span>
+            <Host class={{ 'has-tooltip': hasTooltip }}>
+                <span id="badge" aria-hidden={text ? 'true' : undefined}>
+                    {this.renderLabel()}
+                </span>
+                {text && <p>{text}</p>}
+                {hasTooltip && <limel-tooltip elementId="badge" label={text} />}
             </Host>
         );
     }
@@ -45,16 +51,25 @@ export class Badge {
         return this.label;
     }
 
+    private hasLabel() {
+        return (
+            this.label !== undefined && this.label !== null && this.label !== ''
+        );
+    }
+
+    private getText() {
+        return this.hasLabel() ? String(this.label) : '';
+    }
+
     private labelIsLarge() {
         const largeNumericLabel = 999;
         const largeStringLabel = 6;
-        if (
+
+        return (
             (typeof this.label === 'number' &&
                 this.label > largeNumericLabel) ||
             (typeof this.label === 'string' &&
                 this.label.length > largeStringLabel)
-        ) {
-            return true;
-        }
+        );
     }
 }
