@@ -22,6 +22,10 @@
     border-radius: var(--limel-min-badge-size);
 }
 
+p {
+    @include mixins.visually-hidden;
+}
+
 span {
     cursor: default;
     box-sizing: border-box;
@@ -49,8 +53,6 @@ span {
     }
 }
 
-:host(.has-large-label) {
-    span {
-        cursor: help;
-    }
+:host(.has-tooltip) span {
+    cursor: help;
 }

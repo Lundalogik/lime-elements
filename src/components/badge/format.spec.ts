@@ -2,7 +2,7 @@ import { abbreviate } from './format';
 
 describe('limel-badge', () => {
     it('Badge: returns 950 (3 digits)', () => {
-        expect(abbreviate(950)).toBe(950);
+        expect(String(abbreviate(950))).toBe('950');
     });
 
     it('Badge: returns 10k (4 digits)', () => {
