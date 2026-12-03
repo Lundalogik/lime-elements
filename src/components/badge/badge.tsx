@@ -1,6 +1,7 @@
 import { Component, Prop, h, Host } from '@stencil/core';
 import { abbreviate } from './format';
 import { Badge } from '../../global/shared-types/badge.types';
+import { getBadgeText } from './get-badge-props';
 
 /**
  * The Badge component can be used to display a notification badge,
@@ -45,7 +46,10 @@ export class BadgeComponent implements Badge {
     public description?: string;
 
     public render() {
-        const text = this.getText();
+        const text = getBadgeText({
+            label: this.label,
+            description: this.description,
+        });
         const hasTooltip = !!this.description || this.labelIsLarge();
 
         return (
@@ -65,18 +69,6 @@ export class BadgeComponent implements Badge {
         }
 
         return this.label;
-    }
-
-    private hasLabel() {
-        return (
-            this.label !== undefined && this.label !== null && this.label !== ''
-        );
-    }
-
-    private getText() {
-        return [this.hasLabel() ? String(this.label) : '', this.description]
-            .filter(Boolean)
-            .join(' ');
     }
 
     private labelIsLarge() {
