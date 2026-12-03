@@ -9,6 +9,7 @@ import {
     Watch,
 } from '@stencil/core';
 import { Button } from '../button/button.types';
+import { getBadgeProps, hasBadge } from '../badge/get-badge-props';
 import { createRandomString } from '../../util/random-string';
 
 /**
@@ -161,11 +162,11 @@ export class ButtonGroup {
     }
 
     private renderBadge(button: Button) {
-        if (!button.badge) {
+        if (!hasBadge(button.badge)) {
             return;
         }
 
-        return <limel-badge label={button.badge} />;
+        return <limel-badge {...getBadgeProps(button.badge)} />;
     }
 
     private onChange(event: Event) {

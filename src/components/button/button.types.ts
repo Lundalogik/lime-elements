@@ -1,3 +1,5 @@
+import { Badge } from '../../global/shared-types/badge.types';
+
 /**
  * @public
  */
@@ -23,9 +25,11 @@ export interface Button {
     selected?: boolean;
 
     /**
-     * The label displayed in the badge
+     * The badge, displayed in the button of a button group. Use a number or
+     * a string for the label of the badge, or a `Badge` to also say what
+     * the badge counts, and to give it colors.
      */
-    badge?: number | string;
+    badge?: number | string | Badge;
 
     /**
      * True if the button should be disabled.

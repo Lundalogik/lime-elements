@@ -66,7 +66,7 @@ export interface BreadcrumbsItem {
 
 // @public (undocumented)
 export interface Button {
-    badge?: number | string;
+    badge?: number | string | Badge;
     disabled?: boolean;
     icon?: string;
     id: string;
