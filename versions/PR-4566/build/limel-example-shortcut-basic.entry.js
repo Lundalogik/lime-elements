@@ -1,0 +1,1 @@
+import{r as e,h as i}from"./index-DO3fOmao.js";const t=class{constructor(i){e(this,i)}render(){return i("limel-shortcut",{key:"3df3a3fc47eb42842ecf54af1d254e22f797a8ae",icon:"wikipedia",label:"Wikipedia",link:{href:"https://www.wikipedia.org/",title:"Open Wikipedia in a new tab.",target:"_blank"}})}};t.style="limel-shortcut{width:20%}";export{t as limel_example_shortcut_basic}

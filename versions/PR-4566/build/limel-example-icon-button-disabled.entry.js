@@ -1,0 +1,1 @@
+import{r as e,h as o}from"./index-DO3fOmao.js";const i=class{constructor(o){e(this,o)}render(){return[o("limel-icon-button",{key:"c602705a19c789a169cd2bccc4224b485a6c9b9a",label:"Add favourite",icon:"heart_outlined",disabled:!0,onClick:this.onClick})]}onClick(){console.log("This should never happen, since the button is disabled.")}};export{i as limel_example_icon_button_disabled}
