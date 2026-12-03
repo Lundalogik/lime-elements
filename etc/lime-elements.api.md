@@ -53,6 +53,7 @@ export interface Badge {
     color?: Color;
     description?: string;
     label?: number | string;
+    maxWidth?: string;
 }
 
 // @public

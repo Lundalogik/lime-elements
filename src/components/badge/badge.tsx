@@ -18,6 +18,7 @@ import { getBadgeText } from './get-badge-props';
  * @exampleComponent limel-example-badge-string
  * @exampleComponent limel-example-badge-description
  * @exampleComponent limel-example-badge-colors
+ * @exampleComponent limel-example-badge-max-width
  */
 @Component({
     tag: 'limel-badge',

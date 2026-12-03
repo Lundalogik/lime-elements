@@ -41,4 +41,11 @@ export interface Badge {
      * the background.
      */
     backgroundColor?: Color;
+
+    /**
+     * Maximum width of the badge, as a CSS length, for example `5rem`.
+     * A label that is wider than this is truncated. Without it, the badge
+     * is at most `2.75rem` wide.
+     */
+    maxWidth?: string;
 }
