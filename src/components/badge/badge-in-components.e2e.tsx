@@ -313,4 +313,46 @@ describe('a component that shows a limel-badge', () => {
             ).toEqual(colored);
         });
     });
+
+    describe('limel-button-group', () => {
+        const buttons = [
+            { id: '1', title: 'Inbox', badge: badge },
+            { id: '2', title: 'Sent' },
+        ];
+
+        it('reads the description as a part of the name of the button', async () => {
+            await renderAndWait(<limel-button-group value={buttons} />);
+
+            expect(await getAccessibleNames('radio')).toEqual([
+                'Inbox 1234 unread emails',
+                'Sent',
+            ]);
+        });
+
+        it('gives the badge its colors', async () => {
+            const { root } = await renderAndWait(
+                <limel-button-group value={buttons} />
+            );
+
+            expect(
+                colorsOf(root.shadowRoot.querySelector('limel-badge'))
+            ).toEqual(colored);
+        });
+
+        it('shows no badge for a count of zero, also when it is a Badge', async () => {
+            const { root } = await renderAndWait(
+                <limel-button-group
+                    value={[
+                        {
+                            id: '1',
+                            title: 'Inbox',
+                            badge: { label: 0, description: 'unread emails' },
+                        },
+                    ]}
+                />
+            );
+
+            expect(root.shadowRoot.querySelector('limel-badge')).toBeNull();
+        });
+    });
 });
