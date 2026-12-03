@@ -372,4 +372,57 @@ describe('a component that shows a limel-badge', () => {
             ).toEqual(colored);
         });
     });
+
+    describe('a badge inside a component that has a tooltip or can be clicked', () => {
+        const withDescription = { label: 5, description: 'unread emails' };
+
+        const cases: Array<[string, () => ReturnType<typeof h>, boolean]> = [
+            [
+                'limel-dock-button',
+                () => (
+                    <limel-dock-button
+                        item={{ id: 'a', label: 'A', icon: 'inbox', badge: 3 }}
+                    />
+                ),
+                false,
+            ],
+            [
+                'limel-shortcut',
+                () => (
+                    <limel-shortcut
+                        badge={withDescription}
+                        link={{ href: '#' }}
+                    />
+                ),
+                true,
+            ],
+            [
+                'limel-info-tile',
+                () => <limel-info-tile value={7} badge={withDescription} />,
+                true,
+            ],
+            [
+                'limel-menu-item-meta',
+                () => <limel-menu-item-meta badge={withDescription} />,
+                true,
+            ],
+            [
+                'limel-menu',
+                () => <limel-menu items={[{ text: 'A', badge: 3 }]} />,
+                true,
+            ],
+        ];
+
+        it.each(cases)(
+            'does not get a tooltip of its own in %s',
+            async (_, element, shadow) => {
+                const { root } = await renderAndWait(element());
+                const limelBadge = (
+                    shadow ? root.shadowRoot : root
+                ).querySelector('limel-badge');
+
+                expect(getComputedStyle(limelBadge).pointerEvents).toBe('none');
+            }
+        );
+    });
 });

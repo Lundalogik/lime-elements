@@ -1,4 +1,5 @@
 import { render, h } from '@stencil/vitest';
+import { userEvent } from 'vitest/browser';
 
 const TILT = '--limel-3d-hover-effect-rotate3d';
 
@@ -254,6 +255,17 @@ describe('limel-shortcut', () => {
                 expect(clicks).toBe(0);
             }
         );
+
+        it('does not pass a click that a user makes on the badge to the host', async () => {
+            let clicks = 0;
+            root.addEventListener('click', () => clicks++);
+
+            await userEvent.click(
+                root.shadowRoot!.querySelector('limel-badge')
+            );
+
+            expect(clicks).toBe(0);
+        });
     });
 
     describe('the space around the tile', () => {
