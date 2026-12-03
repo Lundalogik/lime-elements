@@ -11,6 +11,7 @@ import { Tab, TabReorderEvent } from './tab.types';
 import { isEqual, difference } from 'lodash-es';
 import { getTabReorder, setActiveTab } from './tabs';
 import { getIconColor, getIconName } from '../icon/get-icon-props';
+import { getBadgeProps, hasBadge } from '../badge/get-badge-props';
 import {
     findNavigationTarget,
     findTabStop,
@@ -405,7 +406,11 @@ export class TabBar {
                 <span class="content">
                     {this.renderIcon(tab)}
                     <span class="text">{tab.text}</span>
-                    {tab.badge ? <limel-badge label={tab.badge} /> : ''}
+                    {hasBadge(tab.badge) ? (
+                        <limel-badge {...getBadgeProps(tab.badge)} />
+                    ) : (
+                        ''
+                    )}
                 </span>
             </button>
         );

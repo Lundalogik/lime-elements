@@ -5073,7 +5073,7 @@ export type SurfaceWidth = 'inherit-from-items' | 'inherit-from-trigger' | 'inhe
 // @public
 export interface Tab {
     active?: boolean;
-    badge?: number | string;
+    badge?: number | string | Badge;
     icon?: IconName | Icon;
     // @deprecated
     iconColor?: Color;

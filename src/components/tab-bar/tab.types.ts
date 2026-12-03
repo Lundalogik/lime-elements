@@ -1,3 +1,4 @@
+import { Badge } from '../../global/shared-types/badge.types';
 import { Color } from '../../global/shared-types/color.types';
 import { Icon, IconName } from '../../global/shared-types/icon.types';
 
@@ -42,9 +43,10 @@ export interface Tab {
     iconColor?: Color;
 
     /**
-     * Shows a badge within the tab with a specified label
+     * Shows a badge within the tab. Use a number or a string for the label
+     * of the badge, or a `Badge` to also say what the badge counts.
      */
-    badge?: number | string;
+    badge?: number | string | Badge;
 }
 
 /**

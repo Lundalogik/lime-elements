@@ -9,6 +9,9 @@ export interface Badge {
      * Numeric labels larger than 999 will be rounded and abbreviated.
      * String labels get truncated if their length is longer than
      * six characters.
+     * A component that shows no badge for the number `0` shows none for a
+     * `Badge` with the label `0` either. The dock and the menu show the
+     * number `0`, so they show a `Badge` with the label `0` as well.
      */
     label?: number | string;
 
