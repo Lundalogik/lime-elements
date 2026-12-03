@@ -16,6 +16,7 @@ import { Badge } from '../../global/shared-types/badge.types';
  * @exampleComponent limel-example-badge-number
  * @exampleComponent limel-example-badge-string
  * @exampleComponent limel-example-badge-description
+ * @exampleComponent limel-example-badge-colors
  */
 @Component({
     tag: 'limel-badge',

@@ -10,15 +10,9 @@ import { Component, h } from '@stencil/core';
  * In such cases, the idea is to provide the users with a "red thread"
  * and help them find something that requires their attention, but is located
  * on another place in the app, and not directly visible.
- *
- * :::tip
- * Make sure that the dot is noticeable, by providing an
- * eye-catching background color, as shown in this example.
- *:::
  */
 @Component({
     tag: 'limel-example-badge-basic',
-    styleUrl: 'badge-basic.scss',
     shadow: true,
 })
 export class BadgeExample {
