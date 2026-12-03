@@ -720,7 +720,7 @@ export namespace Components {
     }
     // @internal
     export interface LimelMenuItemMeta {
-        "badge"?: string | number;
+        "badge"?: string | number | Badge;
         "commandText"?: string;
         "disabled": boolean;
         "hotkey"?: string;
@@ -3250,7 +3250,7 @@ export namespace JSX {
 
     // @internal
     export interface LimelMenuItemMeta {
-        "badge"?: string | number;
+        "badge"?: string | number | Badge;
         "commandText"?: string;
         "disabled"?: boolean;
         "hotkey"?: string;
@@ -4927,7 +4927,7 @@ export interface MarkdownDescribable {
 
 // @public
 interface MenuItem<T = any> {
-    badge?: number | string;
+    badge?: number | string | Badge;
     commandText?: string;
     disabled?: boolean;
     hotkey?: string;

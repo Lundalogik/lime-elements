@@ -1,6 +1,7 @@
 import { ListSeparator } from '../../global/shared-types/separator.types';
 import { Icon, IconName } from '../../global/shared-types/icon.types';
 import { Color } from '../../global/shared-types/color.types';
+import { Badge } from '../../global/shared-types/badge.types';
 
 /**
  * The direction in which the menu should open.
@@ -115,9 +116,11 @@ export interface MenuItem<T = any> {
     selected?: boolean;
 
     /**
-     * If specified, will display a notification badge on the buttons in the dock.
+     * If specified, will display a notification badge on the menu item.
+     * Use a `Badge` to also say what the badge counts, and to give it colors.
+     * A `Badge` with the label `0` shows a badge, as the number `0` does.
      */
-    badge?: number | string;
+    badge?: number | string | Badge;
 
     /**
      * Value of the menu item.
