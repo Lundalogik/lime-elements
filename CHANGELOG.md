@@ -1,3 +1,14 @@
+## [40.37.0](https://github.com/Lundalogik/lime-elements/compare/v40.36.0...v40.37.0) (2026-12-03)
+
+### Features
+
+
+* **badge:** add a description to say what the badge counts ([202399d](https://github.com/Lundalogik/lime-elements/commit/202399db93c6e163d3c7b9dcc217b4f76eb808d6))
+### Bug Fixes
+
+
+* **badge:** read the full number and show it in a tooltip ([88a805c](https://github.com/Lundalogik/lime-elements/commit/88a805c56a099d55b00371f8e196af7fb1f585f6))
+
 ## [40.36.0](https://github.com/Lundalogik/lime-elements/compare/v40.35.0...v40.36.0) (2026-12-02)
 
 ### Features
