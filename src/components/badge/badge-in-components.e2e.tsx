@@ -355,4 +355,21 @@ describe('a component that shows a limel-badge', () => {
             expect(root.shadowRoot.querySelector('limel-badge')).toBeNull();
         });
     });
+
+    describe('limel-picker', () => {
+        it('passes the whole badge of the picked item on to the chip', async () => {
+            const { root } = await renderAndWait(
+                <limel-picker
+                    label="Folder"
+                    value={{ text: 'Inbox', value: 1, badge: badge }}
+                />
+            );
+            const chipSet = root.shadowRoot.querySelector('limel-chip-set');
+            const chip = chipSet.shadowRoot.querySelector('limel-chip');
+
+            expect(
+                colorsOf(chip.shadowRoot.querySelector('limel-badge'))
+            ).toEqual(colored);
+        });
+    });
 });

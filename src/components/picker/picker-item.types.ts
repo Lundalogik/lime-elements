@@ -1,3 +1,4 @@
+import { Badge } from '../../global/shared-types/badge.types';
 import { ListItem } from '../list-item/list-item.types';
 import { PickerValue } from './value.types';
 
@@ -29,7 +30,8 @@ export interface PickerItem<T = PickerValue> extends ListItem<T> {
     /**
      * Optional badge to display on the chip when the item is picked.
      * Useful for marking selected items with a status indicator
-     * (e.g. "Inactive", "Beta", or a numeric counter).
+     * (e.g. "Inactive", "Beta", or a numeric counter). Use a `Badge` to
+     * also say what the badge counts, and to give it colors.
      */
-    badge?: number | string;
+    badge?: number | string | Badge;
 }
