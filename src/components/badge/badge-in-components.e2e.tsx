@@ -139,4 +139,54 @@ describe('a component that shows a limel-badge', () => {
             ).toEqual(colored);
         });
     });
+
+    describe('limel-shortcut', () => {
+        it('reads the description as a part of the name of a shortcut that has no label', async () => {
+            await renderAndWait(
+                <limel-shortcut badge={badge} link={{ href: '#inbox' }} />
+            );
+
+            expect(await getAccessibleNames('link')).toEqual([
+                '1234 unread emails',
+            ]);
+        });
+
+        it('gives the badge its colors', async () => {
+            const { root } = await renderAndWait(
+                <limel-shortcut badge={badge} link={{ href: '#inbox' }} />
+            );
+
+            expect(
+                colorsOf(root.shadowRoot.querySelector('limel-badge'))
+            ).toEqual(colored);
+        });
+
+        it('names a shortcut that has a count of zero by its label alone', async () => {
+            const { root } = await renderAndWait(
+                <limel-shortcut
+                    label="Inbox"
+                    badge={{ label: 0, description: 'unread emails' }}
+                    link={{ href: '#inbox' }}
+                />
+            );
+
+            expect(root.shadowRoot.querySelector('limel-badge')).toBeNull();
+            expect(await getAccessibleNames('link')).toEqual(['Inbox']);
+        });
+
+        it('does not keep the attribute of an earlier badge that was a number', async () => {
+            const { root, waitForChanges } = await renderAndWait(
+                <limel-shortcut
+                    label="Inbox"
+                    link={{ href: '#inbox' }}
+                    badge={5}
+                />
+            );
+
+            (root as any).badge = { label: 5, description: 'unread emails' };
+            await waitForChanges();
+
+            expect(root.hasAttribute('badge')).toBe(false);
+        });
+    });
 });

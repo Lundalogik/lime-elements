@@ -3,6 +3,12 @@ import { Link } from '../../global/shared-types/link.types';
 import { getRel, hasUnsafeProtocol } from '../../util/link-helper';
 import { getMouseEventHandlers } from '../../util/3d-tilt-hover-effect';
 import { IconName } from '../../global/shared-types/icon.types';
+import { Badge } from '../../global/shared-types/badge.types';
+import {
+    getBadgeProps,
+    getBadgeText,
+    hasBadge,
+} from '../badge/get-badge-props';
 import { clickOnEnterOrSpace } from '../../util/click-on-enter-or-space';
 
 const ANCHOR_ID = 'shortcut';
@@ -66,11 +72,13 @@ export class Shortcut {
     /**
      * If specified, will display a notification badge
      * on the shortcut. The badge is also announced by assistive technology,
-     * as the last part of the shortcut's accessible name.
-     * `0` and an empty string display no badge.
+     * as the last part of the shortcut's accessible name. Use a `Badge` to
+     * also say what the badge counts, and to give it colors.
+     * `0` and an empty string display no badge, and neither does a `Badge`
+     * with the label `0`.
      */
-    @Prop({ reflect: true })
-    public badge?: number | string;
+    @Prop()
+    public badge?: number | string | Badge;
 
     /**
      * If supplied, the shortcut will be a clickable link.
@@ -224,23 +232,22 @@ export class Shortcut {
         }
     };
 
-    // The badge is added to the name without saying what it counts, until
-    // `limel-badge` can tell:
-    // https://github.com/Lundalogik/lime-elements/issues/4558
     private readonly getAriaLabel = () => {
-        const parts = [this.label, this.link?.title, this.badge].filter(
-            Boolean
-        );
+        const parts = [
+            this.label,
+            this.link?.title,
+            hasBadge(this.badge) ? getBadgeText(this.badge) : undefined,
+        ].filter(Boolean);
 
         return parts.join('. ') || undefined;
     };
 
     private readonly renderNotification = (isNamed: boolean) => {
-        if (this.badge) {
+        if (hasBadge(this.badge)) {
             return (
                 <limel-badge
                     aria-hidden={isNamed ? 'true' : undefined}
-                    label={this.badge}
+                    {...getBadgeProps(this.badge)}
                     onClick={this.stopClickWhenDisabled}
                 />
             );

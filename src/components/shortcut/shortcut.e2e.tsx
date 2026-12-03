@@ -453,6 +453,36 @@ describe('limel-shortcut', () => {
             );
         });
 
+        it('reads what the badge counts, after the badge', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    badge={{ label: 3, description: 'new messages' }}
+                    link={{ href: '#' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.getAttribute('aria-label')).toEqual(
+                'iSpiffy. 3 new messages'
+            );
+        });
+
+        it('does not read a badge that is not shown', async () => {
+            const { root, waitForChanges } = await render(
+                <limel-shortcut
+                    label="iSpiffy"
+                    badge={0}
+                    link={{ href: '#' }}
+                ></limel-shortcut>
+            );
+            await waitForChanges();
+
+            const link = root.shadowRoot!.querySelector('a');
+            expect(link.getAttribute('aria-label')).toEqual('iSpiffy');
+        });
+
         it('does not read the badge a second time', async () => {
             const { root, waitForChanges } = await render(
                 <limel-shortcut

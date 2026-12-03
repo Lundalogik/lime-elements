@@ -920,7 +920,7 @@ export namespace Components {
         "value": Option_2 | Option_2[];
     }
     export interface LimelShortcut {
-        "badge"?: number | string;
+        "badge"?: number | string | Badge;
         "clickable"?: boolean;
         "disabled"?: boolean;
         "icon": IconName;
@@ -3798,7 +3798,7 @@ export namespace JSX {
     }
 
     export interface LimelShortcut {
-        "badge"?: number | string;
+        "badge"?: number | string | Badge;
         "clickable"?: boolean;
         "disabled"?: boolean;
         "icon"?: IconName;
