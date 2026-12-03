@@ -15,10 +15,10 @@ who hover the badge see the same text in a tooltip.
 
 ## Properties
 
-| Property      | Attribute     | Description                     | Type               | Default     |
-| ------------- | ------------- | ------------------------------- | ------------------ | ----------- |
-| `description` | `description` | {@inheritdoc Badge.description} | `string`           | `undefined` |
-| `label`       | `label`       | {@inheritdoc Badge.label}       | `number \| string` | `undefined` |
+| Property      | Attribute     | Description                                                                                                                                                                                                                                                                                                                                            | Type               | Default     |
+| ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ | ----------- |
+| `description` | `description` | Says what the badge is about, for example "unread emails". Screen readers read it after the label: the full number, not the abbreviated one, and the same text is shown in a tooltip on hover. Without a `label`, the description alone is read and shown, which makes it possible to describe a badge that is only a dot, for example "New activity". | `string`           | `undefined` |
+| `label`       | `label`       | Label to display in the badge. Numeric labels larger than 999 will be rounded and abbreviated. String labels get truncated if their length is longer than six characters.                                                                                                                                                                              | `number \| string` | `undefined` |
 
 
 ## Dependencies
