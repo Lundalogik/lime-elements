@@ -49,6 +49,8 @@ export type AiAvatarVariant = 'detailed' | 'minimal' | 'solid' | 'outlined';
 
 // @public
 export interface Badge {
+    backgroundColor?: Color;
+    color?: Color;
     description?: string;
     label?: number | string;
 }

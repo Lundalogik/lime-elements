@@ -1,6 +1,9 @@
+import { Color } from './color.types';
+
 /**
- * The properties of the `limel-badge` component: the label that it shows,
- * and what the badge is about.
+ * A badge: the label that it shows, what it is about, and its colors.
+ * `limel-badge` shows the `label` and the `description`. A component that
+ * accepts a `Badge` in its `badge` property also gives the badge its colors.
  * @public
  */
 export interface Badge {
@@ -24,4 +27,18 @@ export interface Badge {
      * "New activity".
      */
     description?: string;
+
+    /**
+     * Color of the text in the badge.
+     * Set it together with `backgroundColor`, so that the text stays
+     * readable against the background.
+     */
+    color?: Color;
+
+    /**
+     * Background color of the badge.
+     * Set it together with `color`, so that the text stays readable against
+     * the background.
+     */
+    backgroundColor?: Color;
 }
