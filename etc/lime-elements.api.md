@@ -101,7 +101,7 @@ export type ChartValueFormat = 'number' | 'percent' | 'currency' | 'date';
 
 // @public (undocumented)
 export interface Chip<T = any> {
-    badge?: number | string;
+    badge?: number | string | Badge;
     href?: string;
     icon?: IconName | Icon;
     // @deprecated
@@ -298,7 +298,7 @@ export namespace Components {
         "required": boolean;
     }
     export interface LimelChip {
-        "badge"?: string | number;
+        "badge"?: string | number | Badge;
         "disabled": boolean;
         "icon"?: IconName | Icon;
         "identifier"?: number | string;
@@ -2099,7 +2099,7 @@ export namespace JSX {
     }
 
     export interface LimelChip {
-        "badge"?: string | number;
+        "badge"?: string | number | Badge;
         "disabled"?: boolean;
         "icon"?: IconName | Icon;
         "identifier"?: number | string;

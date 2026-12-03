@@ -1,3 +1,4 @@
+import { Badge } from '../../global/shared-types/badge.types';
 import { Image } from '../../global/shared-types/image.types';
 import { Icon, IconName } from '../../global/shared-types/icon.types';
 import { MenuItem } from '../menu/menu.types';
@@ -115,10 +116,12 @@ export interface Chip<T = any> {
     value?: T;
 
     /**
-     * The value of the badge. Accepts either a number (for counter-style
-     * badges) or a short string (e.g. a status label like "Inactive").
+     * The badge of the chip. Accepts either a number (for counter-style
+     * badges) or a short string (e.g. a status label like "Inactive"),
+     * or a `Badge` to also say what the badge counts, and to give it
+     * colors.
      */
-    badge?: number | string;
+    badge?: number | string | Badge;
 
     /**
      * If supplied, the chip will render a link, using the supplied href.
