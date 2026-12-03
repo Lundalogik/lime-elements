@@ -490,6 +490,17 @@ describe('markdownToHTML', () => {
             );
         });
 
+        it('should render limel-badge from the default whitelist with its description intact', async () => {
+            const result = await markdownToHTML(
+                '<limel-badge label="5" description="unread emails"></limel-badge>',
+                { whitelist: DEFAULT_MARKDOWN_WHITELIST }
+            );
+
+            expect(result).toEqualHtml(
+                '<p><limel-badge label="5" description="unread emails"></limel-badge></p>'
+            );
+        });
+
         it('should keep id attributes unprefixed', async () => {
             // By default rehype-sanitize prepends `user-content-` to `id`
             // attributes to guard against DOM clobbering. We disable that so

@@ -48,6 +48,12 @@ export type AiAvatarMode = 'idle' | 'active' | 'thinking' | 'typing' | 'working'
 export type AiAvatarVariant = 'detailed' | 'minimal' | 'solid' | 'outlined';
 
 // @public
+export interface Badge {
+    description?: string;
+    label?: number | string;
+}
+
+// @public
 export interface BreadcrumbsItem {
     icon?: string | Omit<Icon, 'backgroundColor'>;
     link?: Omit<Link, 'target' | 'text'>;
@@ -211,6 +217,7 @@ export namespace Components {
         "variant": AiAvatarVariant;
     }
     export interface LimelBadge {
+        "description"?: string;
         "label"?: number | string;
     }
     // (undocumented)
@@ -1861,11 +1868,14 @@ export namespace JSX {
     }
 
     export interface LimelBadge {
+        "description"?: string;
         "label"?: number | string;
     }
 
     // (undocumented)
     export interface LimelBadgeAttributes {
+        // (undocumented)
+        "description": string;
         // (undocumented)
         "label": string;
     }

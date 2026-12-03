@@ -66,6 +66,7 @@ export * from './components/table/table.types';
 export * from './components/table/layout';
 export * from './global/shared-types/separator.types';
 export * from './global/shared-types/icon.types';
+export * from './global/shared-types/badge.types';
 export * from './global/shared-types/image.types';
 export * from './global/shared-types/color.types';
 export * from './global/shared-types/heading-level.types';
