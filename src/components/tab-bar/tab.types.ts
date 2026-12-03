@@ -44,7 +44,8 @@ export interface Tab {
 
     /**
      * Shows a badge within the tab. Use a number or a string for the label
-     * of the badge, or a `Badge` to also say what the badge counts.
+     * of the badge, or a `Badge` to also say what the badge counts, and to
+     * give it colors.
      */
     badge?: number | string | Badge;
 }

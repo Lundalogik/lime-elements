@@ -16,7 +16,39 @@ describe('getBadgeProps()', () => {
     it('passes on the label and the description of a Badge', () => {
         expect(
             getBadgeProps({ label: 5, description: 'unread emails' })
-        ).toEqual({ label: 5, description: 'unread emails' });
+        ).toEqual({
+            label: 5,
+            description: 'unread emails',
+            style: undefined,
+        });
+    });
+
+    it('passes on both colors as the CSS properties of the badge', () => {
+        expect(
+            getBadgeProps({
+                label: 5,
+                color: 'white',
+                backgroundColor: 'red',
+            }).style
+        ).toEqual({
+            '--badge-text-color': 'white',
+            '--badge-background-color': 'red',
+        });
+    });
+
+    it('sets only the color that is given', () => {
+        expect(getBadgeProps({ backgroundColor: 'red' }).style).toEqual({
+            '--badge-background-color': 'red',
+        });
+        expect(getBadgeProps({ color: 'white' }).style).toEqual({
+            '--badge-text-color': 'white',
+        });
+    });
+
+    it('sets no style for empty colors', () => {
+        expect(
+            getBadgeProps({ color: '', backgroundColor: '' }).style
+        ).toBeUndefined();
     });
 });
 

@@ -3,7 +3,12 @@ import { getAccessibleNames } from '../../util/test/accessibility-tree';
 import { Badge } from '../../global/shared-types/badge.types';
 import { Tab } from '../tab-bar/tab.types';
 
-const badge: Badge = { label: 1234, description: 'unread emails' };
+const badge: Badge = {
+    label: 1234,
+    description: 'unread emails',
+    color: 'rgb(10, 20, 30)',
+    backgroundColor: 'rgb(200, 210, 220)',
+};
 
 async function renderAndWait(element: ReturnType<typeof h>) {
     const result = await render(element);
@@ -11,6 +16,14 @@ async function renderAndWait(element: ReturnType<typeof h>) {
 
     return result;
 }
+
+const colorsOf = (limelBadge: HTMLLimelBadgeElement) => {
+    const style = getComputedStyle(limelBadge.shadowRoot.querySelector('span'));
+
+    return [style.color, style.backgroundColor];
+};
+
+const colored = ['rgb(10, 20, 30)', 'rgb(200, 210, 220)'];
 
 describe('a component that shows a limel-badge', () => {
     describe('limel-tab-bar', () => {
@@ -24,6 +37,16 @@ describe('a component that shows a limel-badge', () => {
             expect(await getAccessibleNames('tab')).toEqual([
                 'Inbox 1234 unread emails',
             ]);
+        });
+
+        it('gives the badge its colors', async () => {
+            const { root } = await renderAndWait(
+                <limel-tab-bar tabs={tabs(badge)} />
+            );
+
+            expect(
+                colorsOf(root.shadowRoot.querySelector('limel-badge'))
+            ).toEqual(colored);
         });
 
         it('shows a badge that is a number as before', async () => {
