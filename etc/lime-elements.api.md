@@ -1149,7 +1149,7 @@ export interface DialogHeading {
 
 // @public (undocumented)
 export interface DockItem {
-    badge?: number | string;
+    badge?: number | string | Badge;
     dockMenu?: DockMenu;
     helperLabel?: string;
     icon: IconName;

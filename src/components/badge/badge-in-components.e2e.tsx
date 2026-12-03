@@ -2,6 +2,7 @@ import { render, h } from '@stencil/vitest';
 import { getAccessibleNames } from '../../util/test/accessibility-tree';
 import { Badge } from '../../global/shared-types/badge.types';
 import { Tab } from '../tab-bar/tab.types';
+import { DockItem } from '../dock/dock.types';
 
 const badge: Badge = {
     label: 1234,
@@ -232,6 +233,41 @@ describe('a component that shows a limel-badge', () => {
             await waitForChanges();
 
             expect(root.hasAttribute('badge')).toBe(false);
+        });
+    });
+
+    describe('limel-dock-button', () => {
+        const item: DockItem = {
+            id: 'inbox',
+            label: 'Inbox',
+            icon: 'inbox',
+            badge: badge,
+        };
+
+        it.each([
+            ['collapsed', false],
+            ['expanded', true],
+        ])(
+            'reads the description as a part of the name when %s',
+            async (_, expanded) => {
+                await renderAndWait(
+                    <limel-dock-button item={item} expanded={expanded} />
+                );
+
+                expect(await getAccessibleNames('button')).toEqual([
+                    'Inbox 1234 unread emails',
+                ]);
+            }
+        );
+
+        it('gives the badge its colors', async () => {
+            const { root } = await renderAndWait(
+                <limel-dock-button item={item} expanded={true} />
+            );
+
+            expect(colorsOf(root.querySelector('limel-badge'))).toEqual(
+                colored
+            );
         });
     });
 });

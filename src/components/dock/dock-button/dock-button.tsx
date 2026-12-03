@@ -9,6 +9,7 @@ import {
 } from '@stencil/core';
 import { DockItem } from '../dock.types';
 import { createRandomString } from '../../../util/random-string';
+import { getBadgeProps } from '../../badge/get-badge-props';
 
 /**
  * @private
@@ -139,7 +140,7 @@ export class DockButton {
 
     private renderNotification = () => {
         if (this.item.badge !== undefined) {
-            return <limel-badge label={this.item.badge} />;
+            return <limel-badge {...getBadgeProps(this.item.badge)} />;
         }
     };
 
