@@ -1,1 +1,1 @@
-import{r as e,h as a}from"./index-DO3fOmao.js";const r=class{constructor(a){e(this,a)}render(){return a("limel-badge",{key:"1d449dd4425fcf013f83584ffeed59e6a7545f99"})}};r.style=":host(limel-example-badge-basic){--badge-background-color:rgb(var(--color-red-default))}";export{r as limel_example_badge_basic}
+import{r as e,h as r}from"./index-DO3fOmao.js";const a=class{constructor(r){e(this,r)}render(){return r("limel-badge",{key:"445ea70fc0f09a9f561cddefd90c56c8087111ac",backgroundColor:"rgb(var(--color-red-default))"})}};export{a as limel_example_badge_basic}
