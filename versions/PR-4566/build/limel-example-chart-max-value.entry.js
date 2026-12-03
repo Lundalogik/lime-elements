@@ -1,1 +1,1 @@
-import{r as a,h as e}from"./index-DO3fOmao.js";import{c as r}from"./chart-items-stack-BdUh9la4.js";const t=class{constructor(e){a(this,e)}render(){return e("limel-chart",{key:"64e569ecf60a0a60c1e9ddd54fb302ac116351d3",items:r,maxValue:512})}};export{t as limel_example_chart_max_value}
+import{r as a,h as e}from"./index-DO3fOmao.js";import{c as r}from"./chart-items-stack-BdUh9la4.js";const c=class{constructor(e){a(this,e)}render(){return e("limel-chart",{key:"73730618c16c1c72c74b11fd0a43bd8259e9cd40",items:r,maxValue:512})}};export{c as limel_example_chart_max_value}
