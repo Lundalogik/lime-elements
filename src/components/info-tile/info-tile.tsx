@@ -1,6 +1,8 @@
 import { Component, Prop, h, Element, Host, State, Watch } from '@stencil/core';
 import { InfoTileProgress } from '../info-tile/info-tile.types';
 import { Link } from '../../global/shared-types/link.types';
+import { Badge } from '../../global/shared-types/badge.types';
+import { getBadgeProps, hasBadge } from '../badge/get-badge-props';
 import { getMouseEventHandlers } from '../../util/3d-tilt-hover-effect';
 import { clickOnEnterOrSpace } from '../../util/click-on-enter-or-space';
 import { getRel, hasUnsafeProtocol } from '../../util/link-helper';
@@ -76,9 +78,11 @@ export class InfoTile {
 
     /**
      * If supplied, the info tile will display a notification badge.
+     * Use a `Badge` to also say what the badge counts, and to give it
+     * colors.
      */
-    @Prop({ reflect: true })
-    public badge?: number | string;
+    @Prop()
+    public badge?: number | string | Badge;
 
     /**
      * Set to `true` to put the component in the `loading` state.
@@ -367,10 +371,10 @@ export class InfoTile {
     };
 
     private renderNotification = () => {
-        if (this.badge) {
+        if (hasBadge(this.badge)) {
             return (
                 <limel-badge
-                    label={this.badge}
+                    {...getBadgeProps(this.badge)}
                     onClick={this.stopClickWhenDisabled}
                 />
             );

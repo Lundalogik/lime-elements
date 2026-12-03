@@ -608,7 +608,7 @@ export namespace Components {
         "label": string;
     }
     export interface LimelInfoTile {
-        "badge"?: number | string;
+        "badge"?: number | string | Badge;
         "clickable"?: boolean;
         "disabled"?: boolean;
         "icon"?: string;
@@ -2956,7 +2956,7 @@ export namespace JSX {
     }
 
     export interface LimelInfoTile {
-        "badge"?: number | string;
+        "badge"?: number | string | Badge;
         "clickable"?: boolean;
         "disabled"?: boolean;
         "icon"?: string;

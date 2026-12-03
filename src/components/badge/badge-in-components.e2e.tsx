@@ -189,4 +189,49 @@ describe('a component that shows a limel-badge', () => {
             expect(root.hasAttribute('badge')).toBe(false);
         });
     });
+
+    describe('limel-info-tile', () => {
+        it('reads the description of the badge', async () => {
+            await renderAndWait(
+                <limel-info-tile label="Messages" value={7} badge={badge} />
+            );
+
+            expect(await getAccessibleNames('StaticText')).toContain(
+                '1234 unread emails'
+            );
+        });
+
+        it('gives the badge its colors', async () => {
+            const { root } = await renderAndWait(
+                <limel-info-tile label="Messages" value={7} badge={badge} />
+            );
+
+            expect(
+                colorsOf(root.shadowRoot.querySelector('limel-badge'))
+            ).toEqual(colored);
+        });
+
+        it('shows no badge for a count of zero, also when it is a Badge', async () => {
+            const { root } = await renderAndWait(
+                <limel-info-tile
+                    label="Messages"
+                    value={7}
+                    badge={{ label: 0, description: 'unread emails' }}
+                />
+            );
+
+            expect(root.shadowRoot.querySelector('limel-badge')).toBeNull();
+        });
+
+        it('does not keep the attribute of an earlier badge that was a number', async () => {
+            const { root, waitForChanges } = await renderAndWait(
+                <limel-info-tile label="Messages" value={7} badge={5} />
+            );
+
+            (root as any).badge = { label: 5, description: 'unread emails' };
+            await waitForChanges();
+
+            expect(root.hasAttribute('badge')).toBe(false);
+        });
+    });
 });
