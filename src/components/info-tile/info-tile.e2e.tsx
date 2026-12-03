@@ -1,5 +1,6 @@
 import { render, h } from '@stencil/vitest';
 import { afterEach, vi } from 'vitest';
+import { userEvent } from 'vitest/browser';
 
 const TILT = '--limel-3d-hover-effect-rotate3d';
 
@@ -235,8 +236,8 @@ describe('limel-info-tile', () => {
             let clicks = 0;
             root.addEventListener('click', () => clicks++);
 
-            root.shadowRoot!.querySelector('limel-badge').dispatchEvent(
-                new MouseEvent('click', { bubbles: true, composed: true })
+            await userEvent.click(
+                root.shadowRoot!.querySelector('limel-badge')
             );
 
             expect(clicks).toBe(0);

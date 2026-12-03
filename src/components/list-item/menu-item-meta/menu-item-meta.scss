@@ -20,6 +20,7 @@
 }
 
 limel-badge {
+    pointer-events: none;
     --badge-background-color: var(
         --notification-badge-background-color,
         rgb(var(--color-red-default))

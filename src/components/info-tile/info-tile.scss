@@ -85,6 +85,10 @@
         opacity: 0.4;
         cursor: not-allowed;
     }
+
+    limel-badge {
+        pointer-events: auto;
+    }
 }
 
 .tile {
@@ -192,6 +196,7 @@ limel-badge {
     position: absolute;
     top: -0.25rem;
     right: -0.25rem;
+    pointer-events: none;
 }
 
 limel-linear-progress {
