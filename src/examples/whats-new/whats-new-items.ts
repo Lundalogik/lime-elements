@@ -73,6 +73,15 @@ export const whatsNewItems: ShowcaseItem[] = [
         demoTag: 'limel-whats-new-example-chart-series',
     },
     {
+        componentName: 'Date Picker',
+        heading: 'Type a date directly',
+        description:
+            'Users can now type a date into the field, and it is committed just like a date picked from the calendar. Text that cannot be read as a date is flagged as invalid, and stays visible until it is corrected.',
+        releaseDate: '2026-11-06',
+        version: '40.24.0',
+        demoTag: 'limel-whats-new-example-date-picker',
+    },
+    {
         componentName: 'Chart',
         heading: 'Format values',
         description:
@@ -108,6 +117,15 @@ export const whatsNewItems: ShowcaseItem[] = [
         version: '40.3.0',
         type: 'component',
         demoTag: 'limel-whats-new-example-pagination',
+    },
+    {
+        componentName: 'Button Group',
+        heading: 'Disable a single button',
+        description:
+            'Set `disabled: true` on one button of a group to take that option away, without disabling the rest.',
+        releaseDate: '2026-09-07',
+        version: '40.2.0',
+        demoTag: 'limel-whats-new-example-button-group-disabled',
     },
     {
         componentName: 'Slider',
