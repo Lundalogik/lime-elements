@@ -1,0 +1,23 @@
+:host {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+limel-chart,
+limel-tab-bar,
+limel-pagination,
+limel-date-picker,
+limel-button-group {
+    width: 100%;
+}
+
+limel-chart {
+    height: 9rem;
+}
+
+limel-tab-bar[orientation='vertical'] {
+    width: auto;
+    height: 9rem;
+}
