@@ -35,12 +35,14 @@
 
 .badges {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
 }
 
 limel-badge {
     --badge-max-width: auto;
+    --badge-text-color: rgb(var(--color-gray-darker));
     pointer-events: none;
 }
 
