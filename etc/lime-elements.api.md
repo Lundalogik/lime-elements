@@ -894,7 +894,6 @@ export namespace Components {
         "maxLinesSecondaryText": number;
         "selectedItem"?: ListItem<string | number>;
     }
-    // @internal
     export interface LimelResizeHandle {
         "language"?: Languages;
         "location": 'left' | 'right' | 'top' | 'bottom';
@@ -1737,8 +1736,6 @@ export namespace JSX {
         //
         // (undocumented)
         "limel-radio-button-group": Omit<LimelRadioButtonGroup, keyof LimelRadioButtonGroupAttributes> & { [K in keyof LimelRadioButtonGroup & keyof LimelRadioButtonGroupAttributes]?: LimelRadioButtonGroup[K] } & { [K in keyof LimelRadioButtonGroup & keyof LimelRadioButtonGroupAttributes as `attr:${K}`]?: LimelRadioButtonGroupAttributes[K] } & { [K in keyof LimelRadioButtonGroup & keyof LimelRadioButtonGroupAttributes as `prop:${K}`]?: LimelRadioButtonGroup[K] };
-        // Warning: (ae-incompatible-release-tags) The symbol ""limel-resize-handle"" is marked as @public, but its signature references "JSX" which is marked as @internal
-        //
         // (undocumented)
         "limel-resize-handle": Omit<LimelResizeHandle, keyof LimelResizeHandleAttributes> & { [K in keyof LimelResizeHandle & keyof LimelResizeHandleAttributes]?: LimelResizeHandle[K] } & { [K in keyof LimelResizeHandle & keyof LimelResizeHandleAttributes as `attr:${K}`]?: LimelResizeHandleAttributes[K] } & { [K in keyof LimelResizeHandle & keyof LimelResizeHandleAttributes as `prop:${K}`]?: LimelResizeHandle[K] };
         // Warning: (ae-incompatible-release-tags) The symbol ""limel-scroller"" is marked as @public, but its signature references "JSX" which is marked as @internal
@@ -3727,7 +3724,6 @@ export namespace JSX {
         "maxLinesSecondaryText": number;
     }
 
-    // @internal
     export interface LimelResizeHandle {
         "language"?: Languages;
         "location"?: 'left' | 'right' | 'top' | 'bottom';
