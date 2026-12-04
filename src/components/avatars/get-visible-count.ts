@@ -12,6 +12,8 @@ export const avatarGeometry = {
     ring: 0.125,
 };
 
+const tolerance = 0.01;
+
 /**
  * The number of avatars that `maxVisible` asks for. A `+1` tile needs the
  * same room as the avatar it would hide, so the avatar is shown instead.
@@ -25,6 +27,19 @@ export function getRequestedCount(total: number, maxVisible: number): number {
     const max = Math.max(0, Math.floor(maxVisible) || 0);
 
     return total <= max + 1 ? total : max;
+}
+
+/**
+ * The number of places in a row that shows `count` of `total` avatars. The
+ * avatars that are left out share one more place, for the `+X` tile.
+ *
+ * @param total - the number of avatars there are
+ * @param count - the number of avatars that are shown
+ * @returns the number of avatars and `+X` tiles in the row
+ * @internal
+ */
+export function getSlotCount(total: number, count: number): number {
+    return count < total ? count + 1 : count;
 }
 
 /**
@@ -75,8 +90,8 @@ export function getVisibleCount(
     }
 
     for (let count = requested; count > 0; count--) {
-        const slots = count < total ? count + 1 : count;
-        if (getRowWidth(slots, size) <= availableWidth) {
+        const slots = getSlotCount(total, count);
+        if (getRowWidth(slots, size) <= availableWidth + tolerance) {
             return count;
         }
     }

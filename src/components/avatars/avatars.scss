@@ -12,6 +12,7 @@ $ring-width: var(--limel-avatars-ring);
 $step: calc(#{$size} - #{$overlap});
 $radius: var(--avatars-border-radius, 50%);
 $ring: var(--avatars-border-color, rgb(var(--contrast-100)));
+$edge: 0 0 0 1px rgb(var(--contrast-800), 0.5);
 
 :host(limel-avatars) {
     --limel-avatars-size: var(
@@ -34,6 +35,9 @@ ul {
     list-style: none;
 }
 
+$visuals: 'img', 'limel-initials', 'limel-popover > button';
+$reach: calc(-0.5 * (#{$spread} - #{$overlap}));
+
 li {
     --initials-size: #{$size};
     --initials-border-radius: #{$radius};
@@ -41,26 +45,31 @@ li {
     display: flex;
     position: relative;
     flex-shrink: 0;
-    box-sizing: border-box;
     width: $size;
     height: $size;
-    border-radius: $radius;
-    background-color: rgb(var(--contrast-400));
-    box-shadow: 0 0 0 #{$ring-width} #{$ring};
     z-index: var(--limel-avatars-layer, 0);
     cursor: default;
 
-    transition:
-        translate 0.2s ease,
-        scale 0.2s ease;
+    transition: translate 0.2s ease;
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;
     }
 
+    // Keeps the hovered avatar and the ones that moved aside next to each
+    // other, so the pointer never lands in a gap while the avatars move.
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0 $reach;
+    }
+
+    &:has(> button[aria-disabled='true']) {
+        opacity: 0.4;
+    }
+
     &:focus-visible {
         outline: none;
-        box-shadow: var(--shadow-depth-8-focused);
     }
 
     & + li {
@@ -68,52 +77,108 @@ li {
     }
 }
 
-// The avatars move aside with `translate` and `scale`, which do not take
-// part in the layout, so the component keeps its width.
+@each $visual in $visuals {
+    li > #{$visual} {
+        border-radius: $radius;
+        box-shadow: 0 0 0 #{$ring-width} #{$ring};
+        transition: scale 0.2s ease;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    li:has(> button[aria-pressed='true']) > #{$visual} {
+        box-shadow: 0 0 0 #{$ring-width} rgb(var(--color-teal-default));
+    }
+
+    li:focus-visible > #{$visual},
+    li:has(> button:focus-visible) > #{$visual} {
+        box-shadow: var(--shadow-depth-8-focused);
+    }
+}
+
+// The avatars move aside with `translate`, and `scale` makes the one in focus
+// stand out. Neither takes part in the layout, so the component keeps its
+// width.
 li:is(:hover, :focus-visible),
-li:has(> button:focus-visible) {
+li:has(button:is(:focus-visible, [aria-expanded='true'])) {
     z-index: calc(var(--limel-avatars-slots) + 1);
-    scale: 1.1;
 }
 
 li:is(:hover, :focus-visible) ~ li,
-li:has(> button:focus-visible) ~ li {
+li:has(button:is(:focus-visible, [aria-expanded='true'])) ~ li {
     translate: $spread;
 }
 
 li:has(~ li:is(:hover, :focus-visible)),
-li:has(~ li > button:focus-visible) {
+li:has(~ li button:is(:focus-visible, [aria-expanded='true'])) {
     translate: calc(-1 * #{$spread});
 }
 
-img,
-limel-initials {
-    clip-path: inset(0 round #{$radius});
+@each $visual in $visuals {
+    li:is(:hover, :focus-visible) > #{$visual},
+    li:has(button:is(:focus-visible, [aria-expanded='true'])) > #{$visual} {
+        scale: 1.1;
+    }
+
+    li:is(:hover, :focus-visible) ~ li > #{$visual},
+    li:has(button:is(:focus-visible, [aria-expanded='true']))
+        ~ li
+        > #{$visual} {
+        scale: 0.9;
+    }
+
+    li:has(~ li:is(:hover, :focus-visible)) > #{$visual},
+    li:has(~ li button:is(:focus-visible, [aria-expanded='true']))
+        > #{$visual} {
+        scale: 0.9;
+    }
 }
 
 img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: $radius;
+    background-color: rgb(var(--contrast-400));
 }
 
 limel-badge {
-    --limel-min-badge-size: max(0.75rem, calc(#{$size} * 0.4));
+    $disc: max(0.75rem, calc(#{$size} * 0.4));
 
     position: absolute;
+    pointer-events: none;
     inset-inline-end: -0.125rem;
     bottom: -0.125rem;
+    min-width: $disc;
+    min-height: $disc;
+    border-radius: 50%;
     background-color: $ring;
 }
 
-button {
+li > button {
+    all: unset;
+    position: absolute;
+    inset: 0 $reach;
+    cursor: pointer;
+
+    &[aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+}
+
+li > limel-popover > button {
+    box-shadow:
+        $edge,
+        0 0 0 #{$ring-width} #{$ring};
+}
+
+limel-popover > button {
     all: unset;
     box-sizing: border-box;
     display: block;
     width: $size;
     height: $size;
-    border-radius: $radius;
     background-color: rgb(var(--contrast-300));
     color: var(--avatars-text-color, rgb(var(--contrast-1100)));
     font-size: calc(#{$size} * 0.35);
@@ -126,8 +191,17 @@ button {
         background-color: rgb(var(--contrast-400));
     }
 
+    &[data-selected] {
+        box-shadow:
+            $edge,
+            0 0 0 #{$ring-width} rgb(var(--color-teal-default));
+    }
+
     &[aria-expanded='true'] {
-        box-shadow: var(--button-shadow-inset-pressed);
+        box-shadow:
+            $edge,
+            0 0 0 #{$ring-width} #{$ring},
+            var(--button-shadow-inset-pressed);
     }
 
     &:focus-visible {

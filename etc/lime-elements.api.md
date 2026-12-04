@@ -47,14 +47,20 @@ export type AiAvatarMode = 'idle' | 'active' | 'thinking' | 'typing' | 'working'
 // @public
 export type AiAvatarVariant = 'detailed' | 'minimal' | 'solid' | 'outlined';
 
-// @public
+// @beta
 export interface Avatar {
     badge?: Badge;
+    disabled?: boolean;
     helperLabel?: string;
     image?: Image_2;
     name: string;
     nameType?: InitialsNameType;
+    selected?: boolean;
+    value?: any;
 }
+
+// @beta
+export type AvatarsType = 'selectable';
 
 // @public
 export interface Badge {
@@ -230,9 +236,11 @@ export namespace Components {
     }
     // @beta
     export interface LimelAvatars {
+        "accessibleLabel"?: string;
         "items": Avatar[];
         "language"?: Languages;
         "maxVisible": number;
+        "type"?: AvatarsType;
     }
     export interface LimelBadge {
         "description"?: string;
@@ -1888,17 +1896,26 @@ export namespace JSX {
 
     // @beta
     export interface LimelAvatars {
+        "accessibleLabel"?: string;
         "items"?: Avatar[];
         "language"?: Languages;
         "maxVisible"?: number;
+        "onChange"?: (event: LimelAvatarsCustomEvent<Avatar>) => void;
+        "type"?: AvatarsType;
     }
 
     // (undocumented)
     export interface LimelAvatarsAttributes {
         // (undocumented)
+        "accessibleLabel": string;
+        // (undocumented)
         "language": Languages;
         // (undocumented)
         "maxVisible": number;
+        // Warning: (ae-incompatible-release-tags) The symbol "type" is marked as @public, but its signature references "AvatarsType" which is marked as @beta
+        //
+        // (undocumented)
+        "type": AvatarsType;
     }
 
     export interface LimelBadge {
@@ -4395,6 +4412,16 @@ export interface LimelActionBarOverflowMenuCustomEvent<T> extends CustomEvent<T>
     detail: T;
     // (undocumented)
     target: HTMLLimelActionBarOverflowMenuElement;
+}
+
+// Warning: (ae-missing-release-tag) "LimelAvatarsCustomEvent" is part of the package's API, but it is missing a release tag (@alpha, @beta, @public, or @internal)
+//
+// @public (undocumented)
+export interface LimelAvatarsCustomEvent<T> extends CustomEvent<T> {
+    // (undocumented)
+    detail: T;
+    // (undocumented)
+    target: HTMLLimelAvatarsElement;
 }
 
 // @public
