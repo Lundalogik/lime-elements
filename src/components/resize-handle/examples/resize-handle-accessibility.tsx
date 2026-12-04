@@ -77,7 +77,9 @@ export class ResizeHandleAccessibilityExample {
                         <p>The panel is {this.width}px wide.</p>
                     </aside>
                 </section>
-                <limel-example-controls>
+                <limel-example-controls
+                    style={{ '--example-controls-column-layout': 'auto-fit' }}
+                >
                     <limel-select
                         label="Language"
                         options={this.languages}

@@ -20,26 +20,20 @@ import { Languages } from '../date-picker/date.types';
 const SEPARATOR_ID = 'separator';
 
 /**
- * A handle on an edge of an element. The user drags the handle, or presses an
- * arrow key while the handle has focus, to resize the element.
+ * A handle on an edge of an element. The user drags it, or presses the arrow
+ * keys while it has focus, to resize the element.
  *
  * The handle does not resize the element. It emits `changeSize` with the size
- * that the user asks for, and the consumer applies it.
+ * that the user asks for, and your code limits it and applies it. Give the new
+ * size back to the handle as `value`.
  *
- * The handle must be a direct child of the element that it resizes. When the
- * handle is placed directly in a shadow root, it resizes the element that has
- * the shadow root. It has `position: absolute` and `z-index: 1`, and sits on
- * the edge that `location` names. Give the element a `position` other than
- * `static`. If other content covers the handle, also give the element
- * `isolation: isolate`.
+ * Place the handle as a direct child of the element that it resizes, and give
+ * the element a `position` other than `static`.
  *
  * ## Accessibility
- * The user reaches the handle with the <kbd>Tab</kbd> key. The handle is named
- * "Resize" followed by `resizableRegionLabel`, for example "Resize side
- * panel". A tooltip shows the name and how to resize. While the pointer is
- * over the handle, it says to drag the handle. While the handle has keyboard
- * focus, it says which arrow keys to press, which fit `location`. Screen
- * readers read the arrow keys as the description of the handle.
+ * The handle can be reached with the <kbd>Tab</kbd> key. It is named after
+ * `resizableRegionLabel`, and a tooltip tells how to resize it. The name and
+ * the tooltip are translated.
  *
  * @exampleComponent limel-example-resize-handle-basic
  * @exampleComponent limel-example-resize-handle-locations
@@ -54,7 +48,9 @@ const SEPARATOR_ID = 'separator';
 })
 export class ResizeHandle {
     /**
-     * The location of the handle relative to the resizable element.
+     * The edge of the element where the handle sits. A handle on the `left`
+     * or the `right` edge resizes the width, and a handle on the `top` or the
+     * `bottom` edge resizes the height.
      */
     @Prop({ reflect: true })
     public location: 'left' | 'right' | 'top' | 'bottom' = 'left';
@@ -82,28 +78,36 @@ export class ResizeHandle {
     public language?: Languages;
 
     /**
-     * The size of the element, in pixels: the width when `location` is `left`
-     * or `right`, and the height when it is `top` or `bottom`.
+     * The current size of the element, in pixels: the width when `location` is
+     * `left` or `right`, and the height when it is `top` or `bottom`.
+     *
+     * Screen readers announce it as the current value of the handle. Keep it
+     * in step with the size of the element.
      */
     @Prop()
     public value?: number;
 
     /**
-     * The smallest size that the element can have, in pixels.
+     * The smallest size that the element can have, in pixels. Screen readers
+     * announce it. The handle does not enforce it, so limit the size that
+     * `changeSize` emits in your own code.
      */
     @Prop()
     public min?: number;
 
     /**
-     * The largest size that the element can have, in pixels.
+     * The largest size that the element can have, in pixels. Screen readers
+     * announce it. The handle does not enforce it, so limit the size that
+     * `changeSize` emits in your own code.
      */
     @Prop()
     public max?: number;
 
     /**
      * Emitted on each pointer move during a drag, and on each arrow key press.
-     * The detail is the size that the user asks for, in pixels. The consumer
-     * limits it, uses it, and sets the result as `value`.
+     * The detail is the size that the user asks for, in pixels. It includes
+     * padding and borders, so the element must use `box-sizing: border-box`.
+     * Limit it, apply it to the element, and set the result as `value`.
      */
     @Event({ bubbles: false, composed: false })
     public changeSize: EventEmitter<number>;
