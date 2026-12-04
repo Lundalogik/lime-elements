@@ -31,6 +31,16 @@ export type ShowcaseItem = {
 
 export const whatsNewItems: ShowcaseItem[] = [
     {
+        componentName: 'Resize Handle',
+        heading: 'Brand new component',
+        description:
+            'Let users resize a panel or a sheet by dragging a handle on its edge, or by pressing the arrow keys. The handle tells you the size that the user asks for with `changeSize`, and you apply it and pass it back as `value`.',
+        releaseDate: '2026-12-05',
+        version: '40.39.0',
+        type: 'component',
+        demoTag: 'limel-example-resize-handle-grab-area',
+    },
+    {
         componentName: 'Badge',
         heading: 'Color a badge',
         description:
