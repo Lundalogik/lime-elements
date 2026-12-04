@@ -12,10 +12,10 @@
 ### Graph
 ```mermaid
 graph TD;
-  my-custom-menu --> limel-header
-  my-custom-menu --> limel-list
+  my-custom-menu-with-notifications --> limel-header
+  my-custom-menu-with-notifications --> limel-list
   limel-header --> limel-icon
-  style my-custom-menu fill:#f9f,stroke:#333,stroke-width:4px
+  style my-custom-menu-with-notifications fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------

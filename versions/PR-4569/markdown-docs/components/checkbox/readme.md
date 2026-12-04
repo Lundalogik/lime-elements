@@ -90,7 +90,6 @@ But there is an important difference between the two! Please read our guidelines
  - [limel-example-text-editor-with-inline-images-custom-tag](../text-editor/examples)
  - [limel-table](../table)
  - [limel-table-next](../table-next)
- - [limel-whats-new-example-slider](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -143,7 +142,6 @@ graph TD;
   limel-example-text-editor-with-inline-images-custom-tag --> limel-checkbox
   limel-table --> limel-checkbox
   limel-table-next --> limel-checkbox
-  limel-whats-new-example-slider --> limel-checkbox
   style limel-checkbox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

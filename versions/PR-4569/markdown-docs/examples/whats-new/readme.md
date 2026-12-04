@@ -10,6 +10,7 @@ This component is used in our library documentation to showcase single component
 
 | Property        | Attribute        | Description                                                                                                                     | Type                                   | Default     |
 | --------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------- |
+| `breaking`      | `breaking`       | Set to `true` when the update contains a breaking change                                                                        | `boolean`                              | `false`     |
 | `componentName` | `component-name` | The name of the component being showcased. The card will generate a link to the component documentation based on this name.     | `string`                               | `undefined` |
 | `description`   | `description`    | A short description of the showcased feature                                                                                    | `string`                               | `undefined` |
 | `heading`       | `heading`        | The main heading of the card                                                                                                    | `string`                               | `undefined` |

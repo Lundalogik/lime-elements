@@ -48,7 +48,6 @@
  - [limel-example-slider-multiplier-percentage-colors](examples)
  - [limel-example-slider-unit](examples)
  - [limel-example-slider-unset](examples)
- - [limel-whats-new-example-slider](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -80,7 +79,6 @@ graph TD;
   limel-example-slider-multiplier-percentage-colors --> limel-slider
   limel-example-slider-unit --> limel-slider
   limel-example-slider-unset --> limel-slider
-  limel-whats-new-example-slider --> limel-slider
   style limel-slider fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

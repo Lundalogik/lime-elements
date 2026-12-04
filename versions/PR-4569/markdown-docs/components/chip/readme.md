@@ -99,6 +99,7 @@ or navigating to a page with more information about the item in the shopping lis
  - [limel-example-menu-searchable-hotkeys](../menu/examples)
  - [limel-example-popover-trigger-interaction](../popover/examples)
  - [limel-showcase-card](../../examples/whats-new)
+ - [limel-whats-new-example-badge-colors](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -163,6 +164,7 @@ graph TD;
   limel-example-menu-searchable-hotkeys --> limel-chip
   limel-example-popover-trigger-interaction --> limel-chip
   limel-showcase-card --> limel-chip
+  limel-whats-new-example-badge-colors --> limel-chip
   style limel-chip fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

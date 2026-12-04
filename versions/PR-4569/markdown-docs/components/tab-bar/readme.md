@@ -52,6 +52,8 @@ A tab will never be removed or get disabled, even if there is no content under i
  - [limel-example-tab-bar-with-dynamic-tab-width](examples)
  - [limel-example-tab-bar-with-equal-tab-width](examples)
  - [limel-tab-panel](../tab-panel)
+ - [limel-whats-new-example-tab-bar-reorder](../../examples/whats-new/examples)
+ - [limel-whats-new-example-tab-bar-vertical](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -81,6 +83,8 @@ graph TD;
   limel-example-tab-bar-with-dynamic-tab-width --> limel-tab-bar
   limel-example-tab-bar-with-equal-tab-width --> limel-tab-bar
   limel-tab-panel --> limel-tab-bar
+  limel-whats-new-example-tab-bar-reorder --> limel-tab-bar
+  limel-whats-new-example-tab-bar-vertical --> limel-tab-bar
   style limel-tab-bar fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

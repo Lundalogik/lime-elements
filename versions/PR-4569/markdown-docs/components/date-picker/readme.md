@@ -44,6 +44,7 @@
  - [limel-example-date-picker-typed-input](examples)
  - [limel-example-date-picker-week](examples)
  - [limel-example-date-picker-year](examples)
+ - [limel-whats-new-example-date-picker](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -75,6 +76,7 @@ graph TD;
   limel-example-date-picker-typed-input --> limel-date-picker
   limel-example-date-picker-week --> limel-date-picker
   limel-example-date-picker-year --> limel-date-picker
+  limel-whats-new-example-date-picker --> limel-date-picker
   style limel-date-picker fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -45,6 +45,7 @@ the set, so no page is more than one move away however long the set is.
  - [limel-example-pagination-single-page](examples)
  - [limel-example-pagination-total-items](examples)
  - [limel-table-next](../table-next)
+ - [limel-whats-new-example-pagination](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -83,6 +84,7 @@ graph TD;
   limel-example-pagination-single-page --> limel-pagination
   limel-example-pagination-total-items --> limel-pagination
   limel-table-next --> limel-pagination
+  limel-whats-new-example-pagination --> limel-pagination
   style limel-pagination fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

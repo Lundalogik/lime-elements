@@ -75,6 +75,8 @@ and similar phrases...
  - [limel-example-file-resize-mixed](examples)
  - [limel-example-file-size-badge](examples)
  - [limel-example-file-viewer-with-picker](../file-viewer/examples)
+ - [limel-whats-new-example-file-progress](../../examples/whats-new/examples)
+ - [limel-whats-new-example-file-resize](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -133,6 +135,8 @@ graph TD;
   limel-example-file-resize-mixed --> limel-file
   limel-example-file-size-badge --> limel-file
   limel-example-file-viewer-with-picker --> limel-file
+  limel-whats-new-example-file-progress --> limel-file
+  limel-whats-new-example-file-resize --> limel-file
   style limel-file fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

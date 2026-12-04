@@ -62,6 +62,7 @@ inherits its width from its content.
  - [limel-example-button-group-icons](examples)
  - [limel-example-button-group-mix](examples)
  - [limel-example-text-editor-triggers](../text-editor/examples)
+ - [limel-whats-new-example-button-group-disabled](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -89,6 +90,7 @@ graph TD;
   limel-example-button-group-icons --> limel-button-group
   limel-example-button-group-mix --> limel-button-group
   limel-example-text-editor-triggers --> limel-button-group
+  limel-whats-new-example-button-group-disabled --> limel-button-group
   style limel-button-group fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

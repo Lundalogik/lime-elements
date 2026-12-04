@@ -6,26 +6,22 @@
 
 ### Depends on
 
-- [limel-slider](../../../components/slider)
-- [limel-example-controls](../..)
-- [limel-checkbox](../../../components/checkbox)
+- [limel-tab-bar](../../../components/tab-bar)
 
 ### Graph
 ```mermaid
 graph TD;
-  limel-whats-new-example-slider --> limel-slider
-  limel-whats-new-example-slider --> limel-example-controls
-  limel-whats-new-example-slider --> limel-checkbox
-  limel-slider --> limel-helper-line
-  limel-slider --> limel-tooltip
-  limel-slider --> limel-notched-outline
+  limel-whats-new-example-tab-bar-vertical --> limel-tab-bar
+  limel-tab-bar --> limel-scroller
+  limel-tab-bar --> limel-icon
+  limel-tab-bar --> limel-drag-handle
+  limel-tab-bar --> limel-badge
+  limel-drag-handle --> limel-tooltip
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
-  limel-checkbox --> limel-dynamic-label
-  limel-checkbox --> limel-helper-line
-  limel-dynamic-label --> limel-icon
-  style limel-whats-new-example-slider fill:#f9f,stroke:#333,stroke-width:4px
+  limel-badge --> limel-tooltip
+  style limel-whats-new-example-tab-bar-vertical fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------

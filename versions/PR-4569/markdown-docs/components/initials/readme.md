@@ -55,6 +55,7 @@ text.
  - [limel-example-initials-name-types](examples)
  - [limel-example-initials-size](examples)
  - [limel-list-item](../list-item)
+ - [limel-whats-new-example-initials](../../examples/whats-new/examples)
 
 ### Graph
 ```mermaid
@@ -65,6 +66,7 @@ graph TD;
   limel-example-initials-name-types --> limel-initials
   limel-example-initials-size --> limel-initials
   limel-list-item --> limel-initials
+  limel-whats-new-example-initials --> limel-initials
   style limel-initials fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

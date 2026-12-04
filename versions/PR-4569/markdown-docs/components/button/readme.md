@@ -136,6 +136,7 @@ primary and secondary actions, see our
  - [limel-snackbar](../snackbar)
  - [limel-split-button](../split-button)
  - [limel-text-editor-link-menu](../text-editor/link-menu)
+ - [limel-whats-new-example-form-reveal-errors](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -249,6 +250,7 @@ graph TD;
   limel-snackbar --> limel-button
   limel-split-button --> limel-button
   limel-text-editor-link-menu --> limel-button
+  limel-whats-new-example-form-reveal-errors --> limel-button
   style limel-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

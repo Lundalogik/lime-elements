@@ -41,6 +41,7 @@ who hover the badge see the same text in a tooltip.
  - [limel-shortcut](../shortcut)
  - [limel-showcase-card](../../examples/whats-new)
  - [limel-tab-bar](../tab-bar)
+ - [limel-whats-new-example-badge-description](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -69,6 +70,7 @@ graph TD;
   limel-shortcut --> limel-badge
   limel-showcase-card --> limel-badge
   limel-tab-bar --> limel-badge
+  limel-whats-new-example-badge-description --> limel-badge
   style limel-badge fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
