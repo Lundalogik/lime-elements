@@ -44,6 +44,36 @@ export const whatsNewItems: ShowcaseItem[] = [
         demoTag: 'limel-whats-new-example-badge-description',
     },
     {
+        componentName: 'Initials',
+        heading: 'Brand new component',
+        description:
+            'Shows the initials of a name in a tile, to stand in for a missing picture. List items, chips and pickers now fall back to it when a person has no picture, or when the picture fails to load.',
+        releaseDate: '2026-11-26',
+        version: '40.28.0',
+        type: 'component',
+        demoTag: 'limel-whats-new-example-initials',
+    },
+    {
+        componentName: 'Navigation Button',
+        heading: 'Brand new component',
+        description:
+            'A button for moving around the interface, with ready-made types such as `back`, `close`, `expand` and `float`. Each type has its own icon, label and hover behavior. With an `href` it becomes a link.',
+        releaseDate: '2026-11-12',
+        version: '40.26.0',
+        type: 'component',
+        demoTag: 'limel-whats-new-example-navigation-button',
+    },
+    {
+        componentName: 'Pagination',
+        heading: 'Brand new component',
+        description:
+            'A control for moving through pages of results. It loads nothing itself: it tells you which page the user picked, and follows the `page` you set. Users can jump to any page by pressing the dots.',
+        releaseDate: '2026-09-17',
+        version: '40.3.0',
+        type: 'component',
+        demoTag: 'limel-whats-new-example-pagination',
+    },
+    {
         componentName: 'Slider',
         heading: 'Unset the value',
         description:
