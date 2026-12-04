@@ -1,0 +1,1 @@
+import{r as e,h as r}from"./index-DO3fOmao.js";const s=class{constructor(r){e(this,r)}render(){return r("limel-linear-progress",{key:"f08b3453f1f398bd855077f51063f065670de631",value:.87,accessibleLabel:"Percentage of today's progress"})}};export{s as limel_example_linear_progress_accessible_label}

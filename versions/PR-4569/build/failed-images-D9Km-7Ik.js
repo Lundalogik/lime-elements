@@ -1,0 +1,1 @@
+const n=new Set,o=()=>n.clear();function l(l){var i;n.add(l),null===(i=globalThis.addEventListener)||void 0===i||i.call(globalThis,"online",o)}function i(o){return n.has(o)}export{i as h,l as r}

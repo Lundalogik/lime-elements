@@ -1,0 +1,1 @@
+import{r as e,h as i}from"./index-DO3fOmao.js";const o=class{constructor(i){e(this,i)}render(){return i("limel-help",{key:"e6bfda5f62190d1c3510cb608dea92358484e116",accessibleLabel:"the open direction",openDirection:"right",value:"This popover is opened on the right side of the trigger."})}};export{o as limel_example_open_direction}

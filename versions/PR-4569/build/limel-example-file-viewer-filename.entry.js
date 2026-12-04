@@ -1,0 +1,1 @@
+import{r as e,h as a}from"./index-DO3fOmao.js";const r=class{constructor(a){e(this,a)}render(){return a("limel-file-viewer",{key:"bc3e5f1870d71a4379cb3a885acb162dfa6b4a16",url:"https://unsplash.it/1280/720/?random",alt:"Some random picture form Unsplash",filename:"random-image.jpg"})}};export{r as limel_example_file_viewer_filename}
