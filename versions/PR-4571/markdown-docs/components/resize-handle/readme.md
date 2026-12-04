@@ -33,10 +33,10 @@ the tooltip are translated.
 
 ## Events
 
-| Event        | Description                                                                                                                                                                                                                  | Type                  |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `changeSize` | Emitted on each pointer move during a drag, and on each arrow key press. The detail is the size that the user asks for, in pixels. Limit it, apply it to the element, and set the result as `value`.                         | `CustomEvent<number>` |
-| `endResize`  | Emitted after the last `changeSize` when the user has finished a resize: when the pointer is released after it has moved, and after each arrow key press. Pressing and releasing the handle without moving it emits nothing. | `CustomEvent<void>`   |
+| Event        | Description                                                                                                                                                                                                                                                                             | Type                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `changeSize` | Emitted on each pointer move during a drag, and on each arrow key press. The detail is the size that the user asks for, in pixels. It includes padding and borders, so the element must use `box-sizing: border-box`. Limit it, apply it to the element, and set the result as `value`. | `CustomEvent<number>` |
+| `endResize`  | Emitted after the last `changeSize` when the user has finished a resize: when the pointer is released after it has moved, and after each arrow key press. Pressing and releasing the handle without moving it emits nothing.                                                            | `CustomEvent<void>`   |
 
 
 ## Dependencies
