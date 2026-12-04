@@ -8,8 +8,11 @@ import { Component, State, h } from '@stencil/core';
  * the badges could visualize the number of entries
  * for each filter option.
  *
- * The badge can either
- * have a `number` or `string` label.
+ * The badge can be a `number` or a `string`, but a screen reader user then
+ * hears only the number. Pass a `Badge` instead, and set
+ * its `description` to say what the number counts. A screen reader then
+ * reads the name of the button followed by "9 tasks", for example.
+ * A `Badge` can also have `color`, `backgroundColor` and `maxWidth`.
  * Read more about how the badge truncates or abbreviates the
  * provided label [here](#/component/limel-badge/).
  */
@@ -23,23 +26,23 @@ export class ButtonGroupBadgesExample {
         {
             id: '1',
             title: 'Overdue',
-            badge: '50+',
+            badge: { label: '50+', description: 'tasks' },
         },
         {
             id: '2',
             title: 'Today',
-            badge: 9,
+            badge: { label: 9, description: 'tasks' },
             selected: true,
         },
         {
             id: '3',
             title: 'Upcoming',
-            badge: 23,
+            badge: { label: 23, description: 'tasks' },
         },
         {
             id: '4',
             title: 'Future',
-            badge: 62,
+            badge: { label: 62, description: 'tasks' },
         },
     ];
 

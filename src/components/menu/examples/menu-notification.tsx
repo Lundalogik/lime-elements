@@ -16,9 +16,15 @@ import { Component, h } from '@stencil/core';
  *
  * This is typically done by displaying a number, which summarizes
  * the quantity of the items that require user's attention.
- * However, if a number is not meaningful, it is possible to send an
- * empty string (`badge: ''`), which will display a circle on the
- * list item.
+ * A number alone does not tell a screen reader user what it counts.
+ * Set `badge` to a `Badge` and give it a `description`,
+ * such as "unread notifications", and a screen reader reads the number
+ * followed by it. A `Badge` can also have `color`, `backgroundColor`
+ * and `maxWidth`.
+ *
+ * However, if a number is not meaningful, leave out the `label` of
+ * the `Badge`, which will display a circle on the list item.
+ * The `description` still tells a screen reader user what it is about.
  *
  * Since list items in the menu are hidden away, users would not
  * realize that there is something inside the menu which requires their
@@ -43,8 +49,16 @@ import { Component, h } from '@stencil/core';
 export class MenuNotificationExample {
     private items: Array<MenuItem | ListSeparator> = [
         { text: 'Profile', icon: 'cat_profile' },
-        { text: 'Settings', icon: 'horizontal_settings_mixer', badge: '' },
-        { text: 'Notifications', icon: 'bell', badge: 7 },
+        {
+            text: 'Settings',
+            icon: 'horizontal_settings_mixer',
+            badge: { description: 'Update available' },
+        },
+        {
+            text: 'Notifications',
+            icon: 'bell',
+            badge: { label: 7, description: 'unread notifications' },
+        },
         { separator: true },
         { text: 'Log out' },
     ];

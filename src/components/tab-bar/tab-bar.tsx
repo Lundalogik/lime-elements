@@ -41,6 +41,7 @@ import { DragToReorder, ReorderEvent } from '../../util/drag-to-reorder';
  * :::
  *
  * @exampleComponent limel-example-tab-bar-basic
+ * @exampleComponent limel-example-tab-bar-badges
  * @exampleComponent limel-example-tab-bar-with-dynamic-tab-width
  * @exampleComponent limel-example-tab-bar-with-equal-tab-width
  * @exampleComponent limel-example-tab-bar-vertical

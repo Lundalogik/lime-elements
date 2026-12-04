@@ -21,9 +21,15 @@ import { DockItem } from '@limetech/lime-elements';
  * Dock button should disappear.
  * :::
  *
- * When this quantity is unclear or undefined, you can simply pass an
- * empty string (`badge: ''`), which will only render a circle on the button.
- * This is enough to attract user's attention.
+ * A number alone does not tell a screen reader user what it counts. Set
+ * `badge` to a `Badge` and give it a `description`, such as
+ * "unread notifications", and a screen reader reads the number followed by
+ * it. A `Badge` can also have `color`, `backgroundColor` and `maxWidth`.
+ *
+ * When this quantity is unclear or undefined, you can leave out the `label`,
+ * which will only render a circle on the button. This is enough to attract
+ * user's attention, and the `description` tells a screen reader user what
+ * it is about.
  * However, it is also possible to use a short string such as "·" or "!"
  * for such cases, if considered necessary.
  *
@@ -59,7 +65,7 @@ export class DockNotificationExample {
             id: 'search',
             label: 'Search',
             icon: 'search',
-            badge: '',
+            badge: { description: 'New search suggestions' },
         },
     ];
 
@@ -69,7 +75,7 @@ export class DockNotificationExample {
             id: 'user',
             label: 'Account',
             icon: 'user',
-            badge: 5,
+            badge: { label: 5, description: 'unread notifications' },
             dockMenu: { componentName: 'my-custom-menu-with-notifications' },
         },
     ];

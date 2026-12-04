@@ -5,6 +5,10 @@ const CHIP_SELECET_ALL_ID = 1;
 /**
  * Filter chip set with badge.
  * The badge can be used to visulize the number of results using each filter.
+ *
+ * Set `badge` to a `Badge` with a `description`, so that
+ * screen reader users also hear what the number counts, for example
+ * "5 results". A chip with the label `0` shows no badge.
  */
 @Component({
     tag: 'limel-example-chip-set-filter-badge',
@@ -20,18 +24,18 @@ export class ChipSetFilterBadgeExample {
         {
             id: 2,
             text: 'Lime',
-            badge: 5,
+            badge: { label: 5, description: 'results' },
         },
         {
             id: 3,
             text: 'Apple',
             selected: true,
-            badge: 0,
+            badge: { label: 0, description: 'results' },
         },
         {
             id: 4,
             text: 'Banana',
-            badge: 1,
+            badge: { label: 1, description: 'results' },
         },
     ];
 
@@ -89,11 +93,12 @@ export class ChipSetFilterBadgeExample {
         for (const chip of this.chips) {
             if (
                 chip.id !== CHIP_SELECET_ALL_ID &&
-                typeof chip.badge === 'number'
+                typeof chip.badge === 'object' &&
+                typeof chip.badge.label === 'number'
             ) {
-                badgeValue += chip.badge;
+                badgeValue += chip.badge.label;
             }
         }
-        this.chips[0].badge = badgeValue;
+        this.chips[0].badge = { label: badgeValue, description: 'results' };
     }
 }
