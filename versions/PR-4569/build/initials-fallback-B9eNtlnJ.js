@@ -1,1 +1,0 @@
-import{h as i}from"./failed-images-D9Km-7Ik.js";import{g as r}from"./get-initials-DNSlWiGa.js";function t(i){return!!i&&!!r(i.name,i.nameType)}function a(r,a){return i(r.src)&&t(a)}export{t as h,a as i}
