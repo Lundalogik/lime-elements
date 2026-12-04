@@ -64,6 +64,24 @@ export const whatsNewItems: ShowcaseItem[] = [
         demoTag: 'limel-whats-new-example-navigation-button',
     },
     {
+        componentName: 'Chart',
+        heading: 'Compare several series',
+        description:
+            'Pass `series` instead of `items` to draw several groups of items side by side, such as deals won and lost each month. Each series gets its own color and a legend. Add `stacked` to pile the series on top of each other.',
+        releaseDate: '2026-11-08',
+        version: '40.25.0',
+        demoTag: 'limel-whats-new-example-chart-series',
+    },
+    {
+        componentName: 'Chart',
+        heading: 'Format values',
+        description:
+            'Use `valueFormat` to write values as `percent`, `currency` or `date`, in the language of the chart. Axes, tooltips and screen reader tables follow along, and large amounts are shortened, such as `1,2 mn`.',
+        releaseDate: '2026-11-04',
+        version: '40.22.0',
+        demoTag: 'limel-whats-new-example-chart-value-format',
+    },
+    {
         componentName: 'Pagination',
         heading: 'Brand new component',
         description:
