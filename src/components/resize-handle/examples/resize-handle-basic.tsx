@@ -15,6 +15,11 @@ const MAX_WIDTH = 360;
  * The example limits the width, sets it on the panel, and gives it back to the
  * handle as `value`, together with `min` and `max`. The events that the handle
  * emits are printed below the panel.
+ *
+ * The handle sits on the edge of the panel, so the panel has
+ * `position: relative`. It also has `isolation: isolate`, so that the `z-index`
+ * of the handle stays inside the panel and does not compete with other content
+ * on the page.
  */
 @Component({
     tag: 'limel-example-resize-handle-basic',
