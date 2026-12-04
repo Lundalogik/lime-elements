@@ -46,6 +46,10 @@ limel-badge {
     pointer-events: none;
 }
 
+limel-badge.breaking {
+    --badge-background-color: rgb(var(--color-red-lighter));
+}
+
 .date-badge {
     --badge-background-color: none;
     --badge-text-color: rgb(var(--contrast-900));

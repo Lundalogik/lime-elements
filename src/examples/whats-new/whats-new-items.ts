@@ -19,6 +19,11 @@ export type ShowcaseItem = {
     type?: string;
 
     /**
+     * Set to `true` when the release contains a breaking change
+     */
+    breaking?: boolean;
+
+    /**
      * The tag name of the demo component to render inside the card
      */
     demoTag: string;
@@ -134,6 +139,7 @@ export const whatsNewItems: ShowcaseItem[] = [
             'A slider can now be empty. Its `value` accepts `null`, the thumb then rests in the middle showing `↔` instead of a number, and a trailing clear button lets users unset a value they have set.\n\nThe `change` event emits `null` when cleared, so handlers must accept `number | null`.',
         releaseDate: '2026-08-27',
         version: '40.0.0',
+        breaking: true,
         demoTag: 'limel-example-slider-unset',
     },
     {

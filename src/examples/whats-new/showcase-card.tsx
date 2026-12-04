@@ -35,6 +35,12 @@ export class WhatsNewCard {
     public type: 'feature' | 'bugfix' | 'component' = 'feature';
 
     /**
+     * Set to `true` when the update contains a breaking change
+     */
+    @Prop({ reflect: true })
+    public breaking = false;
+
+    /**
      * The date of the version release
      */
     @Prop()
@@ -65,6 +71,7 @@ export class WhatsNewCard {
                 </div>
                 <div class="badges">
                     {this.renderTypeBadge()}
+                    {this.renderBreakingBadge()}
                     <limel-badge class="date-badge" label={this.releaseDate} />
                     {this.renderVersionLink()}
                 </div>
@@ -84,6 +91,14 @@ export class WhatsNewCard {
         }
 
         return <limel-badge label="Component" />;
+    }
+
+    private renderBreakingBadge() {
+        if (!this.breaking) {
+            return;
+        }
+
+        return <limel-badge class="breaking" label="Breaking change" />;
     }
 
     private renderVersionLink() {
