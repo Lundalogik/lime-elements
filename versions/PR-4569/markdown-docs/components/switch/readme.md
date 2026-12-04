@@ -41,6 +41,7 @@ But there is an important difference between the two! Please read our guidelines
 
 ### Used by
 
+ - [limel-example-avatars-reorder](../avatars/examples)
  - [limel-example-button-composite](../button/examples)
  - [limel-example-button-group-basic](../button-group/examples)
  - [limel-example-button-group-disabled-item](../button-group/examples)
@@ -132,6 +133,7 @@ graph TD;
   limel-switch --> limel-dynamic-label
   limel-switch --> limel-helper-line
   limel-dynamic-label --> limel-icon
+  limel-example-avatars-reorder --> limel-switch
   limel-example-button-composite --> limel-switch
   limel-example-button-group-basic --> limel-switch
   limel-example-button-group-disabled-item --> limel-switch

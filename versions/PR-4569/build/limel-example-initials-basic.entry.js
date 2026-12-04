@@ -1,1 +1,1 @@
-import{r as a,h as i}from"./index-DO3fOmao.js";const e=class{constructor(i){a(this,i)}render(){return i("limel-initials",{key:"af77da4407bf922845dc9a28c9e5fdf289619819",name:"Maja Lindqvist"})}};export{e as limel_example_initials_basic}
+import{r as a,h as i}from"./index-DO3fOmao.js";const e=class{constructor(i){a(this,i)}render(){return i("limel-initials",{key:"0adb7f88acca9ceb7fbba1b9f7a4da8a0ac3e852",name:"Maja Lindqvist"})}};export{e as limel_example_initials_basic}

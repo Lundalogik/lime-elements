@@ -38,6 +38,7 @@ in a `+X` tile.
  - [limel-example-avatars-basic](examples)
  - [limel-example-avatars-max-visible](examples)
  - [limel-example-avatars-pictures](examples)
+ - [limel-example-avatars-reorder](examples)
  - [limel-example-avatars-selectable](examples)
  - [limel-example-avatars-single](examples)
  - [limel-example-avatars-status](examples)
@@ -68,6 +69,7 @@ graph TD;
   limel-example-avatars-basic --> limel-avatars
   limel-example-avatars-max-visible --> limel-avatars
   limel-example-avatars-pictures --> limel-avatars
+  limel-example-avatars-reorder --> limel-avatars
   limel-example-avatars-selectable --> limel-avatars
   limel-example-avatars-single --> limel-avatars
   limel-example-avatars-status --> limel-avatars
