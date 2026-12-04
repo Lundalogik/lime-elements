@@ -82,6 +82,24 @@ export const whatsNewItems: ShowcaseItem[] = [
         demoTag: 'limel-whats-new-example-chart-value-format',
     },
     {
+        componentName: 'Tab Bar',
+        heading: 'Let users reorder tabs',
+        description:
+            'Set `allowTabReorder` and users can drag the tabs into the order they prefer. The `reorderTab` event reports each move, so you can save the order. Tab Panel supports it too.',
+        releaseDate: '2026-10-22',
+        version: '40.13.0',
+        demoTag: 'limel-whats-new-example-tab-bar-reorder',
+    },
+    {
+        componentName: 'Tab Bar',
+        heading: 'Stack the tabs vertically',
+        description:
+            'Set `orientation` to `vertical` to line the tabs up in a column, with the selected tab merging into the content beside it. Tab Panel supports it too.',
+        releaseDate: '2026-10-13',
+        version: '40.7.0',
+        demoTag: 'limel-whats-new-example-tab-bar-vertical',
+    },
+    {
         componentName: 'Pagination',
         heading: 'Brand new component',
         description:
