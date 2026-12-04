@@ -43,6 +43,7 @@ A tab will never be removed or get disabled, even if there is no content under i
 
 ### Used by
 
+ - [limel-example-tab-bar-badges](examples)
  - [limel-example-tab-bar-basic](examples)
  - [limel-example-tab-bar-reorder](examples)
  - [limel-example-tab-bar-reorder-vertical](examples)
@@ -71,6 +72,7 @@ graph TD;
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
   limel-badge --> limel-tooltip
+  limel-example-tab-bar-badges --> limel-tab-bar
   limel-example-tab-bar-basic --> limel-tab-bar
   limel-example-tab-bar-reorder --> limel-tab-bar
   limel-example-tab-bar-reorder-vertical --> limel-tab-bar
