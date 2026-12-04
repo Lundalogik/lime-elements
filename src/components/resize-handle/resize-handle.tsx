@@ -39,7 +39,6 @@ const SEPARATOR_ID = 'separator';
  * @exampleComponent limel-example-resize-handle-locations
  * @exampleComponent limel-example-resize-handle-grab-area
  * @exampleComponent limel-example-resize-handle-accessibility
- * @private
  */
 @Component({
     tag: 'limel-resize-handle',
