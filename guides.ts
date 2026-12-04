@@ -6,6 +6,7 @@ export default [
         children: [
             'src/updates.md',
             'src/commits-and-prs.md',
+            'src/updating-whats-new.md',
             'src/authoring-docs.md',
             'src/events.md',
             'src/theming.md',
