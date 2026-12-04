@@ -9,7 +9,7 @@ Picker with badges on picked chips
 Set `badge` on a `PickerItem` to stamp the resulting chip with a
 short status label or counter. The badge accepts a string
 (e.g. `"Inactive"`, `"Beta"`), a number (e.g. `12`) or a
-[`Badge`](#/type/Badge/).
+`Badge`.
 
 Use a `Badge` to give the badge a `description`, so that a screen reader
 user hears what it means and not only "Inactive". A `Badge` can also
