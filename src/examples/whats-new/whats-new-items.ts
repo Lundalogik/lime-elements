@@ -26,6 +26,24 @@ export type ShowcaseItem = {
 
 export const whatsNewItems: ShowcaseItem[] = [
     {
+        componentName: 'Badge',
+        heading: 'Color a badge',
+        description:
+            'Give a `Badge` a `color` and a `backgroundColor` to make one badge stand out, for example to tell kinds of notifications apart. Components with a `badge` property, such as chips, menu items, tabs and dock items, accept a `Badge` and apply the colors to that badge only.\n\nA badge can also be given a `maxWidth`.',
+        releaseDate: '2026-12-04',
+        version: '40.38.0',
+        demoTag: 'limel-whats-new-example-badge-colors',
+    },
+    {
+        componentName: 'Badge',
+        heading: 'Say what a badge counts',
+        description:
+            'A bare number says little. Add a `description`, such as “unread emails”, and screen readers announce it with the number, while everyone else gets it in a tooltip. A large number is also read in full and shown in the tooltip.',
+        releaseDate: '2026-12-03',
+        version: '40.37.0',
+        demoTag: 'limel-whats-new-example-badge-description',
+    },
+    {
         componentName: 'Slider',
         heading: 'Unset the value',
         description:
