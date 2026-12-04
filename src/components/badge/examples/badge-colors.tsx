@@ -26,7 +26,13 @@ import { Component, h, Host } from '@stencil/core';
  * Use them when the colors belong to a part of your layout, not to a single
  * badge. Set them once on an element, for example a section, and every badge
  * inside it gets the colors, also the ones that another component renders
- * for you.
+ * for you. The exceptions are the components that set the colors of their
+ * own badges: `limel-shortcut` has `--shortcut-badge-background-color` and
+ * `--shortcut-badge-text-color`, `limel-info-tile` has
+ * `--info-tile-badge-background-color` and `--info-tile-badge-text-color`,
+ * and `limel-menu` has `--notification-badge-background-color` and
+ * `--notification-badge-text-color`. `limel-dock` and `limel-button-group`
+ * have none, so use the colors of the `Badge` there.
  *
  * If a badge gets both, the colors of the `Badge` win over the CSS
  * properties.
