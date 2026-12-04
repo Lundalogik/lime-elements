@@ -2,7 +2,11 @@ import { Component, Prop, h, Element, Host, State, Watch } from '@stencil/core';
 import { InfoTileProgress } from '../info-tile/info-tile.types';
 import { Link } from '../../global/shared-types/link.types';
 import { Badge } from '../../global/shared-types/badge.types';
-import { getBadgeProps, hasBadge } from '../badge/get-badge-props';
+import {
+    getBadgeProps,
+    getBadgeText,
+    hasBadge,
+} from '../badge/get-badge-props';
 import { getMouseEventHandlers } from '../../util/3d-tilt-hover-effect';
 import { clickOnEnterOrSpace } from '../../util/click-on-enter-or-space';
 import { getRel, hasUnsafeProtocol } from '../../util/link-helper';
@@ -175,11 +179,13 @@ export class InfoTile {
             this.checkProps(this?.progress?.prefix) +
             this.checkProps(this?.progress?.value) +
             this.checkProps(this?.progress?.suffix) +
-            this.checkProps(this?.link?.title);
+            this.checkProps(this?.link?.title) +
+            (hasBadge(this.badge) ? getBadgeText(this.badge) : '');
 
         const hasLink = !!this.getSafeHref();
         const isClickable = (hasLink || this.clickable) && !this.disabled;
         const actsAsButton = this.clickable && !hasLink;
+        const isNamed = hasLink || actsAsButton;
         const Tag = hasLink ? 'a' : 'div';
         const linkAttributes = hasLink
             ? this.getLinkAttributes(isClickable, extendedAriaLabel)
@@ -222,7 +228,7 @@ export class InfoTile {
                     {this.renderLabel()}
                     {isClickable && <limel-3d-hover-effect-glow />}
                 </Tag>
-                {this.renderNotification()}
+                {this.renderNotification(isNamed)}
             </Host>
         );
     }
@@ -370,10 +376,11 @@ export class InfoTile {
         }
     };
 
-    private renderNotification = () => {
+    private renderNotification = (isNamed: boolean) => {
         if (hasBadge(this.badge)) {
             return (
                 <limel-badge
+                    aria-hidden={isNamed ? 'true' : undefined}
                     {...getBadgeProps(this.badge)}
                     onClick={this.stopClickWhenDisabled}
                 />

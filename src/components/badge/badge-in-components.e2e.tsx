@@ -202,6 +202,51 @@ describe('a component that shows a limel-badge', () => {
             );
         });
 
+        it('adds the badge to the name of a tile that is a link', async () => {
+            await renderAndWait(
+                <limel-info-tile
+                    label="Messages"
+                    value={7}
+                    badge={badge}
+                    link={{ href: '#' }}
+                />
+            );
+
+            const [name] = await getAccessibleNames('link');
+            expect(name).toContain('1234 unread emails');
+            expect(await getAccessibleNames('StaticText')).not.toContain(
+                '1234 unread emails'
+            );
+        });
+
+        it('adds the badge to the name of a tile that is a button', async () => {
+            await renderAndWait(
+                <limel-info-tile
+                    label="Messages"
+                    value={7}
+                    badge={badge}
+                    clickable={true}
+                />
+            );
+
+            const [name] = await getAccessibleNames('button');
+            expect(name).toContain('1234 unread emails');
+        });
+
+        it('leaves a badge that is not shown out of the name of a link', async () => {
+            await renderAndWait(
+                <limel-info-tile
+                    label="Messages"
+                    value={7}
+                    badge={{ label: 0, description: 'unread emails' }}
+                    link={{ href: '#' }}
+                />
+            );
+
+            const [name] = await getAccessibleNames('link');
+            expect(name).not.toContain('unread emails');
+        });
+
         it('gives the badge its colors', async () => {
             const { root } = await renderAndWait(
                 <limel-info-tile label="Messages" value={7} badge={badge} />
