@@ -1,6 +1,6 @@
 /**
- * @prop --limel-resize-handle-thickness: Size of the grab area of a handle with `location="top"` or `location="bottom"`, measured in the direction of the drag. Has no effect on a handle with `location="left"` or `location="right"`. Defaults to `0.5rem`, which is the size of the visible strip. Increase it to give touch pointers a larger target. The grab area grows away from the edge that is dragged, and the visible strip stays at the edge.
- * @prop --limel-resize-handle-visual-length: Length of the visible strip of a handle with `location="top"` or `location="bottom"`, measured along the edge. Has no effect on a handle with `location="left"` or `location="right"`. Defaults to `auto`, so the strip spans the whole grab area. Set it when the grab area is longer than the strip should appear.
+ * @prop --resize-handle-thickness: Size of the grab area of a handle with `location="top"` or `location="bottom"`, measured in the direction of the drag. Has no effect on a handle with `location="left"` or `location="right"`. Defaults to `0.5rem`, which is the size of the visible strip. Increase it to give touch pointers a larger target. The grab area grows away from the edge that is dragged, and the visible strip stays at the edge.
+ * @prop --resize-handle-visual-length: Length of the visible strip of a handle with `location="top"` or `location="bottom"`, measured along the edge. Has no effect on a handle with `location="left"` or `location="right"`. Defaults to `auto`, so the strip spans the whole grab area. Set it when the grab area is longer than the strip should appear.
  */
 
 @use '../../style/mixins';
@@ -56,19 +56,19 @@ div[role='separator']::after {
 :host([location='top']),
 :host([location='bottom']) {
     cursor: row-resize;
-    height: var(--limel-resize-handle-thickness, $visual-thickness) !important;
+    height: var(--resize-handle-thickness, $visual-thickness) !important;
     right: 0;
     left: 0;
 
     div[role='separator']::before {
         scale: 1 0.9;
         height: $visual-thickness;
-        width: var(--limel-resize-handle-visual-length, auto);
+        width: var(--resize-handle-visual-length, auto);
     }
 
     div[role='separator']::after {
         height: $line-thickness;
-        width: var(--limel-resize-handle-visual-length, auto);
+        width: var(--resize-handle-visual-length, auto);
     }
 }
 

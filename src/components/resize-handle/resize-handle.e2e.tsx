@@ -331,11 +331,11 @@ test.each([
     ['top', { top: 0, bottom: 32 }],
     ['bottom', { top: 168, bottom: 200 }],
 ])(
-    'limel-resize-handle: --limel-resize-handle-thickness makes the grab area of a handle at the %s larger, away from the edge',
+    'limel-resize-handle: --resize-handle-thickness makes the grab area of a handle at the %s larger, away from the edge',
     async (location, expected) => {
         const handle = await renderHandle({
             location: location,
-            style: { '--limel-resize-handle-thickness': '2rem' },
+            style: { '--resize-handle-thickness': '2rem' },
         });
         const element = handle.parentElement!.getBoundingClientRect();
         const rect = handle.getBoundingClientRect();
@@ -355,7 +355,7 @@ test.each([
     async (location, gripTop, handleHeight) => {
         const handle = await renderHandle({
             location: location,
-            style: { '--limel-resize-handle-thickness': '1.5rem' },
+            style: { '--resize-handle-thickness': '1.5rem' },
         });
         const grip = handle.shadowRoot!.querySelector('[role="presentation"]')!;
         await userEvent.hover(handle);
@@ -371,11 +371,11 @@ test.each([
 );
 
 test.each(['top', 'bottom'])(
-    'limel-resize-handle: --limel-resize-handle-visual-length sets the length of the visible strip of a handle at the %s',
+    'limel-resize-handle: --resize-handle-visual-length sets the length of the visible strip of a handle at the %s',
     async (location) => {
         const handle = await renderHandle({
             location: location,
-            style: { '--limel-resize-handle-visual-length': '2rem' },
+            style: { '--resize-handle-visual-length': '2rem' },
         });
 
         expect(getComputedStyle(getSeparator(handle), '::after').width).toBe(
