@@ -43,17 +43,21 @@ describe('getVisibleCount', () => {
     });
 
     test('moves avatars to the +X tile one by one as the room shrinks', () => {
-        expect(getVisibleCount(12, 5, getRowWidth(6) - 0.01)).toBe(4);
-        expect(getVisibleCount(12, 5, getRowWidth(5) - 0.01)).toBe(3);
+        expect(getVisibleCount(12, 5, getRowWidth(6) - 0.05)).toBe(4);
+        expect(getVisibleCount(12, 5, getRowWidth(5) - 0.05)).toBe(3);
         expect(getVisibleCount(12, 5, getRowWidth(2))).toBe(1);
     });
 
+    test('ignores a difference that is too small to see', () => {
+        expect(getVisibleCount(12, 5, getRowWidth(6) - 0.005)).toBe(5);
+    });
+
     test('shows only the +X tile when not even one avatar fits next to it', () => {
-        expect(getVisibleCount(12, 5, getRowWidth(2) - 0.01)).toBe(0);
+        expect(getVisibleCount(12, 5, getRowWidth(2) - 0.05)).toBe(0);
     });
 
     test('never leaves a single avatar behind a +1 tile', () => {
-        expect(getVisibleCount(4, 4, getRowWidth(4) - 0.01)).toBe(2);
+        expect(getVisibleCount(4, 4, getRowWidth(4) - 0.05)).toBe(2);
     });
 });
 

@@ -163,4 +163,6 @@ Voit pitää kuvat estettyinä (sähköposti voi näyttää puutteelliselta) tai
     'suggestions.available':
         'Ehdotuksia saatavilla: { count }. Siirry niihin painamalla nuolta alas.',
     'avatars.more': 'Näytä +{ count } lisää',
+    'avatars.more-with-selected':
+        'Näytä +{ count } lisää, mukaan lukien valittu',
 };

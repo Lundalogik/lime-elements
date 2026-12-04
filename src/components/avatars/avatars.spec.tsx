@@ -1,5 +1,5 @@
 import { render, h, RenderResult } from '@stencil/vitest';
-import { test, expect, afterEach, describe } from 'vitest';
+import { test, expect, afterEach, describe, vi } from 'vitest';
 import { Avatar } from './avatars.types';
 
 let rendered: RenderResult;
@@ -15,20 +15,9 @@ const people = (count: number): Avatar[] =>
 
 const items = () => [...rendered.root!.shadowRoot!.querySelectorAll('li')];
 
-const findDeep = (root: ParentNode, selector: string): any => {
-    const found = root.querySelector(selector);
-    if (found) {
-        return found;
-    }
-
-    for (const element of root.querySelectorAll('*')) {
-        const inside =
-            element.shadowRoot && findDeep(element.shadowRoot, selector);
-        if (inside) {
-            return inside;
-        }
-    }
-};
+const buttons = () => [
+    ...rendered.root!.shadowRoot!.querySelectorAll('li > button'),
+];
 
 const tooltipOf = (li: Element) => li.querySelector('limel-tooltip')!;
 
@@ -165,6 +154,20 @@ describe('the badge', () => {
         expect(badge.description).toBeUndefined();
     });
 
+    test('leaves the colors to the badge when the item sets none', async () => {
+        rendered = await render(
+            <limel-avatars
+                items={[
+                    { name: 'Maja Lindqvist', badge: { description: 'Away' } },
+                ]}
+            />
+        );
+
+        const style = items()[0].querySelector('limel-badge')!.style;
+        expect(style.getPropertyValue('--badge-background-color')).toBe('');
+        expect(style.getPropertyValue('--badge-text-color')).toBe('');
+    });
+
     test('is not shown when the item has no badge', async () => {
         rendered = await render(<limel-avatars items={people(1)} />);
 
@@ -173,7 +176,7 @@ describe('the badge', () => {
 });
 
 describe('maxVisible', () => {
-    test('gathers the rest in a +X tile with a list of them', async () => {
+    test('gathers the rest in a +X tile', async () => {
         rendered = await render(
             <limel-avatars items={people(10)} maxVisible={4} />
         );
@@ -183,12 +186,6 @@ describe('maxVisible', () => {
         const button = lis[4].querySelector('button')!;
         expect(button).toEqualText('+6');
         expect(button.getAttribute('aria-label')).toBe('Show +6 more');
-        const list = findDeep(lis[4], 'limel-list');
-        expect(list.items.map((item: any) => item.text)).toEqual(
-            people(10)
-                .slice(4)
-                .map((person) => person.name)
-        );
     });
 
     test('shows the avatar instead of a +1 tile', async () => {
@@ -213,36 +210,184 @@ describe('maxVisible', () => {
     });
 });
 
-describe('the list in the +X tile', () => {
-    test('has the helper label as secondary text, and the status as a badge', async () => {
+describe('when the picture fails to load', () => {
+    test('shows the initials instead, in the row', async () => {
+        const image = { src: '/broken.png', alt: '' };
         rendered = await render(
             <limel-avatars
-                maxVisible={0}
+                maxVisible={1}
                 items={[
-                    { name: 'A One' },
-                    { name: 'B Two' },
-                    {
-                        name: 'Maja Lindqvist',
-                        helperLabel: 'Manager',
-                        badge: { description: 'Online' },
-                        image: { src: '/maja.png', alt: 'Maja' },
-                    },
+                    { name: 'Maja Lindqvist', image },
+                    { name: 'Omar Haddad', image },
+                    { name: 'Ida Berg', image },
                 ]}
             />
         );
 
-        const list = findDeep(rendered.root!.shadowRoot!, 'limel-list');
-        expect(list.items[2]).toMatchObject({
-            text: 'Maja Lindqvist',
-            secondaryText: 'Manager',
-            image: { src: '/maja.png', alt: '' },
-            initials: { name: 'Maja Lindqvist' },
-            primaryComponent: {
-                name: 'limel-badge',
-                props: { label: 'Online' },
-            },
+        items()[0].querySelector('img')!.dispatchEvent(new Event('error'));
+        await rendered.waitForChanges();
+
+        expect(items()[0].querySelector('img')).toBeNull();
+        expect(items()[0].querySelector('limel-initials')!.name).toBe(
+            'Maja Lindqvist'
+        );
+    });
+});
+
+describe('when the type is selectable', () => {
+    const selectable = (): Avatar[] => [
+        { name: 'A One', value: 1, selected: true },
+        { name: 'B Two', value: 2 },
+        { name: 'C Three', value: 3, disabled: true },
+    ];
+
+    test('makes the avatars buttons that say whether they are selected', async () => {
+        rendered = await render(
+            <limel-avatars type="selectable" items={selectable()} />
+        );
+
+        expect(
+            buttons().map((button) => button.getAttribute('aria-label'))
+        ).toEqual(['A One', 'B Two', 'C Three']);
+        expect(
+            buttons().map((button) => button.getAttribute('aria-pressed'))
+        ).toEqual(['true', 'false', 'false']);
+        expect(buttons()[2].getAttribute('aria-disabled')).toBe('true');
+    });
+
+    test('gives only one avatar a place in the tab order', async () => {
+        rendered = await render(
+            <limel-avatars type="selectable" items={selectable()} />
+        );
+
+        expect(buttons().map((button) => button.tabIndex)).toEqual([0, -1, -1]);
+    });
+
+    test('emits change with the avatar that was clicked', async () => {
+        const avatars = selectable();
+        rendered = await render(
+            <limel-avatars type="selectable" items={avatars} />
+        );
+        const received: Avatar[] = [];
+        rendered.root!.addEventListener('change', (event: Event) => {
+            received.push((event as CustomEvent<Avatar>).detail);
         });
-        expect(list.items[0].secondaryText).toBeUndefined();
-        expect(list.items[0].primaryComponent).toBeUndefined();
+
+        buttons()[1].click();
+
+        expect(received).toEqual([avatars[1]]);
+    });
+
+    test('does not emit change for a disabled avatar', async () => {
+        rendered = await render(
+            <limel-avatars type="selectable" items={selectable()} />
+        );
+        const received: Avatar[] = [];
+        rendered.root!.addEventListener('change', (event: Event) => {
+            received.push((event as CustomEvent<Avatar>).detail);
+        });
+
+        buttons()[2].click();
+
+        expect(received).toEqual([]);
+    });
+
+    test('marks the +X tile when an avatar in its list is selected', async () => {
+        const avatars = selectable();
+        rendered = await render(
+            <limel-avatars
+                type="selectable"
+                maxVisible={0}
+                language="en"
+                items={[avatars[0], avatars[1]]}
+            />
+        );
+        const tile = rendered.root!.shadowRoot!.querySelector(
+            'limel-popover > button'
+        )!;
+
+        expect(tile.dataset.selected).toBe('');
+        expect(tile.getAttribute('aria-label')).toBe(
+            'Show +2 more, including the selected'
+        );
+    });
+
+    test('does not mark the +X tile when nobody in its list is selected', async () => {
+        rendered = await render(
+            <limel-avatars
+                type="selectable"
+                maxVisible={0}
+                items={[{ name: 'B Two', value: 2 }, { name: 'D Four' }]}
+            />
+        );
+        const tile = rendered.root!.shadowRoot!.querySelector(
+            'limel-popover > button'
+        )!;
+
+        expect(tile.dataset.selected).toBeUndefined();
+    });
+});
+
+describe('an unusable maxVisible', () => {
+    test('warns, and shows only the +X tile', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        rendered = await render(
+            <limel-avatars maxVisible={-1} items={people(3)} />
+        );
+
+        expect(warn).toHaveBeenCalledOnce();
+        expect(items()).toHaveLength(1);
+        warn.mockRestore();
+    });
+
+    test('does not warn when maxVisible is Infinity, which means no limit', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        rendered = await render(
+            <limel-avatars maxVisible={Infinity} items={people(3)} />
+        );
+
+        expect(warn).not.toHaveBeenCalled();
+        expect(items()).toHaveLength(3);
+        warn.mockRestore();
+    });
+});
+
+describe('when the type is not set', () => {
+    test('does not make the avatars buttons, or emit change', async () => {
+        rendered = await render(<limel-avatars items={people(2)} />);
+        const received: Avatar[] = [];
+        rendered.root!.addEventListener('change', (event: Event) => {
+            received.push((event as CustomEvent<Avatar>).detail);
+        });
+
+        items()[0].click();
+
+        expect(items()[0].getAttribute('role')).toBeNull();
+        expect(received).toEqual([]);
+    });
+});
+
+describe('the accessible label', () => {
+    test('names the group of avatars', async () => {
+        rendered = await render(
+            <limel-avatars accessibleLabel="Team members" items={people(2)} />
+        );
+
+        const list = rendered.root!.shadowRoot!.querySelector('ul')!;
+        expect(list.getAttribute('aria-label')).toBe('Team members');
+    });
+
+    test('names the group of selectable avatars too', async () => {
+        rendered = await render(
+            <limel-avatars
+                type="selectable"
+                accessibleLabel="Team members"
+                items={people(2)}
+            />
+        );
+
+        const list = rendered.root!.shadowRoot!.querySelector('ul')!;
+        expect(list.getAttribute('role')).toBe('toolbar');
+        expect(list.getAttribute('aria-label')).toBe('Team members');
     });
 });

@@ -164,4 +164,5 @@ Du kan fortsætte med at blokere billeder (e-mailen kan se ufuldstændig ud) ell
     'suggestions.available':
         'Forslag tilgængelige: { count }. Tryk på pil ned for at gå til dem.',
     'avatars.more': 'Vis +{ count } mere',
+    'avatars.more-with-selected': 'Vis +{ count } mere, inklusive den valgte',
 };

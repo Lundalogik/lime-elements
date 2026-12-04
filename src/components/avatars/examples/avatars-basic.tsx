@@ -11,6 +11,10 @@ import { Component, h, Host } from '@stencil/core';
  * its width, and its width only depends on the number of avatars that are
  * shown.
  *
+ * Set `accessibleLabel` to say what the group of avatars is, for example "Who
+ * else is here". A screen reader reads it when the focus moves into the
+ * group, so that users know what the names have in common.
+ *
  * The component shows at most five avatars by default. Everyone else is
  * gathered in the `+X` tile, which opens a list of their names.
  */
@@ -33,7 +37,10 @@ export class AvatarsBasicExample {
     public render() {
         return (
             <Host>
-                <limel-avatars items={this.items} />
+                <limel-avatars
+                    accessibleLabel="Who else is here"
+                    items={this.items}
+                />
             </Host>
         );
     }
