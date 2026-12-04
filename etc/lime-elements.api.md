@@ -48,6 +48,15 @@ export type AiAvatarMode = 'idle' | 'active' | 'thinking' | 'typing' | 'working'
 export type AiAvatarVariant = 'detailed' | 'minimal' | 'solid' | 'outlined';
 
 // @public
+export interface Avatar {
+    badge?: Badge;
+    helperLabel?: string;
+    image?: Image_2;
+    name: string;
+    nameType?: InitialsNameType;
+}
+
+// @public
 export interface Badge {
     backgroundColor?: Color;
     color?: Color;
@@ -218,6 +227,12 @@ export namespace Components {
         "language"?: Languages;
         "mode": AiAvatarMode;
         "variant": AiAvatarVariant;
+    }
+    // @beta
+    export interface LimelAvatars {
+        "items": Avatar[];
+        "language"?: Languages;
+        "maxVisible": number;
     }
     export interface LimelBadge {
         "description"?: string;
@@ -1538,6 +1553,10 @@ export namespace JSX {
         //
         // (undocumented)
         "limel-ai-avatar": Omit<LimelAiAvatar, keyof LimelAiAvatarAttributes> & { [K in keyof LimelAiAvatar & keyof LimelAiAvatarAttributes]?: LimelAiAvatar[K] } & { [K in keyof LimelAiAvatar & keyof LimelAiAvatarAttributes as `attr:${K}`]?: LimelAiAvatarAttributes[K] } & { [K in keyof LimelAiAvatar & keyof LimelAiAvatarAttributes as `prop:${K}`]?: LimelAiAvatar[K] };
+        // Warning: (ae-incompatible-release-tags) The symbol ""limel-avatars"" is marked as @public, but its signature references "JSX" which is marked as @beta
+        //
+        // (undocumented)
+        "limel-avatars": Omit<LimelAvatars, keyof LimelAvatarsAttributes> & { [K in keyof LimelAvatars & keyof LimelAvatarsAttributes]?: LimelAvatars[K] } & { [K in keyof LimelAvatars & keyof LimelAvatarsAttributes as `attr:${K}`]?: LimelAvatarsAttributes[K] } & { [K in keyof LimelAvatars & keyof LimelAvatarsAttributes as `prop:${K}`]?: LimelAvatars[K] };
         // (undocumented)
         "limel-badge": Omit<LimelBadge, keyof LimelBadgeAttributes> & { [K in keyof LimelBadge & keyof LimelBadgeAttributes]?: LimelBadge[K] } & { [K in keyof LimelBadge & keyof LimelBadgeAttributes as `attr:${K}`]?: LimelBadgeAttributes[K] } & { [K in keyof LimelBadge & keyof LimelBadgeAttributes as `prop:${K}`]?: LimelBadge[K] };
         // (undocumented)
@@ -1865,6 +1884,21 @@ export namespace JSX {
         "mode": AiAvatarMode;
         // (undocumented)
         "variant": AiAvatarVariant;
+    }
+
+    // @beta
+    export interface LimelAvatars {
+        "items"?: Avatar[];
+        "language"?: Languages;
+        "maxVisible"?: number;
+    }
+
+    // (undocumented)
+    export interface LimelAvatarsAttributes {
+        // (undocumented)
+        "language": Languages;
+        // (undocumented)
+        "maxVisible": number;
     }
 
     export interface LimelBadge {
