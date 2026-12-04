@@ -23,3 +23,11 @@ limel-tab-bar[orientation='vertical'] {
     width: auto;
     height: 9rem;
 }
+
+img {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgb(var(--contrast-800), 0.5);
+}
