@@ -41,7 +41,7 @@ export const whatsNewItems: ShowcaseItem[] = [
             'The new `scatter` chart type plots each item as a dot at an `[x, y]` coordinate, using both axes as value axes. This makes the shape of the cloud of points — clusters, gaps, and correlation — visible.',
         releaseDate: '2026-07-10',
         version: '39.43.0',
-        demoTag: 'limel-example-chart-type-scatter',
+        demoTag: 'limel-whats-new-example-chart-scatter',
     },
     {
         componentName: 'File',
@@ -50,7 +50,7 @@ export const whatsNewItems: ShowcaseItem[] = [
             'With the `resizeImage` prop, a selected image is downscaled and re-encoded on the user’s device *before* the `change` event fires, reducing upload size and normalizing dimensions and format.',
         releaseDate: '2026-07-08',
         version: '39.42.0',
-        demoTag: 'limel-example-file-resize-image',
+        demoTag: 'limel-whats-new-example-file-resize',
     },
     {
         componentName: 'Text Editor',
@@ -68,15 +68,15 @@ export const whatsNewItems: ShowcaseItem[] = [
             'Individual files can now carry their own `loading`, `progress`, `invalid` and `statusText` state, so a file that is uploading, failing validation, or being optimized can say so on its own chip.',
         releaseDate: '2026-07-02',
         version: '39.39.0',
-        demoTag: 'limel-example-file-per-file-progress',
+        demoTag: 'limel-whats-new-example-file-progress',
     },
     {
         componentName: 'Form',
         heading: 'Reveal all validation errors',
         description:
-            'Setting `revealErrors` to `true` lights up every invalid field at once, instead of waiting for each one to be visited. Collapsed sections and array items are marked as invalid too, so nothing hides.',
+            'Setting `revealErrors` to `true` lights up every invalid field at once, instead of waiting for each one to be visited. Collapsed sections and array items are marked as invalid too, so nothing hides.\n\nTry it: fill in one field, then press Save.',
         releaseDate: '2026-06-05',
         version: '39.30.0',
-        demoTag: 'limel-example-form-invalid-section',
+        demoTag: 'limel-whats-new-example-form-reveal-errors',
     },
 ];
