@@ -36,6 +36,7 @@ export class ExampleWhatsNew {
                         releaseDate={item.releaseDate}
                         version={item.version}
                         type={item.type as any}
+                        breaking={item.breaking}
                     >
                         {renderDemo(item.demoTag)}
                     </limel-showcase-card>
