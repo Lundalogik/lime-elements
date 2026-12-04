@@ -163,4 +163,5 @@ Du kan fortsette å blokkere bilder (e-posten kan se ufullstendig ut), eller las
     'suggestions.available':
         'Forslag tilgjengelig: { count }. Trykk på pil ned for å gå til dem.',
     'avatars.more': 'Vis +{ count } til',
+    'avatars.more-with-selected': 'Vis +{ count } til, inkludert den valgte',
 };

@@ -3,8 +3,17 @@ import { Image } from '../../global/shared-types/image.types';
 import { InitialsNameType } from '../initials/initials.types';
 
 /**
+ * The type of `limel-avatars`. Omit it to get regular avatars that only show
+ * their details. Available types are:
+ * `selectable`: the avatars can be selected, in the row as well as in the
+ * list of the `+X` tile.
+ * @beta
+ */
+export type AvatarsType = 'selectable';
+
+/**
  * A person, or anything else with a name, that `limel-avatars` shows.
- * @public
+ * @beta
  */
 export interface Avatar {
     /**
@@ -46,4 +55,21 @@ export interface Avatar {
      * The `label` of the badge is not used.
      */
     badge?: Badge;
+
+    /**
+     * Value of the avatar, for the consumer to tell avatars apart.
+     */
+    value?: any;
+
+    /**
+     * True if the avatar is selected. Only has an effect when the `type` of
+     * the component is `selectable`.
+     */
+    selected?: boolean;
+
+    /**
+     * True if the avatar cannot be selected. Only has an effect when the
+     * `type` of the component is `selectable`.
+     */
+    disabled?: boolean;
 }
