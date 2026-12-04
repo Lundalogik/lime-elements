@@ -1,0 +1,1 @@
+import{r,h as o}from"./index-DO3fOmao.js";const e=class{constructor(o){r(this,o)}render(){return o("limel-chip",{key:"5a5d354e612310e559c20e49f8fc51e4b323c803",text:"Golden star",icon:{name:"filled_star",color:"rgb(var(--color-yellow-default))",backgroundColor:"rgb(var(--color-blue-dark))"}})}};export{e as limel_example_chip_icon_colors}

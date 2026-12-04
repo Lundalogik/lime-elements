@@ -1,0 +1,1 @@
+import{r as e,h as r}from"./index-DO3fOmao.js";const s=class{constructor(r){e(this,r)}render(){return r("limel-linear-progress",{key:"bc5e158eeaa8c08cf901f5eb779c76b298e6d40c",indeterminate:!0})}};export{s as limel_example_linear_progress_indeterminate}
