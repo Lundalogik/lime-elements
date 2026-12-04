@@ -162,4 +162,5 @@ Voit pitää kuvat estettyinä (sähköposti voi näyttää puutteelliselta) tai
     'help.about': 'Ohje aiheesta { label }',
     'suggestions.available':
         'Ehdotuksia saatavilla: { count }. Siirry niihin painamalla nuolta alas.',
+    'avatars.more': 'Näytä +{ count } lisää',
 };

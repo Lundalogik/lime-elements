@@ -38,6 +38,7 @@ export {
     FormSchemaArrayItem,
     FormSubKeySchema,
 } from './components/form/form.types';
+export * from './components/avatars/avatars.types';
 export * from './components/help/help.types';
 export * from './components/icon/icon.types';
 export * from './components/info-tile/info-tile.types';

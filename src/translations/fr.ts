@@ -167,4 +167,5 @@ Vous pouvez laisser les images bloquées (l'e-mail peut sembler incomplet) ou le
     'help.about': 'Aide sur { label }',
     'suggestions.available':
         'Suggestions disponibles : { count }. Appuyez sur la flèche du bas pour y accéder.',
+    'avatars.more': 'Afficher +{ count } de plus',
 };
