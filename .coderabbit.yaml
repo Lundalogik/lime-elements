@@ -155,6 +155,17 @@ reviews:
         that demonstrate the new prop's usage and explain how it works. This
         helps with user adoption, feature discoverability, and maintains
         comprehensive documentation.
+    - path: 'src/components/**'
+      instructions: >
+        When a pull request has a `feat` commit that affects a public
+        component (`@beta` included, `@private` excluded) and does not change
+        `src/examples/whats-new/whats-new-items.ts`, post one reminder about
+        the What's New page, and draft a card for a feature that is worth a
+        headline. Follow `src/updating-whats-new.md`: its exclusions, its
+        guidance on demos, how to work out the version and date, and the list
+        of cards that are more than six months old. If the items file is not
+        in the diff, give the draft as a regular code block, as an inline
+        suggestion needs a changed line.
 
   # Abort the in-progress review if the pull request is closed or merged.
   abort_on_close: true
@@ -434,7 +445,8 @@ knowledge_base:
     # Common files like: (**/.cursorrules, .github/copilot-instructions.md,
     # **/CLAUDE.md, **/GEMINI.md, **/.cursor/rules/*, **/.windsurfrules,
     # **/.clinerules/*, **/.rules/*, **/AGENT.md) are included by default
-    filePatterns: []
+    filePatterns:
+      - 'src/updating-whats-new.md'
 
   learnings:
     # Specify the scope of learnings to use for the knowledge base.
