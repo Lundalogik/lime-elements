@@ -1,4 +1,8 @@
-import { LimelPickerCustomEvent, PickerItem } from '@limetech/lime-elements';
+import {
+    Badge,
+    LimelPickerCustomEvent,
+    PickerItem,
+} from '@limetech/lime-elements';
 import { Component, h, Host, State } from '@stencil/core';
 
 /**
@@ -6,7 +10,12 @@ import { Component, h, Host, State } from '@stencil/core';
  *
  * Set `badge` on a `PickerItem` to stamp the resulting chip with a
  * short status label or counter. The badge accepts a string
- * (e.g. `"Inactive"`, `"Beta"`) or a number (e.g. `12`).
+ * (e.g. `"Inactive"`, `"Beta"`), a number (e.g. `12`) or a
+ * `Badge`.
+ *
+ * Use a `Badge` to give the badge a `description`, so that a screen reader
+ * user hears what it means and not only "Inactive". A `Badge` can also
+ * have `color`, `backgroundColor` and `maxWidth`.
  *
  * Use it to surface metadata about the picked value at a glance
  * without forcing the consumer to read the chip text or open a
@@ -14,10 +23,8 @@ import { Component, h, Host, State } from '@stencil/core';
  * picker, or flagging items that have unread notifications.
  *
  * :::note
- * For long string labels you may need to override the
- * `--badge-max-width` CSS custom property on the host element of
- * the consuming component, since the default is tuned for short
- * numeric counters.
+ * For long string labels you may need to set the `maxWidth` of the
+ * `Badge`, since the default is tuned for short numeric counters.
  * :::
  */
 @Component({
@@ -25,13 +32,19 @@ import { Component, h, Host, State } from '@stencil/core';
     shadow: true,
 })
 export class PickerWithBadgesExample {
+    private readonly inactiveBadge: Badge = {
+        label: 'Inactive',
+        description: 'This user has been deactivated',
+        maxWidth: '5rem',
+    };
+
     @State()
     private selectedItems: Array<PickerItem<number>> = [
         {
             text: 'Admiral Swiggins',
             value: 1,
             icon: 'person_male',
-            badge: 'Inactive',
+            badge: this.inactiveBadge,
             secondaryText: 'Inactive',
         },
         {
@@ -46,7 +59,7 @@ export class PickerWithBadgesExample {
             text: 'Admiral Swiggins',
             value: 1,
             icon: 'person_male',
-            badge: 'Inactive',
+            badge: this.inactiveBadge,
             secondaryText: 'Inactive',
         },
         { text: 'Ayla', value: 2, icon: 'person_female' },
@@ -56,7 +69,7 @@ export class PickerWithBadgesExample {
             text: 'Derpl',
             value: 5,
             icon: 'person_male',
-            badge: 'Inactive',
+            badge: this.inactiveBadge,
             secondaryText: 'Inactive',
         },
         { text: 'Froggy G', value: 6, icon: 'person_male' },

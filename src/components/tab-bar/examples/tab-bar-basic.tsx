@@ -27,7 +27,7 @@ export class TabBarExample {
                 name: 'insect',
                 color: 'var(--lime-magenta)',
             },
-            badge: 999,
+            badge: { label: 999, description: 'reviews' },
         },
         {
             id: 3,
@@ -36,7 +36,7 @@ export class TabBarExample {
                 name: 'administrator_female',
                 color: 'var(--lime-orange)',
             },
-            badge: 99_940,
+            badge: { label: 99_940, description: 'reviews' },
         },
         {
             id: 4,
@@ -45,7 +45,7 @@ export class TabBarExample {
                 name: 'surprised',
                 color: 'var(--lime-blue)',
             },
-            badge: 999_990,
+            badge: { label: 999_990, description: 'reviews' },
         },
         {
             id: 5,
@@ -54,7 +54,7 @@ export class TabBarExample {
                 name: 'female',
                 color: 'var(--lime-deep-red)',
             },
-            badge: 940_000,
+            badge: { label: 940_000, description: 'reviews' },
         },
         {
             id: 6,
@@ -63,7 +63,7 @@ export class TabBarExample {
                 name: 'friends',
                 color: 'var(--lime-yellow)',
             },
-            badge: 1_290_000,
+            badge: { label: 1_290_000, description: 'reviews' },
         },
         {
             id: 7,
@@ -72,12 +72,12 @@ export class TabBarExample {
                 name: 'female',
                 color: 'var(--lime-deep-red)',
             },
-            badge: 4,
+            badge: { label: 4, description: 'reviews' },
         },
         {
             id: 8,
             text: 'Inception',
-            badge: 'NEW',
+            badge: { label: 'NEW', description: 'Recently added' },
         },
     ];
 

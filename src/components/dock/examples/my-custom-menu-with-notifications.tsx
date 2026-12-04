@@ -18,6 +18,7 @@ export class MyCustomMenuWithNotifications {
                 name: 'limel-badge',
                 props: {
                     label: 2,
+                    description: 'settings to review',
                     style: {
                         order: '2',
                     },
@@ -34,6 +35,7 @@ export class MyCustomMenuWithNotifications {
                 name: 'limel-badge',
                 props: {
                     label: 3,
+                    description: 'new features',
                     style: {
                         order: '2',
                     },
