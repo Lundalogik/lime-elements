@@ -1,3 +1,24 @@
+## [40.38.0](https://github.com/Lundalogik/lime-elements/compare/v40.37.0...v40.38.0) (2026-12-04)
+
+### Features
+
+
+* **badge:** let a Badge have a maximum width ([ec4028d](https://github.com/Lundalogik/lime-elements/commit/ec4028d4af9a4fd1f4d1456d8afedebf3bb5adcf))
+* **badge:** let a Badge have colors ([9581665](https://github.com/Lundalogik/lime-elements/commit/958166582f85209bad1e86ddf49e59a30947774d))
+* **button-group:** let the badge of a button be a Badge, with a description and colors ([7cc86cb](https://github.com/Lundalogik/lime-elements/commit/7cc86cbffea45f5a1d28c4db1f10496cca5f2287))
+* **chip:** let the badge of a chip be a Badge, with a description and colors ([483d72a](https://github.com/Lundalogik/lime-elements/commit/483d72a4195d86688e5b398e6f62329021d327e3))
+* **dock:** let the badge of a dock item be a Badge, with a description and colors ([400da05](https://github.com/Lundalogik/lime-elements/commit/400da05e8313fa78f1d59bee4dcc85c0a4c90490))
+* **info-tile:** let the badge of an info tile be a Badge, with a description and colors ([ba3a1ee](https://github.com/Lundalogik/lime-elements/commit/ba3a1eec46cee391c2bd1e5abb3483969e95053f))
+* **menu:** let the badge of a menu item be a Badge, with a description and colors ([ebe8df0](https://github.com/Lundalogik/lime-elements/commit/ebe8df017a2fbe2e09bafc168f902166779769d4))
+* **picker:** let the badge of a picked item be a Badge, with a description and colors ([3f889d4](https://github.com/Lundalogik/lime-elements/commit/3f889d48a788ce9071638a91536a87386c889708))
+* **shortcut:** let the badge of a shortcut be a Badge, with a description and colors ([e8f616d](https://github.com/Lundalogik/lime-elements/commit/e8f616d850065af523d2a8a07a0a8b38c6f6dd5c))
+* **tab-bar:** let the badge of a tab be a Badge, with a description ([b7eed86](https://github.com/Lundalogik/lime-elements/commit/b7eed86ac09ed416089265fcc5016249dc00fe63))
+### Bug Fixes
+
+
+* **badge:** stop a badge from showing a tooltip inside a clickable component ([5392a1d](https://github.com/Lundalogik/lime-elements/commit/5392a1d4464be352a6bd2eeb4d160b2c86ed9f67))
+* **info-tile:** read the badge as part of the name of a link or button ([c4a9c45](https://github.com/Lundalogik/lime-elements/commit/c4a9c45f287e52c76781edc9b63b496bdb59660b))
+
 ## [40.37.0](https://github.com/Lundalogik/lime-elements/compare/v40.36.0...v40.37.0) (2026-12-03)
 
 ### Features
