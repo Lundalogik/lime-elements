@@ -1,6 +1,6 @@
 # Lime Elements Documentation
 
-**Version 40.38.0**
+**Version 40.39.0**
 
 A comprehensive design system and component library built with Stencil.
 
