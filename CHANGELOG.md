@@ -1,3 +1,10 @@
+## [40.39.0](https://github.com/Lundalogik/lime-elements/compare/v40.38.0...v40.39.0) (2026-12-05)
+
+### Features
+
+
+* **resize-handle:** make the component public ([37ef96e](https://github.com/Lundalogik/lime-elements/commit/37ef96ebbd7123912678363e850a0fded7db90cb))
+
 ## [40.38.0](https://github.com/Lundalogik/lime-elements/compare/v40.37.0...v40.38.0) (2026-12-04)
 
 ### Features
