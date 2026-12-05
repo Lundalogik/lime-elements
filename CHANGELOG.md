@@ -1,3 +1,11 @@
+## [40.40.0](https://github.com/Lundalogik/lime-elements/compare/v40.39.0...v40.40.0) (2026-12-05)
+
+### Features
+
+
+* **avatars:** add a component that shows people as overlapping avatars ([5e0a931](https://github.com/Lundalogik/lime-elements/commit/5e0a93180dc3bf0c38de90ee1b159e9ecc87ed85))
+* **avatars:** let users select avatars ([01d6c30](https://github.com/Lundalogik/lime-elements/commit/01d6c309bebefa1f8ee74fea928891b296ad7016))
+
 ## [40.39.0](https://github.com/Lundalogik/lime-elements/compare/v40.38.0...v40.39.0) (2026-12-05)
 
 ### Features
