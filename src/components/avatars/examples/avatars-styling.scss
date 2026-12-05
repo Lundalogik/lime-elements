@@ -1,0 +1,16 @@
+:host(limel-example-avatars-styling) {
+    display: block;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background-color: rgb(var(--color-teal-darker));
+}
+
+limel-example-controls {
+    --example-controls-max-columns-width: 100%;
+}
+
+limel-avatars {
+    --avatars-border-radius: 0.75rem;
+    --avatars-border-color: rgb(var(--color-teal-darker));
+    --avatars-text-color: rgb(var(--color-teal-lighter));
+}

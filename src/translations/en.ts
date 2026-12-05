@@ -160,4 +160,7 @@ You can keep images blocked (the email may look incomplete), or load them if you
     'help.about': 'Help about { label }',
     'suggestions.available':
         'Suggestions available: { count }. Press the down arrow to move to them.',
+    'avatars.more': 'Show +{ count } more',
+    'avatars.more-with-selected':
+        'Show +{ count } more, including the selected',
 };

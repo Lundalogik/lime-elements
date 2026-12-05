@@ -166,4 +166,7 @@ Sie können Bilder weiterhin blockieren (die E-Mail kann unvollständig aussehen
     'help.about': 'Hilfe zu { label }',
     'suggestions.available':
         'Vorschläge verfügbar: { count }. Drücken Sie die Pfeiltaste nach unten, um dorthin zu wechseln.',
+    'avatars.more': '+{ count } weitere anzeigen',
+    'avatars.more-with-selected':
+        '+{ count } weitere anzeigen, einschließlich der ausgewählten',
 };

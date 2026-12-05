@@ -31,6 +31,16 @@ export type ShowcaseItem = {
 
 export const whatsNewItems: ShowcaseItem[] = [
     {
+        componentName: 'Avatars',
+        heading: 'Brand new component',
+        description:
+            'Show the people involved in something as a row of overlapping avatars, with a tooltip for each. The ones that do not fit are gathered in a `+X` tile. Set `type` to `selectable` to let users pick one, and listen to `change`.',
+        releaseDate: '2026-12-05',
+        version: '40.39.0',
+        type: 'component',
+        demoTag: 'limel-example-avatars-basic',
+    },
+    {
         componentName: 'Resize Handle',
         heading: 'Brand new component',
         description:

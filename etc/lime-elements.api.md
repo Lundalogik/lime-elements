@@ -47,6 +47,21 @@ export type AiAvatarMode = 'idle' | 'active' | 'thinking' | 'typing' | 'working'
 // @public
 export type AiAvatarVariant = 'detailed' | 'minimal' | 'solid' | 'outlined';
 
+// @beta
+export interface Avatar {
+    badge?: Badge;
+    disabled?: boolean;
+    helperLabel?: string;
+    image?: Image_2;
+    name: string;
+    nameType?: InitialsNameType;
+    selected?: boolean;
+    value?: any;
+}
+
+// @beta
+export type AvatarsType = 'selectable';
+
 // @public
 export interface Badge {
     backgroundColor?: Color;
@@ -218,6 +233,14 @@ export namespace Components {
         "language"?: Languages;
         "mode": AiAvatarMode;
         "variant": AiAvatarVariant;
+    }
+    // @beta
+    export interface LimelAvatars {
+        "accessibleLabel"?: string;
+        "items": Avatar[];
+        "language"?: Languages;
+        "maxVisible": number;
+        "type"?: AvatarsType;
     }
     export interface LimelBadge {
         "description"?: string;
@@ -1538,6 +1561,10 @@ export namespace JSX {
         //
         // (undocumented)
         "limel-ai-avatar": Omit<LimelAiAvatar, keyof LimelAiAvatarAttributes> & { [K in keyof LimelAiAvatar & keyof LimelAiAvatarAttributes]?: LimelAiAvatar[K] } & { [K in keyof LimelAiAvatar & keyof LimelAiAvatarAttributes as `attr:${K}`]?: LimelAiAvatarAttributes[K] } & { [K in keyof LimelAiAvatar & keyof LimelAiAvatarAttributes as `prop:${K}`]?: LimelAiAvatar[K] };
+        // Warning: (ae-incompatible-release-tags) The symbol ""limel-avatars"" is marked as @public, but its signature references "JSX" which is marked as @beta
+        //
+        // (undocumented)
+        "limel-avatars": Omit<LimelAvatars, keyof LimelAvatarsAttributes> & { [K in keyof LimelAvatars & keyof LimelAvatarsAttributes]?: LimelAvatars[K] } & { [K in keyof LimelAvatars & keyof LimelAvatarsAttributes as `attr:${K}`]?: LimelAvatarsAttributes[K] } & { [K in keyof LimelAvatars & keyof LimelAvatarsAttributes as `prop:${K}`]?: LimelAvatars[K] };
         // (undocumented)
         "limel-badge": Omit<LimelBadge, keyof LimelBadgeAttributes> & { [K in keyof LimelBadge & keyof LimelBadgeAttributes]?: LimelBadge[K] } & { [K in keyof LimelBadge & keyof LimelBadgeAttributes as `attr:${K}`]?: LimelBadgeAttributes[K] } & { [K in keyof LimelBadge & keyof LimelBadgeAttributes as `prop:${K}`]?: LimelBadge[K] };
         // (undocumented)
@@ -1865,6 +1892,30 @@ export namespace JSX {
         "mode": AiAvatarMode;
         // (undocumented)
         "variant": AiAvatarVariant;
+    }
+
+    // @beta
+    export interface LimelAvatars {
+        "accessibleLabel"?: string;
+        "items"?: Avatar[];
+        "language"?: Languages;
+        "maxVisible"?: number;
+        "onChange"?: (event: LimelAvatarsCustomEvent<Avatar>) => void;
+        "type"?: AvatarsType;
+    }
+
+    // (undocumented)
+    export interface LimelAvatarsAttributes {
+        // (undocumented)
+        "accessibleLabel": string;
+        // (undocumented)
+        "language": Languages;
+        // (undocumented)
+        "maxVisible": number;
+        // Warning: (ae-incompatible-release-tags) The symbol "type" is marked as @public, but its signature references "AvatarsType" which is marked as @beta
+        //
+        // (undocumented)
+        "type": AvatarsType;
     }
 
     export interface LimelBadge {
@@ -4361,6 +4412,16 @@ export interface LimelActionBarOverflowMenuCustomEvent<T> extends CustomEvent<T>
     detail: T;
     // (undocumented)
     target: HTMLLimelActionBarOverflowMenuElement;
+}
+
+// Warning: (ae-missing-release-tag) "LimelAvatarsCustomEvent" is part of the package's API, but it is missing a release tag (@alpha, @beta, @public, or @internal)
+//
+// @public (undocumented)
+export interface LimelAvatarsCustomEvent<T> extends CustomEvent<T> {
+    // (undocumented)
+    detail: T;
+    // (undocumented)
+    target: HTMLLimelAvatarsElement;
 }
 
 // @public

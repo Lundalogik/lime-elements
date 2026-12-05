@@ -164,4 +164,7 @@ Je kunt afbeeldingen geblokkeerd houden (de e-mail kan er onvolledig uitzien) of
     'help.about': 'Help over { label }',
     'suggestions.available':
         'Suggesties beschikbaar: { count }. Druk op de pijl omlaag om ernaartoe te gaan.',
+    'avatars.more': 'Toon +{ count } meer',
+    'avatars.more-with-selected':
+        'Toon +{ count } meer, inclusief de geselecteerde',
 };

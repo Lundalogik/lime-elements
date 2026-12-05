@@ -162,4 +162,6 @@ Du kan fortsätta blockera bilder (e-posten kan se ofullständig ut) eller ladda
     'help.about': 'Hjälp om { label }',
     'suggestions.available':
         'Förslag tillgängliga: { count }. Tryck på nedåtpil för att gå till dem.',
+    'avatars.more': 'Visa +{ count } till',
+    'avatars.more-with-selected': 'Visa +{ count } till, inklusive den valda',
 };
