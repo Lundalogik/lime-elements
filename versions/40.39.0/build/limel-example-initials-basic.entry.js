@@ -1,0 +1,1 @@
+import{r as i,h as a}from"./index-DO3fOmao.js";const e=class{constructor(a){i(this,a)}render(){return a("limel-initials",{key:"f3b9e982abf1acbebdcfb81f60172228046fc161",name:"Maja Lindqvist"})}};export{e as limel_example_initials_basic}
