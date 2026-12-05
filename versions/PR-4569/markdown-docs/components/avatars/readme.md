@@ -26,9 +26,9 @@ in a `+X` tile.
 
 ## Events
 
-| Event    | Description                                                                                                                | Type                  |
-| -------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `change` | Fired when an avatar is selected, in the row or in the list of the `+X` tile. Only fired if `type` is set to `selectable`. | `CustomEvent<Avatar>` |
+| Event    | Description                                                                                                                                                                                                                                                                          | Type                  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| `change` | Fired when an avatar is selected, in the row or in the list of the `+X` tile. Only fired if `type` is set to `selectable`.  The event carries the avatar exactly as it is in `items`, so its `selected` is the value from before the pick. Update `items` to show the new selection. | `CustomEvent<Avatar>` |
 
 
 ## Dependencies
