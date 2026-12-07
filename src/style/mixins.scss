@@ -107,12 +107,6 @@ $clickable-normal-state-transitions: (
     box-shadow: var(--button-shadow-normal);
 
     &:hover,
-    &:focus,
-    &:focus-visible {
-        will-change: color, background-color, box-shadow, transform;
-    }
-
-    &:hover,
     &:focus-visible {
         transform: translate3d(0, -0.04rem, 0);
         color: $color--hovered;
@@ -151,12 +145,6 @@ $clickable-normal-state-transitions: (
     color: $color;
     background-color: $background-color;
     box-shadow: var(--button-shadow-normal);
-
-    &:hover,
-    &:focus,
-    &:focus-visible {
-        will-change: color, background-color, box-shadow, transform;
-    }
 
     &:hover,
     &:focus-visible {
@@ -200,12 +188,6 @@ $clickable-normal-state-transitions: (
     background-color: $background-color;
 
     &:hover,
-    &:focus,
-    &:focus-visible {
-        will-change: color, background-color, box-shadow, transform;
-    }
-
-    &:hover,
     &:focus-visible {
         transform: translate3d(0, 0.01rem, 0);
         color: $color--hovered;
@@ -245,12 +227,6 @@ $clickable-normal-state-transitions: (
     cursor: pointer;
     color: $color;
     background-color: $background-color;
-
-    &:hover,
-    &:focus,
-    &:focus-visible {
-        will-change: color, background-color, box-shadow, transform;
-    }
 
     &:hover,
     &:focus-visible {
@@ -566,13 +542,6 @@ $clickable-normal-state-transitions: (
 
     &:focus {
         outline: none;
-    }
-
-    &:hover,
-    &:focus,
-    &:focus-visible,
-    &:focus-within {
-        will-change: background-color, box-shadow, transform;
     }
 
     &:hover,
