@@ -48,9 +48,6 @@
 
 :host(limel-prosemirror-adapter:hover),
 :host(limel-prosemirror-adapter:focus-within) {
-    .toolbar {
-        will-change: grid-template-rows;
-    }
     limel-action-bar {
         will-change: opacity, padding;
     }

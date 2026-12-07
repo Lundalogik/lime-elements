@@ -33,7 +33,7 @@
 
         &:before,
         &:after {
-            will-change: left, right, opacity;
+            will-change: opacity;
             content: '';
             position: absolute;
             inset: 0;
