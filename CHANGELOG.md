@@ -1,3 +1,14 @@
+## [40.40.1](https://github.com/Lundalogik/lime-elements/compare/v40.40.0...v40.40.1) (2026-12-07)
+
+### Bug Fixes
+
+
+* **notched-outline:** stop the label from blurring on low-res displays ([9fcd868](https://github.com/Lundalogik/lime-elements/commit/9fcd8684adfa51be3828a9543ed58ee4d6860acc))
+* **portal:** stop portal content from being promoted to a layer ([9ef8a62](https://github.com/Lundalogik/lime-elements/commit/9ef8a62061934c9fb629006835518fa70921309b))
+* **resize-handle:** stop the handle from blurring on low-res displays ([71c9bf0](https://github.com/Lundalogik/lime-elements/commit/71c9bf05864fe97de761b4fc7051d40549906161))
+* **style:** remove `will-change` on properties the browser can't promote ([b1d9578](https://github.com/Lundalogik/lime-elements/commit/b1d9578e5f86be44585d9eadd2ce83c033ecf0fc))
+* **style:** stop clickable elements from blurring on low-res displays ([99d37f3](https://github.com/Lundalogik/lime-elements/commit/99d37f39c03667446d8a62fec5c19eb11a3861c8))
+
 ## [40.40.0](https://github.com/Lundalogik/lime-elements/compare/v40.39.0...v40.40.0) (2026-12-05)
 
 ### Features
