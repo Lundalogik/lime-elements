@@ -1,3 +1,10 @@
+## [40.40.2](https://github.com/Lundalogik/lime-elements/compare/v40.40.1...v40.40.2) (2026-12-07)
+
+### Bug Fixes
+
+
+* **file:** use the ZIP icon for compressed files ([0b27233](https://github.com/Lundalogik/lime-elements/commit/0b272331908a7f24831715fd9e5486dd56f06b4e))
+
 ## [40.40.1](https://github.com/Lundalogik/lime-elements/compare/v40.40.0...v40.40.1) (2026-12-07)
 
 ### Bug Fixes
