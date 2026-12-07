@@ -1,1 +1,0 @@
-import{r as e,h as r,H as a}from"./index-DO3fOmao.js";const d=class{constructor(r){e(this,r),this.levels=[1,2,3,4,5,6]}render(){return r(a,{key:"47df53591fc88895232bb23d2106d5535f5e8005"},this.levels.map((e=>r("limel-form-header",{heading:`Heading level ${e}`,headingLevel:e}))))}};export{d as limel_example_form_header_heading_level}

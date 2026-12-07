@@ -1,1 +1,0 @@
-import{r as a,h as e}from"./index-DO3fOmao.js";import{c as r}from"./chart-items-stack-BdUh9la4.js";const t=class{constructor(e){a(this,e)}render(){return e("limel-chart",{key:"a71f93d83aaddfc5de83fb596c7cf182554a0cad",items:r,maxValue:512})}};export{t as limel_example_chart_max_value}
