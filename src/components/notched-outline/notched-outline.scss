@@ -233,14 +233,6 @@ limel-notched-outline {
 
 limel-notched-outline {
     &:not([disabled]:not([disabled='false'])) {
-        &:hover,
-        &:focus,
-        &:focus-within {
-            label {
-                will-change: color, transform, font-size;
-            }
-        }
-
         &:has([slot='content']:focus-visible),
         &:has([slot='content']:focus-within) {
             @include float-label;
