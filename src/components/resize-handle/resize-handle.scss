@@ -189,7 +189,6 @@ div[role='presentation'] {
     --limel-clickable-transform-speed: 0.16s;
 
     div[role='presentation'] {
-        will-change: background-color, box-shadow, transform;
         transform: translate3d(0, -0.04rem, 0);
         box-shadow: var(--button-shadow-normal);
     }
