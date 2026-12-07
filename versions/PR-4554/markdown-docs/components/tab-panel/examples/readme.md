@@ -35,6 +35,7 @@ graph TD;
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
+  limel-badge --> limel-tooltip
   limel-example-tab-panel-content --> limel-spinner
   limel-example-tab-panel-content --> limel-icon
   limel-example-tab-panel-content --> limel-button

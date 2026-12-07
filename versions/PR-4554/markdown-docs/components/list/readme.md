@@ -27,6 +27,7 @@
 
 ### Used by
 
+ - [limel-avatars](../avatars)
  - [limel-example-action-bar-as-primary-component](../action-bar/examples)
  - [limel-example-action-bar-icon-title](../action-bar/examples)
  - [limel-example-boolean-radio-buttons](../../design-guidelines/boolean/examples)
@@ -56,6 +57,7 @@
 ### Graph
 ```mermaid
 graph TD;
+  limel-avatars --> limel-list
   limel-example-action-bar-as-primary-component --> limel-list
   limel-example-action-bar-icon-title --> limel-list
   limel-example-boolean-radio-buttons --> limel-list

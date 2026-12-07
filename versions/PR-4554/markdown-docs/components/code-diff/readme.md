@@ -76,6 +76,7 @@ graph TD;
   limel-menu --> limel-menu-surface
   limel-breadcrumbs --> limel-icon
   limel-breadcrumbs --> limel-tooltip
+  limel-badge --> limel-tooltip
   limel-example-code-diff-basic --> limel-code-diff
   limel-example-code-diff-expand --> limel-code-diff
   limel-example-code-diff-headings --> limel-code-diff

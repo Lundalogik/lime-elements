@@ -66,16 +66,42 @@
 ### Depends on
 
 - [limel-spinner](../spinner)
+- [limel-table-next](../table-next)
 - [limel-checkbox](../checkbox)
 
 ### Graph
 ```mermaid
 graph TD;
   limel-table --> limel-spinner
+  limel-table --> limel-table-next
   limel-table --> limel-checkbox
+  limel-table-next --> limel-spinner
+  limel-table-next --> limel-pagination
+  limel-table-next --> limel-checkbox
+  limel-table-next --> limel-drag-handle
+  limel-pagination --> limel-popover
+  limel-pagination --> limel-pagination-jump
+  limel-pagination --> limel-spinner
+  limel-pagination --> limel-tooltip
+  limel-popover --> limel-portal
+  limel-popover --> limel-popover-surface
+  limel-pagination-jump --> limel-input-field
+  limel-pagination-jump --> limel-button
+  limel-input-field --> limel-helper-line
+  limel-input-field --> limel-icon
+  limel-input-field --> limel-portal
+  limel-input-field --> limel-menu-surface
+  limel-input-field --> limel-list
+  limel-input-field --> limel-notched-outline
+  limel-button --> limel-icon
+  limel-button --> limel-spinner
+  limel-tooltip --> limel-portal
+  limel-tooltip --> limel-tooltip-content
+  limel-tooltip-content --> limel-hotkey
   limel-checkbox --> limel-dynamic-label
   limel-checkbox --> limel-helper-line
   limel-dynamic-label --> limel-icon
+  limel-drag-handle --> limel-tooltip
   limel-example-table-activate-row --> limel-table
   limel-example-table-basic --> limel-table
   limel-example-table-custom-components --> limel-table

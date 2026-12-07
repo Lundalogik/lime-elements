@@ -106,6 +106,7 @@ primary and secondary actions, see our
  - [limel-example-scroller-vertical](../scroller/examples)
  - [limel-example-select-change-options](../select/examples)
  - [limel-example-select-dialog](../select/examples)
+ - [limel-example-shortcut-clickable](../shortcut/examples)
  - [limel-example-side-panel-accessibility](../side-panel/examples)
  - [limel-example-side-panel-actions](../side-panel/examples)
  - [limel-example-side-panel-basic](../side-panel/examples)
@@ -135,6 +136,7 @@ primary and secondary actions, see our
  - [limel-snackbar](../snackbar)
  - [limel-split-button](../split-button)
  - [limel-text-editor-link-menu](../text-editor/link-menu)
+ - [limel-whats-new-example-form-reveal-errors](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -218,6 +220,7 @@ graph TD;
   limel-example-scroller-vertical --> limel-button
   limel-example-select-change-options --> limel-button
   limel-example-select-dialog --> limel-button
+  limel-example-shortcut-clickable --> limel-button
   limel-example-side-panel-accessibility --> limel-button
   limel-example-side-panel-actions --> limel-button
   limel-example-side-panel-basic --> limel-button
@@ -247,6 +250,7 @@ graph TD;
   limel-snackbar --> limel-button
   limel-split-button --> limel-button
   limel-text-editor-link-menu --> limel-button
+  limel-whats-new-example-form-reveal-errors --> limel-button
   style limel-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

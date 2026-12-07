@@ -73,6 +73,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   limel-button --> limel-icon
   limel-button --> limel-spinner
   limel-example-button-disabled-vs-hidden --> limel-split-button

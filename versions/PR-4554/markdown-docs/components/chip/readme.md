@@ -39,7 +39,7 @@ or navigating to a page with more information about the item in the shopping lis
 
 | Property     | Attribute    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Type                                                                   | Default               |
 | ------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------- |
-| `badge`      | `badge`      | The value of the badge, displayed on the chip.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `number \| string`                                                     | `undefined`           |
+| `badge`      | `badge`      | The badge, displayed on the chip. Use a number or a string for the label of the badge, or a `Badge` to also say what the badge counts, and to give it colors.                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | `Badge \| number \| string`                                            | `undefined`           |
 | `disabled`   | `disabled`   | Set to `true` to disable the chip.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | `boolean`                                                              | `false`               |
 | `icon`       | `icon`       | Icon of the chip.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | `Icon \| string`                                                       | `undefined`           |
 | `identifier` | `identifier` | Identifier for the chip. Must be unique.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `number \| string`                                                     | `crypto.randomUUID()` |
@@ -73,6 +73,8 @@ or navigating to a page with more information about the item in the shopping lis
 
  - [limel-chip-set](../chip-set)
  - [limel-email-viewer](../email-viewer)
+ - [limel-example-badge-colors](../badge/examples)
+ - [limel-example-badge-max-width](../badge/examples)
  - [limel-example-chip-aria-role](examples)
  - [limel-example-chip-badge](examples)
  - [limel-example-chip-button](examples)
@@ -97,6 +99,7 @@ or navigating to a page with more information about the item in the shopping lis
  - [limel-example-menu-searchable-hotkeys](../menu/examples)
  - [limel-example-popover-trigger-interaction](../popover/examples)
  - [limel-showcase-card](../../examples/whats-new)
+ - [limel-whats-new-example-badge-colors](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -114,6 +117,10 @@ graph TD;
   limel-chip --> limel-badge
   limel-chip --> limel-menu
   limel-chip --> limel-linear-progress
+  limel-badge --> limel-tooltip
+  limel-tooltip --> limel-portal
+  limel-tooltip --> limel-tooltip-content
+  limel-tooltip-content --> limel-hotkey
   limel-menu --> limel-spinner
   limel-menu --> limel-breadcrumbs
   limel-menu --> limel-input-field
@@ -123,9 +130,6 @@ graph TD;
   limel-menu --> limel-menu-surface
   limel-breadcrumbs --> limel-icon
   limel-breadcrumbs --> limel-tooltip
-  limel-tooltip --> limel-portal
-  limel-tooltip --> limel-tooltip-content
-  limel-tooltip-content --> limel-hotkey
   limel-input-field --> limel-helper-line
   limel-input-field --> limel-icon
   limel-input-field --> limel-portal
@@ -134,6 +138,8 @@ graph TD;
   limel-input-field --> limel-notched-outline
   limel-chip-set --> limel-chip
   limel-email-viewer --> limel-chip
+  limel-example-badge-colors --> limel-chip
+  limel-example-badge-max-width --> limel-chip
   limel-example-chip-aria-role --> limel-chip
   limel-example-chip-badge --> limel-chip
   limel-example-chip-button --> limel-chip
@@ -158,6 +164,7 @@ graph TD;
   limel-example-menu-searchable-hotkeys --> limel-chip
   limel-example-popover-trigger-interaction --> limel-chip
   limel-showcase-card --> limel-chip
+  limel-whats-new-example-badge-colors --> limel-chip
   style limel-chip fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

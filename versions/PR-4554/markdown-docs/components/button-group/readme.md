@@ -62,6 +62,7 @@ inherits its width from its content.
  - [limel-example-button-group-icons](examples)
  - [limel-example-button-group-mix](examples)
  - [limel-example-text-editor-triggers](../text-editor/examples)
+ - [limel-whats-new-example-button-group-disabled](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -78,6 +79,7 @@ graph TD;
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
+  limel-badge --> limel-tooltip
   limel-example-ai-avatar-branded --> limel-button-group
   limel-example-ai-avatar-export --> limel-button-group
   limel-example-ai-avatar-mode --> limel-button-group
@@ -88,6 +90,7 @@ graph TD;
   limel-example-button-group-icons --> limel-button-group
   limel-example-button-group-mix --> limel-button-group
   limel-example-text-editor-triggers --> limel-button-group
+  limel-whats-new-example-button-group-disabled --> limel-button-group
   style limel-button-group fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

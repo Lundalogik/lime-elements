@@ -88,6 +88,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   limel-card --> limel-action-bar
   limel-code-diff --> limel-action-bar
   limel-example-action-bar-basic --> limel-action-bar

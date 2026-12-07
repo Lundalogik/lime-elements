@@ -13,13 +13,13 @@ features of menu list items.
 
 ## Properties
 
-| Property      | Attribute      | Description                                                             | Type               | Default     |
-| ------------- | -------------- | ----------------------------------------------------------------------- | ------------------ | ----------- |
-| `badge`       | `badge`        | Optional badge value                                                    | `number \| string` | `undefined` |
-| `commandText` | `command-text` | Use to display optional keyboard shortcut or command hint, e.g. `⌘ + K` | `string`           | `undefined` |
-| `disabled`    | `disabled`     | Will be set to `true` when the menu item is disabled.                   | `boolean`          | `false`     |
-| `hotkey`      | `hotkey`       | Hotkey to display. When provided, `commandText` is ignored.             | `string`           | `undefined` |
-| `showChevron` | `show-chevron` | Shows a submenu chevron to indicate nested items                        | `boolean`          | `false`     |
+| Property      | Attribute      | Description                                                                             | Type                        | Default     |
+| ------------- | -------------- | --------------------------------------------------------------------------------------- | --------------------------- | ----------- |
+| `badge`       | `badge`        | Optional badge. Use a `Badge` to also say what the badge counts, and to give it colors. | `Badge \| number \| string` | `undefined` |
+| `commandText` | `command-text` | Use to display optional keyboard shortcut or command hint, e.g. `⌘ + K`                 | `string`                    | `undefined` |
+| `disabled`    | `disabled`     | Will be set to `true` when the menu item is disabled.                                   | `boolean`                   | `false`     |
+| `hotkey`      | `hotkey`       | Hotkey to display. When provided, `commandText` is ignored.                             | `string`                    | `undefined` |
+| `showChevron` | `show-chevron` | Shows a submenu chevron to indicate nested items                                        | `boolean`                   | `false`     |
 
 
 ## Dependencies
@@ -34,6 +34,10 @@ features of menu list items.
 graph TD;
   limel-menu-item-meta --> limel-hotkey
   limel-menu-item-meta --> limel-badge
+  limel-badge --> limel-tooltip
+  limel-tooltip --> limel-portal
+  limel-tooltip --> limel-tooltip-content
+  limel-tooltip-content --> limel-hotkey
   style limel-menu-item-meta fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -71,6 +71,7 @@ graph TD;
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
+  limel-badge --> limel-tooltip
   limel-example-tab-panel-basic --> limel-tab-panel
   limel-example-tab-panel-reorder --> limel-tab-panel
   limel-example-tab-panel-vertical --> limel-tab-panel

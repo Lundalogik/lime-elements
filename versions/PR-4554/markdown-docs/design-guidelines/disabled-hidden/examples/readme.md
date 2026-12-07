@@ -49,6 +49,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   style limel-example-button-disabled-vs-hidden fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

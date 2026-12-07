@@ -49,6 +49,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   limel-action-bar --> limel-action-bar-overflow-menu
   style limel-action-bar-overflow-menu fill:#f9f,stroke:#333,stroke-width:4px
 ```

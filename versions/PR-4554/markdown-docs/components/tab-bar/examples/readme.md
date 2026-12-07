@@ -34,6 +34,7 @@ graph TD;
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
+  limel-badge --> limel-tooltip
   style limel-example-tab-bar-with-equal-tab-width fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -48,6 +48,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   limel-button --> limel-icon
   limel-button --> limel-spinner
   style limel-example-split-button-repeat-default-command fill:#f9f,stroke:#333,stroke-width:4px

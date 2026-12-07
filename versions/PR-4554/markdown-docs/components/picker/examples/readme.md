@@ -8,7 +8,12 @@ Picker with badges on picked chips
 
 Set `badge` on a `PickerItem` to stamp the resulting chip with a
 short status label or counter. The badge accepts a string
-(e.g. `"Inactive"`, `"Beta"`) or a number (e.g. `12`).
+(e.g. `"Inactive"`, `"Beta"`), a number (e.g. `12`) or a
+`Badge`.
+
+Use a `Badge` to give the badge a `description`, so that a screen reader
+user hears what it means and not only "Inactive". A `Badge` can also
+have `color`, `backgroundColor` and `maxWidth`.
 
 Use it to surface metadata about the picked value at a glance
 without forcing the consumer to read the chip text or open a
@@ -16,10 +21,8 @@ tooltip — for example, marking deactivated users in a group
 picker, or flagging items that have unread notifications.
 
 :::note
-For long string labels you may need to override the
-`--badge-max-width` CSS custom property on the host element of
-the consuming component, since the default is tuned for short
-numeric counters.
+For long string labels you may need to set the `maxWidth` of the
+`Badge`, since the default is tuned for short numeric counters.
 :::
 
 ## Dependencies
@@ -48,6 +51,10 @@ graph TD;
   limel-chip --> limel-badge
   limel-chip --> limel-menu
   limel-chip --> limel-linear-progress
+  limel-badge --> limel-tooltip
+  limel-tooltip --> limel-portal
+  limel-tooltip --> limel-tooltip-content
+  limel-tooltip-content --> limel-hotkey
   limel-menu --> limel-spinner
   limel-menu --> limel-breadcrumbs
   limel-menu --> limel-input-field
@@ -57,9 +64,6 @@ graph TD;
   limel-menu --> limel-menu-surface
   limel-breadcrumbs --> limel-icon
   limel-breadcrumbs --> limel-tooltip
-  limel-tooltip --> limel-portal
-  limel-tooltip --> limel-tooltip-content
-  limel-tooltip-content --> limel-hotkey
   limel-input-field --> limel-helper-line
   limel-input-field --> limel-icon
   limel-input-field --> limel-portal

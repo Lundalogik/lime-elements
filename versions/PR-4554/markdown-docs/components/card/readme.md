@@ -85,6 +85,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   limel-example-card-3d-effect --> limel-card
   limel-example-card-actions --> limel-card
   limel-example-card-basic --> limel-card

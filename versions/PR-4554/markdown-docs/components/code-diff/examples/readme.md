@@ -49,6 +49,7 @@ graph TD;
   limel-menu --> limel-menu-surface
   limel-breadcrumbs --> limel-icon
   limel-breadcrumbs --> limel-tooltip
+  limel-badge --> limel-tooltip
   style limel-example-code-diff-split fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

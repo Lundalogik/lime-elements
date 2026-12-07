@@ -10,6 +10,7 @@ This component is used in our library documentation to showcase single component
 
 | Property        | Attribute        | Description                                                                                                                     | Type                                   | Default     |
 | --------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------- |
+| `breaking`      | `breaking`       | Set to `true` when the update contains a breaking change                                                                        | `boolean`                              | `false`     |
 | `componentName` | `component-name` | The name of the component being showcased. The card will generate a link to the component documentation based on this name.     | `string`                               | `undefined` |
 | `description`   | `description`    | A short description of the showcased feature                                                                                    | `string`                               | `undefined` |
 | `heading`       | `heading`        | The main heading of the card                                                                                                    | `string`                               | `undefined` |
@@ -36,6 +37,10 @@ graph TD;
   limel-showcase-card --> limel-badge
   limel-showcase-card --> limel-markdown
   limel-showcase-card --> limel-chip
+  limel-badge --> limel-tooltip
+  limel-tooltip --> limel-portal
+  limel-tooltip --> limel-tooltip-content
+  limel-tooltip-content --> limel-hotkey
   limel-chip --> limel-initials
   limel-chip --> limel-icon
   limel-chip --> limel-badge
@@ -50,9 +55,6 @@ graph TD;
   limel-menu --> limel-menu-surface
   limel-breadcrumbs --> limel-icon
   limel-breadcrumbs --> limel-tooltip
-  limel-tooltip --> limel-portal
-  limel-tooltip --> limel-tooltip-content
-  limel-tooltip-content --> limel-hotkey
   limel-input-field --> limel-helper-line
   limel-input-field --> limel-icon
   limel-input-field --> limel-portal

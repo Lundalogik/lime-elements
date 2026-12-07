@@ -50,11 +50,12 @@ graph TD;
   limel-dock-button --> limel-popover
   limel-dock-button --> limel-icon
   limel-dock-button --> limel-tooltip
-  limel-popover --> limel-portal
-  limel-popover --> limel-popover-surface
+  limel-badge --> limel-tooltip
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
+  limel-popover --> limel-portal
+  limel-popover --> limel-popover-surface
   limel-example-dock-basic --> limel-dock
   limel-example-dock-colors-css --> limel-dock
   limel-example-dock-custom-component --> limel-dock

@@ -77,6 +77,7 @@ See `popupRole`.
 
 ### Used by
 
+ - [limel-avatars](../avatars)
  - [limel-color-picker](../color-picker)
  - [limel-dock-button](../dock/dock-button)
  - [limel-example-popover-basic](examples)
@@ -99,6 +100,7 @@ See `popupRole`.
 graph TD;
   limel-popover --> limel-portal
   limel-popover --> limel-popover-surface
+  limel-avatars --> limel-popover
   limel-color-picker --> limel-popover
   limel-dock-button --> limel-popover
   limel-example-popover-basic --> limel-popover

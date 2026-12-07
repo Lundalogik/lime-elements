@@ -47,6 +47,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   limel-example-card-nested-component --> limel-slider
   limel-example-card-nested-component --> limel-action-bar
   limel-slider --> limel-helper-line

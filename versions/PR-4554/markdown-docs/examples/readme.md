@@ -41,6 +41,8 @@ The component automatically formats different value types:
 
 ### Used by
 
+ - [limel-example-avatars-reorder](../components/avatars/examples)
+ - [limel-example-avatars-selectable](../components/avatars/examples)
  - [limel-example-breadcrumbs-buttons](../components/breadcrumbs/examples)
  - [limel-example-builtin-field-types-form](../components/form/examples)
  - [limel-example-chart-clickable-items](../components/chart/examples)
@@ -198,6 +200,8 @@ The component automatically formats different value types:
 ### Graph
 ```mermaid
 graph TD;
+  limel-example-avatars-reorder --> limel-example-value
+  limel-example-avatars-selectable --> limel-example-value
   limel-example-breadcrumbs-buttons --> limel-example-value
   limel-example-builtin-field-types-form --> limel-example-value
   limel-example-chart-clickable-items --> limel-example-value

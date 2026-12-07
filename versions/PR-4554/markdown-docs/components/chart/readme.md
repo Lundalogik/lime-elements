@@ -71,6 +71,9 @@ each data point, in comparison to others.
  - [limel-example-chart-value-format](examples)
  - [limel-example-chart-value-format-date](examples)
  - [limel-example-info-tile-primary-slot](../info-tile/examples)
+ - [limel-whats-new-example-chart-scatter](../../examples/whats-new/examples)
+ - [limel-whats-new-example-chart-series](../../examples/whats-new/examples)
+ - [limel-whats-new-example-chart-value-format](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -108,6 +111,9 @@ graph TD;
   limel-example-chart-value-format --> limel-chart
   limel-example-chart-value-format-date --> limel-chart
   limel-example-info-tile-primary-slot --> limel-chart
+  limel-whats-new-example-chart-scatter --> limel-chart
+  limel-whats-new-example-chart-series --> limel-chart
+  limel-whats-new-example-chart-value-format --> limel-chart
   style limel-chart fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -47,6 +47,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   limel-drag-handle --> limel-tooltip
   style limel-example-drag-handle-horizontal fill:#f9f,stroke:#333,stroke-width:4px
 ```

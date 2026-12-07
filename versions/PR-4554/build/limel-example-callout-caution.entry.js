@@ -1,1 +1,1 @@
-import{r as c,h as a}from"./index-DO3fOmao.js";const e=class{constructor(a){c(this,a)}render(){return a("limel-callout",{key:"c4f12c45d91395f4cc80acdb5d93a0ca75c3f351",type:"caution"},"I hope you read this.")}};export{e as limel_example_callout_caution}
+import{r as e,h as t}from"./index-kPrYIki-.js";const a=class{constructor(t){e(this,t)}render(){return t("limel-callout",{key:"c6ab52031ffe1483fadea187d40248d6b3d4657c",type:"caution"},"I hope you read this.")}};export{a as limel_example_callout_caution}

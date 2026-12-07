@@ -26,6 +26,10 @@ graph TD;
   limel-info-tile --> limel-badge
   limel-info-tile --> limel-linear-progress
   limel-info-tile --> limel-3d-hover-effect-glow
+  limel-badge --> limel-tooltip
+  limel-tooltip --> limel-portal
+  limel-tooltip --> limel-tooltip-content
+  limel-tooltip-content --> limel-hotkey
   style limel-example-info-tile-styling fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -40,11 +40,12 @@ graph TD;
   limel-dock-button --> limel-popover
   limel-dock-button --> limel-icon
   limel-dock-button --> limel-tooltip
-  limel-popover --> limel-portal
-  limel-popover --> limel-popover-surface
+  limel-badge --> limel-tooltip
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
+  limel-popover --> limel-portal
+  limel-popover --> limel-popover-surface
   limel-dock --> limel-dock-button
   style limel-dock-button fill:#f9f,stroke:#333,stroke-width:4px
 ```

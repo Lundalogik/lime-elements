@@ -1,4 +1,4 @@
-import{r as t,c as n,h as i,H as r,f as e,a}from"./index-DO3fOmao.js";import{g as o,a as u,t as s}from"./translations-Cb10cjjj.js";import{i as l,f,a as h,N as c}from"./keyboard-navigation-CQUf2CvM.js";import"./config-CEt1H9As.js";import"./keycodes-DzPhHkhX.js";
+import{r as t,c as n,h as i,H as r,f as e,a}from"./index-kPrYIki-.js";import{g as o,a as u,t as s}from"./translations-DegBE-vK.js";import{i as l,f,a as h,N as c}from"./keyboard-navigation-CQUf2CvM.js";import"./config-DglwTmAr.js";import"./keycodes-DzPhHkhX.js";
 /*! *****************************************************************************
 Copyright (c) Microsoft Corporation.
 

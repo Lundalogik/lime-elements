@@ -33,6 +33,8 @@
 
 ### Used by
 
+ - [limel-example-avatars-max-visible](../avatars/examples)
+ - [limel-example-avatars-styling](../avatars/examples)
  - [limel-example-card-nested-component](../card/examples)
  - [limel-example-chip-progress](../chip/examples)
  - [limel-example-chip-set-progress](../chip-set/examples)
@@ -46,7 +48,6 @@
  - [limel-example-slider-multiplier-percentage-colors](examples)
  - [limel-example-slider-unit](examples)
  - [limel-example-slider-unset](examples)
- - [limel-whats-new-example-slider](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -63,6 +64,8 @@ graph TD;
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
+  limel-example-avatars-max-visible --> limel-slider
+  limel-example-avatars-styling --> limel-slider
   limel-example-card-nested-component --> limel-slider
   limel-example-chip-progress --> limel-slider
   limel-example-chip-set-progress --> limel-slider
@@ -76,7 +79,6 @@ graph TD;
   limel-example-slider-multiplier-percentage-colors --> limel-slider
   limel-example-slider-unit --> limel-slider
   limel-example-slider-unset --> limel-slider
-  limel-whats-new-example-slider --> limel-slider
   style limel-slider fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

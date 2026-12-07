@@ -99,6 +99,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   limel-icon-button --> limel-icon
   limel-icon-button --> limel-tooltip
   limel-dynamic-label --> limel-icon

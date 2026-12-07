@@ -58,6 +58,7 @@ graph TD;
   limel-input-field --> limel-menu-surface
   limel-input-field --> limel-list
   limel-input-field --> limel-notched-outline
+  limel-badge --> limel-tooltip
   limel-text-editor-link-menu --> limel-input-field
   limel-text-editor-link-menu --> limel-button
   limel-button --> limel-icon

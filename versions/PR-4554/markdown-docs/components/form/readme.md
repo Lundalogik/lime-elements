@@ -61,6 +61,7 @@
  - [limel-example-slider-composite](../slider/examples)
  - [limel-example-text-editor-as-form-component](../text-editor/examples)
  - [limel-example-tooltip-composite](../tooltip/examples)
+ - [limel-whats-new-example-form-reveal-errors](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -119,6 +120,7 @@ graph TD;
   limel-example-slider-composite --> limel-form
   limel-example-text-editor-as-form-component --> limel-form
   limel-example-tooltip-composite --> limel-form
+  limel-whats-new-example-form-reveal-errors --> limel-form
   style limel-form fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

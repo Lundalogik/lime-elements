@@ -43,6 +43,7 @@ A tab will never be removed or get disabled, even if there is no content under i
 
 ### Used by
 
+ - [limel-example-tab-bar-badges](examples)
  - [limel-example-tab-bar-basic](examples)
  - [limel-example-tab-bar-reorder](examples)
  - [limel-example-tab-bar-reorder-vertical](examples)
@@ -51,6 +52,8 @@ A tab will never be removed or get disabled, even if there is no content under i
  - [limel-example-tab-bar-with-dynamic-tab-width](examples)
  - [limel-example-tab-bar-with-equal-tab-width](examples)
  - [limel-tab-panel](../tab-panel)
+ - [limel-whats-new-example-tab-bar-reorder](../../examples/whats-new/examples)
+ - [limel-whats-new-example-tab-bar-vertical](../../examples/whats-new/examples)
 
 ### Depends on
 
@@ -70,6 +73,8 @@ graph TD;
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
+  limel-badge --> limel-tooltip
+  limel-example-tab-bar-badges --> limel-tab-bar
   limel-example-tab-bar-basic --> limel-tab-bar
   limel-example-tab-bar-reorder --> limel-tab-bar
   limel-example-tab-bar-reorder-vertical --> limel-tab-bar
@@ -78,6 +83,8 @@ graph TD;
   limel-example-tab-bar-with-dynamic-tab-width --> limel-tab-bar
   limel-example-tab-bar-with-equal-tab-width --> limel-tab-bar
   limel-tab-panel --> limel-tab-bar
+  limel-whats-new-example-tab-bar-reorder --> limel-tab-bar
+  limel-whats-new-example-tab-bar-vertical --> limel-tab-bar
   style limel-tab-bar fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
