@@ -363,15 +363,6 @@ $clickable-normal-state-transitions: (
         --limel-h-l-grid-template-rows-transition-speed: 0.3s;
         --limel-h-l-grid-template-rows: 0fr;
     }
-
-    :host(#{$component-tag}:focus),
-    :host(#{$component-tag}:focus-visible),
-    :host(#{$component-tag}:focus-within),
-    :host(#{$component-tag}:hover) {
-        limel-helper-line {
-            will-change: grid-template-rows;
-        }
-    }
 }
 
 /**

@@ -193,8 +193,6 @@ header:hover,
 header:has(.open-close-toggle:hover),
 header:has(.open-close-toggle:focus-visible) {
     + .body {
-        will-change: grid-template-rows;
-
         slot {
             will-change: opacity;
         }
