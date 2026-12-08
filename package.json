@@ -95,7 +95,7 @@
     "number-abbreviate": "^2.0.0",
     "parse-css-color": "^0.2.1",
     "postal-mime": "^4.2.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prosemirror-example-setup": "^1.2.4",
     "prosemirror-markdown": "^1.14.0",
     "prosemirror-model": ">=1.25.13",
