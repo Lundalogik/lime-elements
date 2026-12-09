@@ -213,8 +213,9 @@ export class Select {
     }
 
     private initialize() {
-        let element: HTMLElement;
-        element = this.host.shadowRoot.querySelector('.mdc-floating-label');
+        let element: HTMLElement = this.host.shadowRoot.querySelector(
+            '.mdc-floating-label'
+        );
         if (!element) {
             return;
         }

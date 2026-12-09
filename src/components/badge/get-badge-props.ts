@@ -69,7 +69,7 @@ function isBadge(badge: unknown): badge is Badge {
 }
 
 function hasLabel(label: Badge['label']) {
-    return label !== undefined && label !== null && label !== '';
+    return !([undefined, null, ''] as unknown[]).includes(label);
 }
 
 function getBadgeStyle(badge: Badge) {
