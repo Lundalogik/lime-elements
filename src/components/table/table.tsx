@@ -1008,12 +1008,14 @@ export class Table {
         // When pagination is enabled, Tabulator's pagination module unwraps
         // the `{last_page, data}` format. Without pagination, Tabulator
         // expects a plain array directly.
-        const resolveExistingData = this.pageSize
-            ? Promise.resolve({
-                  last_page: this.calculatePageCount(),
-                  data: this.data,
-              })
-            : Promise.resolve(this.data);
+        const resolveExistingData = Promise.resolve(
+            this.pageSize
+                ? {
+                      last_page: this.calculatePageCount(),
+                      data: this.data,
+                  }
+                : this.data
+        );
 
         if (!isEqual(this.currentLoad, load)) {
             this.currentSorting = columnSorters;

@@ -389,10 +389,11 @@ export class CodeDiff {
     }
 
     private renderCopyButton() {
-        const label =
+        const label = this.getTranslation(
             this.copyState === 'copied'
-                ? this.getTranslation('code-diff.copied')
-                : this.getTranslation('code-diff.copy-old-version');
+                ? 'code-diff.copied'
+                : 'code-diff.copy-old-version'
+        );
 
         const icon = this.copyState === 'copied' ? 'checkmark' : 'copy';
 
