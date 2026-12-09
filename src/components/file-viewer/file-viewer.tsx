@@ -395,9 +395,11 @@ export class FileViewer {
 
         const icon = this.isFullscreen ? 'multiply' : 'fit_to_width';
 
-        const label = this.isFullscreen
-            ? this.getTranslation('file-viewer.exit-fullscreen')
-            : this.getTranslation('file-viewer.open-in-fullscreen');
+        const label = this.getTranslation(
+            this.isFullscreen
+                ? 'file-viewer.exit-fullscreen'
+                : 'file-viewer.open-in-fullscreen'
+        );
 
         return [
             <button

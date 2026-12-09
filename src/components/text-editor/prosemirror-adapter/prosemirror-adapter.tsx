@@ -877,7 +877,6 @@ export class ProsemirrorAdapter {
         }, 0);
     };
 
-    // eslint-disable-next-line unicorn/prefer-default-parameters -- a default parameter would not cover an empty string
     private handleNewLinkSelection = (text: string, href: string) => {
         this.link.text = text;
         this.link.href = href || 'https://';

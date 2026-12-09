@@ -3,7 +3,7 @@
  * @param value
  */
 export function getHref(value: string) {
-    const href = value ? String(value.trim()) : '';
+    const href = value ? value.trim() : '';
     if (isValid(href)) {
         return href;
     }
