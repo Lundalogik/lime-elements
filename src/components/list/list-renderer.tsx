@@ -63,9 +63,10 @@ export class ListRenderer {
     };
 
     /**
-     * Determine which ListItem should have the `tab-index` attribute set,
-     * and return the index at which that ListItem is located in `items`.
-     * Returns `undefined` if no item should have the attribute set.
+     * Determine which ListItem should get `tab-index="0"`,
+     * and return its index in items. Returns `undefined` if
+     * the list has no enabled items, in which case every row
+     * gets tabindex="-1".
      * See https://github.com/material-components/material-components-web/tree/e66a43a75fef4f9179e24856649518e15e279a04/packages/mdc-list#accessibility
      *
      * @param items - the items of the list, including any `ListSeparator`:s
@@ -81,7 +82,7 @@ export class ListRenderer {
             } else {
                 const item = entry as ListItem<any>;
                 if (item.disabled) {
-                    // Skip disabled items - they should never get tabindex
+                    // Skip disabled items - they should never get tabindex="0"
                     continue;
                 }
 
@@ -125,10 +126,14 @@ export class ListRenderer {
             );
         }
 
-        const attributes: { tabindex?: string } = {};
-        if (index === this.applyTabIndexToItemAtIndex) {
-            attributes.tabindex = '0';
-        }
+        // Every row gets a tabindex, so it can receive focus when the arrow
+        // keys move to it. `MDCList.layout()` would also give `-1` to the
+        // rows without one, but only to those that exist when it runs, so
+        // rows rendered after it would not be focusable. Disabled rows get
+        // `-1` as well, since MDC's arrow navigation does not skip them.
+        const attributes: { tabindex: string } = {
+            tabindex: index === this.applyTabIndexToItemAtIndex ? '0' : '-1',
+        };
 
         let itemType: 'radio' | 'checkbox' | 'option' | 'listitem';
         if (this.config.type === 'radio' || this.config.type === 'checkbox') {
