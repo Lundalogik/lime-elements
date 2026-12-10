@@ -1,0 +1,1 @@
+import{r as e,h as r}from"./index-kPrYIki-.js";const l=class{constructor(r){e(this,r)}render(){return r("limel-helper-line",{key:"7e3e8dd7fb99c0cfe07eedc817b70579a5c1c03e",helperText:"This field is required!",length:0,maxLength:20,helperTextId:"tf-helper-text",invalid:!0})}};export{l as limel_example_helper_line_invalid}
