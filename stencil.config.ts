@@ -1,6 +1,7 @@
 import { Config } from '@stencil/core';
 import { sass } from '@stencil/sass';
 import { kompendium } from 'kompendium';
+import { buildStamp } from './stencil.build-stamp';
 import { nodeResolve } from './stencil.node-resolve';
 
 import guides from './guides';
@@ -75,6 +76,7 @@ export const config: Config = {
                 },
             ],
         },
+        buildStamp(),
     ],
     tsconfig: './tsconfig.dev.json',
     globalStyle: 'src/global/core-styles.scss',
