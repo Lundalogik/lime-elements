@@ -22,6 +22,7 @@ limel-list-item {
     --limel-list-item-image-size: 2rem;
     --initials-size: var(--limel-list-item-image-size);
     --initials-border-radius: var(--list-item-image-border-radius, 50%);
+    --limel-list-item-padding: 0 1rem;
     min-height: 2.5rem;
     @include mixins.visualize-keyboard-focus();
 
@@ -35,7 +36,7 @@ limel-list-item {
     align-items: center;
     gap: 0.5rem;
 
-    padding: 0 1rem;
+    padding: var(--limel-list-item-padding);
     background-color: var(
         --limel-list-item-background-color,
         rgb(var(--contrast-100))
@@ -57,6 +58,10 @@ limel-list-item {
             background-color 0.6s ease,
             border-radius 0s;
         border-radius: 0.5rem;
+    }
+
+    &:has(> :is(limel-icon, img, limel-initials)) {
+        --limel-list-item-padding: 0 1rem 0 0.5rem;
     }
 
     &:first-of-type {
@@ -144,10 +149,8 @@ limel-list-item {
     limel-icon {
         color: var(--limel-theme-text-secondary-on-background-color);
         flex-shrink: 0;
-        margin-left: -0.5rem;
 
         &:has(+ img, + limel-initials) {
-            margin-left: 0;
             position: absolute;
             top: 0.125rem;
             left: 0.125rem;
@@ -178,9 +181,9 @@ limel-list-item {
 }
 
 // A list can mix items that carry an image or initials with items that only
-// carry an icon. Icons are sized differently than images and are pulled to
-// the left, so those items would otherwise start their text somewhere else
-// than their neighbours, leaving the labels in two different columns.
+// carry an icon. Icons are sized differently than images, so those items
+// would otherwise start their text somewhere else than their neighbours,
+// leaving the labels in two different columns.
 //
 // Give the lone icons the image's square instead, so that every label lines
 // up regardless of `iconSize` and regardless of whether the icons are badges.
@@ -190,7 +193,6 @@ limel-list-item {
 :has(> limel-list-item > :is(img, limel-initials))
     > limel-list-item:not(:has(> :is(img, limel-initials)))
     > limel-icon {
-    margin-left: 0;
     min-width: var(--limel-list-item-image-size);
     max-width: var(--limel-list-item-image-size);
     min-height: var(--limel-list-item-image-size);
