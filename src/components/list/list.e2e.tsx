@@ -87,6 +87,37 @@ describe('limel-list', () => {
         });
     });
 
+    describe('when the items change', () => {
+        it('keeps every row focusable when a separator moves', async () => {
+            const { root, waitForChanges, setProps } = await render(
+                <limel-list
+                    type="selectable"
+                    items={[
+                        { separator: true, text: 'Group A' },
+                        { text: 'A1', value: 1 },
+                        { text: 'A2', value: 2 },
+                    ]}
+                />
+            );
+            await waitForChanges();
+
+            await setProps({
+                items: [
+                    { text: 'A1', value: 1 },
+                    { separator: true, text: 'Group B' },
+                    { text: 'B1', value: 3 },
+                    { text: 'B2', value: 4, disabled: true },
+                ],
+            });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+
+            const tabIndexes = [
+                ...root.shadowRoot.querySelectorAll('limel-list-item'),
+            ].map((item) => item.getAttribute('tabindex'));
+            expect(tabIndexes).toEqual(['0', '-1', '-1']);
+        });
+    });
+
     describe('with a mix of items with images and icon-only items', () => {
         const items = [
             {
@@ -166,8 +197,6 @@ describe('limel-list', () => {
             expect(
                 items[0].classList.contains('mdc-deprecated-list-item')
             ).toBe(true);
-            // Disabled items should not have tabindex, but the timing
-            // of when the list removes tabindex may vary
             expect(items[0].getAttribute('aria-disabled')).toEqual('true');
             expect(items[0].getAttribute('text')).toEqual('item 1');
         });
