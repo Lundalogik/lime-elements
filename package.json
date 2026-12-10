@@ -34,6 +34,7 @@
     "start": "npm run watch",
     "test": "npx playwright install chromium && stencil-test",
     "test:spec": "stencil-test --project spec",
+    "test:spec:fast": "node test-spec-fast.cjs",
     "test:e2e": "npx playwright install chromium && stencil-test --project e2e",
     "test:examples": "npm run docs:rebuild && npm run test:examples:ci --",
     "test:examples:ci": "npx playwright install chromium && playwright test --config playwright.example-tests.config.ts",

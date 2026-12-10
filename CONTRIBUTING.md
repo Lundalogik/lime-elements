@@ -202,6 +202,7 @@ $ npm test
 
 **Tips:** During development you can:
 - run unit tests and e2e tests separately with `npm run test:spec` and `npm run test:e2e`, respectively
+- run unit tests without waiting for a build with `npm run test:spec:fast`, while `npm start` is running. It waits until the watcher has rebuilt what you saved, and builds first when no watcher is running
 - run in watch mode with `npm run test:watch` to automatically re-run tests when you modify a file
 - run only the test you are working on by adding `.only` to the test definition
 
