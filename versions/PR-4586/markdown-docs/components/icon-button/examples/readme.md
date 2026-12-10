@@ -4,10 +4,11 @@
 
 ## Overview
 
-Styling
-Using the `Icon` interface, you can easily customize the
-appearance of icons within the button, tweaking its `color`,
-`backgroundColor`, or adding an accessible `title` to it.
+Toggle State
+
+This isn't really a feature of `limel-icon-button`, but since it is a common
+use case, here is a simple way to make the icon button toggle between two
+different "states", each with its own icon and label.
 
 ## Dependencies
 
@@ -18,13 +19,13 @@ appearance of icons within the button, tweaking its `color`,
 ### Graph
 ```mermaid
 graph TD;
-  limel-example-icon-button-icon --> limel-icon-button
+  limel-example-icon-button-toggle-state --> limel-icon-button
   limel-icon-button --> limel-icon
   limel-icon-button --> limel-tooltip
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
-  style limel-example-icon-button-icon fill:#f9f,stroke:#333,stroke-width:4px
+  style limel-example-icon-button-toggle-state fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------
