@@ -1,1 +1,0 @@
-import{r as e,h as a}from"./index-DO3fOmao.js";const r=class{constructor(a){e(this,a)}render(){return a("limel-header",{key:"11a91c5fe47a3f41814a41cbe5c83492327a15f5",icon:"brake_warning",heading:"Useful information",subheading:"Note",supportingText:"Data couldn't be loaded!"})}};export{r as limel_example_header_basic}

@@ -1,1 +1,0 @@
-import{r as e,h as t}from"./index-DO3fOmao.js";const r=class{constructor(t){e(this,t)}render(){return t("limel-markdown",{key:"2cf41ed2a36516251b848d43dc3740091eee4c32",value:'This is 20% <meter value="0.2"></meter> and this is 100% <meter value="1" />',whitelist:[{tagName:"meter",attributes:["value"]}]})}};export{r as limel_example_markdown_custom_component}

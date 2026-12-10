@@ -1,1 +1,0 @@
-import{r as e,h as a}from"./index-DO3fOmao.js";const d=class{constructor(a){e(this,a)}render(){return a("limel-badge",{key:"dd2d8d1d3277a4232ab784252d8fc9e9fab08d40"})}};export{d as limel_example_badge_basic}

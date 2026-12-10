@@ -1,1 +1,0 @@
-import{r as e,h as t}from"./index-DO3fOmao.js";const r=class{constructor(t){e(this,t),this.items=[{text:"root"},{text:"src"},{text:"components"},{text:"my-component"}]}render(){return t("limel-breadcrumbs",{key:"1849ee4e8004551eaae28313c7335f79c0bf66cf",items:this.items,divider:"/"})}};export{r as limel_example_breadcrumbs_divider}

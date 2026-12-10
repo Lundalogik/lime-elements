@@ -1,1 +1,0 @@
-import{r as e,h as t}from"./index-DO3fOmao.js";const o=class{constructor(t){e(this,t)}render(){return t("limel-button",{key:"71d79e6d4cfd144e21662640f74037951a5708c2",label:"My Button",outlined:!0})}};export{o as limel_example_button_outlined}

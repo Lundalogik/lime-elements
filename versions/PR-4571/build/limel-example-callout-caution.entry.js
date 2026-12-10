@@ -1,1 +1,0 @@
-import{r as a,h as c}from"./index-DO3fOmao.js";const e=class{constructor(c){a(this,c)}render(){return c("limel-callout",{key:"4cfa5cd34078b78abd97a4cc2f9f624654dc3019",type:"caution"},"I hope you read this.")}};export{e as limel_example_callout_caution}

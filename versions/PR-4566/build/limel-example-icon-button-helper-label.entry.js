@@ -1,1 +1,0 @@
-import{r as e,h as l}from"./index-DO3fOmao.js";const t=class{constructor(l){e(this,l)}render(){return l("limel-icon-button",{key:"8c2a17e021ea5cedd476948bba2435d6973f06f4",label:"Add favourite",helperLabel:"alt + F",icon:"heart_outlined"})}};export{t as limel_example_icon_button_helper_label}

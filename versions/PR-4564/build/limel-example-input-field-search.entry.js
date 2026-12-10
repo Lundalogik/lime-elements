@@ -1,1 +1,0 @@
-import{r as e,h as a}from"./index-DO3fOmao.js";const s=class{constructor(a){e(this,a),this.handleChange=e=>{this.value=e.detail}}render(){return a("limel-input-field",{key:"31e99220cfe0ae97fa50e9dd8decf2e6d98ed48b",label:"Search",type:"search",leadingIcon:"search",value:this.value,onChange:this.handleChange})}};export{s as limel_example_input_field_search}

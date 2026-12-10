@@ -1,1 +1,0 @@
-import{r as t,h as r}from"./index-DO3fOmao.js";import{c as e}from"./chart-items-stack-BdUh9la4.js";const a=class{constructor(r){t(this,r)}render(){return r("limel-chart",{key:"03eabc9435f0f35c6009cbf00fda94f451f5a6d7",style:{width:"0.5rem",height:"15rem"},items:e,orientation:"portrait"})}};export{a as limel_example_chart_orientation}

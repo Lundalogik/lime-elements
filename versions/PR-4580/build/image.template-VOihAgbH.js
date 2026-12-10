@@ -1,1 +1,0 @@
-import{h as r}from"./index-kPrYIki-.js";const o=({image:o,style:e,onError:i})=>{var l;return r("img",{src:o.src,alt:o.alt,loading:null!==(l=o.loading)&&void 0!==l?l:"lazy",referrerPolicy:o.referrerpolicy,style:e,onError:i})};export{o as I}
