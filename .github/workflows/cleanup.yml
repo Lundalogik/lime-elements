@@ -1,27 +1,60 @@
 name: Cleanup
 on:
-  pull_request_target:
-    types: [closed]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
   docs:
-    if: github.actor != 'dependabot[bot]' && github.actor != 'lime-dependabot-automerge[bot]' && github.actor != 'lime-opensource'
-    name: Remove PR docs
+    name: Remove docs of closed PRs
     runs-on: ubuntu-24.04
     env:
       CI: true
     steps:
+    - name: Find docs of closed PRs
+      id: find
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        published=$(gh api "repos/$GITHUB_REPOSITORY/contents/versions?ref=gh-pages" \
+          --jq '.[].name | select(test("^PR-[0-9]+$"))')
+        closed=()
+        for dir in $published; do
+          if ! state=$(gh pr view "${dir#PR-}" --repo "$GITHUB_REPOSITORY" --json state --jq .state); then
+            echo "::warning::Could not look up the PR for $dir, keeping it."
+            continue
+          fi
+          if [ "$state" = CLOSED ] || [ "$state" = MERGED ]; then
+            closed+=("$dir")
+          fi
+        done
+        echo "Docs to remove: ${closed[*]:-none}"
+        echo "dirs=${closed[*]}" >> "$GITHUB_OUTPUT"
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      if: steps.find.outputs.dirs != ''
       with:
         persist-credentials: false
     - uses: ./.github/actions/set-up-node
+      if: steps.find.outputs.dirs != ''
     - uses: ./.github/actions/install-dependencies
-    - run: git config --global user.email "93315277+lime-opensource@users.noreply.github.com"
-    - run: git config --global user.name "Lime Technologies OSS"
-    - name: Remove PR docs
+      if: steps.find.outputs.dirs != ''
+    - if: steps.find.outputs.dirs != ''
+      run: git config --global user.email "93315277+lime-opensource@users.noreply.github.com"
+    - if: steps.find.outputs.dirs != ''
+      run: git config --global user.name "Lime Technologies OSS"
+    - name: Remove docs
+      if: steps.find.outputs.dirs != ''
       env:
-        PR_NUMBER: ${{ github.event.pull_request.number }}
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        GH_USERNAME: lime-opensource
-        GH_TOKEN: ${{ secrets.CREATE_RELEASE }}
-      run: npm run docs:publish -- --remove="PR-$PR_NUMBER"
+        DIRS: ${{ steps.find.outputs.dirs }}
+        GH_TOKEN: ${{ secrets.PUBLISH_DOCS }}
+      run: |
+        args=()
+        for dir in $DIRS; do
+          args+=("--remove=$dir")
+        done
+        npm run docs:publish -- "${args[@]}"
