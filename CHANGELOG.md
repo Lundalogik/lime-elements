@@ -1,3 +1,10 @@
+## [40.40.3](https://github.com/Lundalogik/lime-elements/compare/v40.40.2...v40.40.3) (2026-12-10)
+
+### Bug Fixes
+
+
+* **list:** align images, initials and icons with the item's left edge ([55161d9](https://github.com/Lundalogik/lime-elements/commit/55161d93ca113d6af4a46a5d0af6037f200f7d82))
+
 ## [40.40.2](https://github.com/Lundalogik/lime-elements/compare/v40.40.1...v40.40.2) (2026-12-07)
 
 ### Bug Fixes
