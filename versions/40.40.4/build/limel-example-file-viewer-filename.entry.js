@@ -1,1 +1,0 @@
-import{r as e,h as r}from"./index-kPrYIki-.js";const a=class{constructor(r){e(this,r)}render(){return r("limel-file-viewer",{key:"fd8827c8d62948465261520e4a235ca8c921cc76",url:"https://unsplash.it/1280/720/?random",alt:"Some random picture form Unsplash",filename:"random-image.jpg"})}};export{a as limel_example_file_viewer_filename}
