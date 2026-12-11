@@ -1,3 +1,10 @@
+## [40.40.5](https://github.com/Lundalogik/lime-elements/compare/v40.40.4...v40.40.5) (2026-12-11)
+
+### Bug Fixes
+
+
+* **table:** keep the horizontal scrollbar off the totals row ([9d6b0eb](https://github.com/Lundalogik/lime-elements/commit/9d6b0eb82840affa326e802d7b294d04f0ad42e2))
+
 ## [40.40.4](https://github.com/Lundalogik/lime-elements/compare/v40.40.3...v40.40.4) (2026-12-11)
 
 ### Bug Fixes
