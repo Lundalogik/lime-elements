@@ -1,0 +1,1 @@
+import{r as e,h as t}from"./index-kPrYIki-.js";const r=class{constructor(t){e(this,t)}render(){return t("limel-helper-line",{key:"2a8e6b96013e85580b6ef7ea653845b2aa4a75fb",helperText:"Do not forget to forget things!",length:10,maxLength:20,helperTextId:"tf-helper-text"})}};export{r as limel_example_helper_line_basic}
