@@ -5283,6 +5283,27 @@ describe.each([
             expect(getWidth(root, 0)).toBe(widthBefore);
         });
 
+        it('keeps the widths of the columns when the table starts loading inside a scaled parent', async () => {
+            const { root, waitForChanges, setProps } = await renderTable({
+                data: data.map((row) => ({
+                    ...row,
+                    name: 'A name that is much longer than the title',
+                })),
+                columns,
+            });
+            const widthBefore = getWidth(root, 0);
+            const parent = root.parentElement;
+
+            parent.style.transform = 'scale(0.5)';
+            setProps({ loading: true, data: [] });
+            await waitForChanges();
+            parent.style.transform = '';
+            await waitForChanges();
+
+            expect(getRows(root)).toEqual([]);
+            expect(getWidth(root, 0)).toBe(widthBefore);
+        });
+
         it('keeps the widths of the columns when copies of the columns are given after loading has started', async () => {
             const { root, waitForChanges, setProps } = await renderTable({
                 data: data.map((row) => ({
