@@ -1,3 +1,11 @@
+## [40.40.6](https://github.com/Lundalogik/lime-elements/compare/v40.40.5...v40.40.6) (2026-12-11)
+
+### Bug Fixes
+
+
+* **table:** keep column widths while loading inside a scaled parent ([59f8a03](https://github.com/Lundalogik/lime-elements/commit/59f8a03df48dac96db4b8c2faf8091a7e11f7f23))
+* **table:** line up the totals inside a scaled parent ([a99b41d](https://github.com/Lundalogik/lime-elements/commit/a99b41da34988f3afbbbc757bb7a3e388216b86c))
+
 ## [40.40.5](https://github.com/Lundalogik/lime-elements/compare/v40.40.4...v40.40.5) (2026-12-11)
 
 ### Bug Fixes
