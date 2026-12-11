@@ -4270,6 +4270,26 @@ describe.each([
                 ).toBe(Math.round(root.getBoundingClientRect().left));
                 expectTotalsBelowTheirColumns(root);
             });
+
+            it('keeps each aggregate below its column when it is laid out inside a scaled parent, and after the scale is gone', async () => {
+                const { root, scroller, waitForChanges } =
+                    await renderWideTable({
+                        data: createRows(3),
+                        selectable: true,
+                    });
+                const parent = root.parentElement;
+
+                parent.style.transform = 'scale(0.5)';
+                root.style.width = '550px';
+                await waitForChanges();
+                scroller.scrollLeft = 100;
+                await waitForChanges();
+                expectTotalsBelowTheirColumns(root);
+
+                parent.style.transform = '';
+                await waitForChanges();
+                expectTotalsBelowTheirColumns(root);
+            });
         });
 
         it('keeps the aggregates at the bottom of a table that is taller than its rows', async () => {
