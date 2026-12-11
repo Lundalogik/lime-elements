@@ -55,6 +55,13 @@ const getRowId = (row: RowData) => row?.id ?? row;
 
 type CellViewCache = WeakMap<Column, WeakMap<object, CellView>>;
 
+interface TotalCell {
+    key: string;
+    class?: string;
+    column?: Column;
+    text?: string;
+}
+
 const getViewsOfColumn = (cache: CellViewCache, column: Column) => {
     let views = cache.get(column);
     if (!views) {
@@ -344,6 +351,9 @@ export class Table {
         sorting?: boolean;
     } = {};
     private scrollContainer: HTMLElement;
+    private totalsElement?: HTMLElement;
+    private totalsObserver?: ResizeObserver;
+    private observedTotals: Element[] = [];
     private rowInTabOrder: RowData;
     private sortedRows: {
         data: RowData[];
@@ -384,6 +394,7 @@ export class Table {
         this.putOneRowInTabOrder();
         this.giveFocusBackToRow();
         this.setUpRowReorder();
+        this.keepTotalsBelowTheirColumns();
     }
 
     private followRenderedRows() {
@@ -403,11 +414,14 @@ export class Table {
 
     public connectedCallback() {
         this.setUpRowReorder();
+        this.keepTotalsBelowTheirColumns();
     }
 
     public disconnectedCallback() {
         this.rowReorder?.teardown();
         this.stopPointerTracking?.();
+        this.totalsObserver?.disconnect();
+        this.observedTotals = [];
     }
 
     public componentDidLoad() {
@@ -945,6 +959,82 @@ export class Table {
         }
     }
 
+    private keepTotalsBelowTheirColumns() {
+        const cells = this.getCellsThatSizeTheTotals();
+        const table = this.scrollContainer?.querySelector('table');
+        const elements =
+            this.totalsElement && cells.length > 0
+                ? [this.totalsElement, this.scrollContainer, table, ...cells]
+                : [];
+        const isSame =
+            elements.length === this.observedTotals.length &&
+            elements.every(
+                (element, index) => element === this.observedTotals[index]
+            );
+        if (isSame) {
+            return;
+        }
+
+        this.totalsObserver?.disconnect();
+        this.observedTotals = elements;
+        if (elements.length === 0) {
+            return;
+        }
+
+        this.totalsObserver ??= new ResizeObserver(() => this.layOutTotals());
+        for (const element of elements.slice(1)) {
+            this.totalsObserver.observe(element);
+        }
+
+        this.layOutTotals();
+    }
+
+    private getCellsThatSizeTheTotals() {
+        return [
+            ...(this.scrollContainer?.querySelectorAll<HTMLElement>(
+                ':scope > table > tfoot > tr > td'
+            ) ?? []),
+        ];
+    }
+
+    private layOutTotals() {
+        const totals = this.totalsElement;
+        const scroller = this.scrollContainer;
+        const table = scroller?.querySelector('table');
+        if (!totals || !table) {
+            return;
+        }
+
+        const widths = this.getCellsThatSizeTheTotals().map(
+            (cell) => cell.getBoundingClientRect().width
+        );
+        const spaceBeforeTable =
+            table.getBoundingClientRect().left -
+            scroller.getBoundingClientRect().left +
+            scroller.scrollLeft;
+        const scrollbarWidth = scroller.offsetWidth - scroller.clientWidth;
+
+        for (const [index, total] of [...totals.children].entries()) {
+            (total as HTMLElement).style.width = `${widths[index] ?? 0}px`;
+        }
+
+        totals.style.setProperty(
+            '--limel-table-space-before-totals',
+            `${Math.max(spaceBeforeTable, 0)}px`
+        );
+        totals.style.setProperty(
+            '--limel-table-space-after-totals',
+            `${Math.max(scrollbarWidth, 0)}px`
+        );
+        this.scrollTotalsWithTable();
+    }
+
+    private readonly scrollTotalsWithTable = () => {
+        if (this.totalsElement && this.scrollContainer) {
+            this.totalsElement.scrollLeft = this.scrollContainer.scrollLeft;
+        }
+    };
+
     private scrollToTop() {
         if (this.scrollContainer) {
             this.scrollContainer.scrollTop = 0;
@@ -1481,6 +1571,9 @@ export class Table {
         const widthStyles = this.getWidthStyles(columns);
         const showEmptyMessage =
             !this.loading && data.length === 0 && this.emptyMessage;
+        const totals = hasAggregation(columns, this.aggregates)
+            ? this.getTotalCells(columns)
+            : [];
 
         return (
             <Host
@@ -1492,7 +1585,10 @@ export class Table {
                     'has-selection': this.rowSelection?.size > 0,
                 }}
             >
-                <div ref={(element) => (this.scrollContainer = element)}>
+                <div
+                    ref={(element) => (this.scrollContainer = element)}
+                    onScroll={this.scrollTotalsWithTable}
+                >
                     <table aria-busy={this.loading ? 'true' : undefined}>
                         <thead>
                             <tr>
@@ -1534,9 +1630,10 @@ export class Table {
                                 )
                             )}
                         </tbody>
-                        {this.renderAggregates(columns, widthStyles)}
+                        {this.renderAggregates(totals, widthStyles)}
                     </table>
                 </div>
+                {this.renderTotals(totals)}
                 {this.renderPagination()}
                 {this.loading && <limel-spinner size="small" />}
                 {showEmptyMessage && <p>{this.emptyMessage}</p>}
@@ -1735,33 +1832,85 @@ export class Table {
         return values.get(column);
     }
 
+    private getTotalCells(columns: Column[]): TotalCell[] {
+        const cells: TotalCell[] = [];
+        if (this.movableRows) {
+            cells.push({ key: 'drag', class: 'drag' });
+        }
+
+        if (this.rowSelection) {
+            cells.push({ key: 'select', class: 'select' });
+        }
+
+        for (const column of columns) {
+            cells.push({
+                key: getColumnKey(column),
+                column: column,
+                text: toAggregateText(column, this.getAggregate(column)),
+            });
+        }
+
+        if (this.hasFillerColumn()) {
+            cells.push({ key: 'filler', class: 'filler' });
+        }
+
+        return cells;
+    }
+
     private renderAggregates(
-        columns: Column[],
+        totals: TotalCell[],
         widthStyles: Map<Column, Record<string, string>>
     ) {
-        if (!hasAggregation(columns, this.aggregates)) {
+        if (totals.length === 0) {
             return;
         }
 
         return (
             <tfoot>
                 <tr>
-                    {this.movableRows && <td class="drag" />}
-                    {this.rowSelection && <td class="select" />}
-                    {columns.map((column) => (
+                    {totals.map((cell) => (
                         <td
-                            key={getColumnKey(column)}
-                            style={{
-                                ...widthStyles.get(column),
-                                textAlign: column.horizontalAlign,
-                            }}
+                            key={cell.key}
+                            class={cell.class}
+                            style={
+                                cell.column && {
+                                    ...widthStyles.get(cell.column),
+                                    textAlign: cell.column.horizontalAlign,
+                                }
+                            }
                         >
-                            {toAggregateText(column, this.getAggregate(column))}
+                            {cell.text}
                         </td>
                     ))}
-                    {this.hasFillerColumn() && <td class="filler" />}
                 </tr>
             </tfoot>
+        );
+    }
+
+    private renderTotals(totals: TotalCell[]) {
+        if (totals.length === 0) {
+            return;
+        }
+
+        return (
+            <footer
+                aria-hidden="true"
+                ref={(element) => (this.totalsElement = element)}
+            >
+                {totals.map((cell) => (
+                    <span
+                        key={cell.key}
+                        class={cell.class}
+                        style={
+                            cell.column && {
+                                textAlign: cell.column.horizontalAlign,
+                            }
+                        }
+                    >
+                        {cell.text}
+                    </span>
+                ))}
+            </footer>
         );
     }
 }

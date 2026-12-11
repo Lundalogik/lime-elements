@@ -32,7 +32,11 @@ export default defineVitestConfig({
                     setupFiles: ['./vitest-setup-browser.ts'],
                     browser: {
                         enabled: true,
-                        provider: playwright(),
+                        provider: playwright({
+                            launchOptions: {
+                                ignoreDefaultArgs: ['--hide-scrollbars'],
+                            },
+                        }),
                         headless: true,
                         instances: [{ browser: 'chromium' }],
                     },

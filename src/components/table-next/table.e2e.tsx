@@ -376,11 +376,23 @@ describe.each([
 
     const getPageCount = (root: HTMLElement) => getPageButtons(root).length;
 
-    const getAggregateRow = (root: HTMLElement) =>
-        getTable(root).shadowRoot.querySelector<HTMLElement>('tfoot tr');
+    const getTotalsStrip = (root: HTMLElement) =>
+        getTable(root).shadowRoot.querySelector<HTMLElement>('footer');
 
-    const getAggregates = (root: HTMLElement) => {
-        const row = getAggregateRow(root);
+    const getAggregateCells = (root: HTMLElement) => [
+        ...(getTotalsStrip(root)?.querySelectorAll<HTMLElement>(
+            ':scope > span:not(.select, .drag)'
+        ) ?? []),
+    ];
+
+    const getAggregates = (root: HTMLElement) =>
+        getAggregateCells(root).slice(0, getHeaders(root).length).map(textOf);
+
+    const getAggregatesReadWithTheirColumns = (root: HTMLElement) => {
+        const row =
+            getTable(root).shadowRoot.querySelector<HTMLElement>(
+                'table > tfoot > tr'
+            );
 
         return row ? getCells(row).map(textOf) : [];
     };
@@ -1623,7 +1635,8 @@ describe.each([
                 'Eve',
             ]);
             expect(getCheckedRows(root)).not.toContain(true);
-            expect(getAggregateRow(root)).toBeNull();
+            expect(getTotalsStrip(root)).toBeNull();
+            expect(getAggregatesReadWithTheirColumns(root)).toEqual([]);
         });
 
         it('goes back to the given order when `sorting` is set to `null`, and sorts again after that', async () => {
@@ -4069,7 +4082,7 @@ describe.each([
                 aggregates: [{ field: 'age', value: 191 }],
             });
             const total = found(
-                [...getAggregateRow(root).children].find(
+                [...getTotalsStrip(root).children].find(
                     (cell) => textOf(cell) === '191'
                 ),
                 'the total'
@@ -4100,7 +4113,163 @@ describe.each([
             });
 
             expect(getRows(root)).toHaveLength(5);
-            expect(getAggregateRow(root)).toBeNull();
+            expect(getTotalsStrip(root)).toBeNull();
+            expect(getAggregatesReadWithTheirColumns(root)).toEqual([]);
+        });
+
+        describe.each([
+            { scrollbars: 'scrollbars that take up space', takeUpSpace: true },
+            { scrollbars: 'floating scrollbars', takeUpSpace: false },
+        ])('in a table that scrolls sideways, with $scrollbars', (kind) => {
+            const wideColumns: Column[] = [
+                { field: 'name', title: 'Name' },
+                { field: 'age', title: 'Age' },
+                { field: 'city', title: 'City' },
+                { field: 'country', title: 'Country' },
+                { field: 'company', title: 'Company' },
+            ];
+            const createRows = (count: number) =>
+                Array.from({ length: count }, (_, index) => ({
+                    id: index + 1,
+                    name: `A person with a rather long name, number ${index + 1}`,
+                    age: index + 20,
+                    city: 'A town with a long name, by a river',
+                    country: 'A country that is far away from here',
+                    company: 'A company that sells tables and chairs',
+                }));
+
+            const renderWideTable = async (props: Record<string, any>) => {
+                const result = await renderTable({
+                    columns: wideColumns,
+                    aggregates: [
+                        { field: 'age', value: 191 },
+                        { field: 'company', value: 'Many' },
+                    ],
+                    ...props,
+                });
+                const size = kind.takeUpSpace ? '15px' : '0';
+                const style = document.createElement('style');
+                style.textContent = `div::-webkit-scrollbar { width: ${size}; height: ${size}; }`;
+                getTable(result.root).shadowRoot.append(style);
+                await result.waitForChanges();
+
+                const scroller = getScrollContainer(result.root);
+                expect(scroller.scrollWidth).toBeGreaterThan(
+                    scroller.clientWidth
+                );
+                expect(scroller.offsetHeight - scroller.clientHeight).toBe(
+                    kind.takeUpSpace ? 15 : 0
+                );
+
+                return { ...result, scroller: scroller };
+            };
+
+            const expectTotalsBelowTheirColumns = (root: HTMLElement) => {
+                const totals = getAggregateCells(root);
+                const headers = getHeaders(root);
+                expect(totals.length).toBeGreaterThanOrEqual(headers.length);
+
+                for (const [index, header] of headers.entries()) {
+                    const total = totals[index].getBoundingClientRect();
+                    const column = header.getBoundingClientRect();
+                    expect(
+                        Math.abs(total.left - column.left),
+                        `left edge of total ${index}`
+                    ).toBeLessThan(1);
+                    expect(
+                        Math.abs(total.width - column.width),
+                        `width of total ${index}`
+                    ).toBeLessThan(1);
+                }
+            };
+
+            it.each([
+                { height: 'taller', rows: 40 },
+                { height: 'shorter', rows: 3 },
+            ])(
+                'keeps the aggregates at the bottom, clear of the horizontal scrollbar, when the rows are $height than the table',
+                async ({ rows }) => {
+                    const { root, scroller } = await renderWideTable({
+                        data: createRows(rows),
+                    });
+                    const totals = getTotalsStrip(root).getBoundingClientRect();
+
+                    expect(Math.round(totals.bottom)).toBe(
+                        Math.round(root.getBoundingClientRect().bottom)
+                    );
+                    expect(Math.round(totals.top)).toBeGreaterThanOrEqual(
+                        Math.round(scroller.getBoundingClientRect().bottom)
+                    );
+                    expect(Math.round(totals.height)).toBe(24);
+                }
+            );
+
+            it('keeps each aggregate below its column while the table scrolls sideways', async () => {
+                const { root, scroller, waitForChanges } =
+                    await renderWideTable({ data: createRows(40) });
+
+                scroller.scrollLeft = 120;
+                await waitForChanges();
+                expect(scroller.scrollLeft).toBe(120);
+                expectTotalsBelowTheirColumns(root);
+
+                scroller.scrollLeft = scroller.scrollWidth;
+                await waitForChanges();
+                expect(scroller.scrollLeft).toBeGreaterThan(120);
+                expectTotalsBelowTheirColumns(root);
+            });
+
+            it('keeps each aggregate below its column after a column is resized', async () => {
+                const { root, scroller, waitForChanges } =
+                    await renderWideTable({ data: createRows(3) });
+                const getWidth = () =>
+                    getHeader(root, 0).getBoundingClientRect().width;
+                const widthBefore = getWidth();
+                const handle = getResizeHandle(root, 0);
+                const start = centerOf(handle);
+
+                await drag(handle, { x: start.x - 80, y: start.y });
+                await waitForChanges();
+                scroller.scrollLeft = scroller.scrollWidth;
+                await waitForChanges();
+
+                expect(getWidth()).toBeLessThan(widthBefore);
+                expectTotalsBelowTheirColumns(root);
+            });
+
+            it('keeps each aggregate below its column after a column is moved', async () => {
+                const { root, waitForChanges } = await renderWideTable({
+                    data: createRows(3),
+                    movableColumns: true,
+                });
+
+                await dragHeader(root, 0, 1);
+                await waitForChanges();
+
+                expect(getHeaderTitles(root).slice(0, 2)).toEqual([
+                    'Age',
+                    'Name',
+                ]);
+                expect(getAggregates(root).slice(0, 2)).toEqual(['191', '']);
+                expectTotalsBelowTheirColumns(root);
+            });
+
+            it('keeps the cell below the checkboxes in place while the aggregates scroll sideways', async () => {
+                const { root, scroller, waitForChanges } =
+                    await renderWideTable({
+                        data: createRows(3),
+                        selectable: true,
+                    });
+                const belowCheckboxes = getTotalsStrip(root).firstElementChild;
+
+                scroller.scrollLeft = scroller.scrollWidth;
+                await waitForChanges();
+
+                expect(
+                    Math.round(belowCheckboxes.getBoundingClientRect().left)
+                ).toBe(Math.round(root.getBoundingClientRect().left));
+                expectTotalsBelowTheirColumns(root);
+            });
         });
 
         it('keeps the aggregates at the bottom of a table that is taller than its rows', async () => {
@@ -4114,13 +4283,98 @@ describe.each([
             );
 
             expect(
-                Math.round(getAggregateRow(root).getBoundingClientRect().bottom)
-            ).toBe(
-                Math.round(
-                    getScrollContainer(root).getBoundingClientRect().bottom
+                Math.round(getTotalsStrip(root).getBoundingClientRect().bottom)
+            ).toBe(Math.round(root.getBoundingClientRect().bottom));
+            expect(new Set(heights).size).toBe(1);
+        });
+
+        it('keeps the aggregates in the table too, without height, where a screen reader reads each one with its column', async () => {
+            const { root } = await renderTable({
+                data,
+                columns,
+                aggregates: [{ field: 'age', value: 191 }],
+            });
+            const row = found(
+                getTable(root).shadowRoot.querySelector<HTMLElement>(
+                    'table > tfoot > tr'
+                ),
+                'row of aggregates in the table'
+            );
+
+            expect(getAggregatesReadWithTheirColumns(root)).toEqual([
+                '',
+                '191',
+            ]);
+            expect(row.getBoundingClientRect().height).toBe(0);
+            expect(getComputedStyle(row).display).toBe('table-row');
+            expect(getComputedStyle(row).visibility).toBe('visible');
+            expect(getTotalsStrip(root).getAttribute('aria-hidden')).toBe(
+                'true'
+            );
+        });
+
+        it('gives a screen reader each aggregate once, as a cell in the last row of the table', async () => {
+            await renderTable({
+                data,
+                columns,
+                aggregates: [{ field: 'age', value: 191 }],
+            });
+            const { frameTree } = await cdp().send('Page.getFrameTree', {});
+            const frameIds = [
+                frameTree.frame.id,
+                ...(frameTree.childFrames ?? []).map(
+                    (child: any) => child.frame.id
+                ),
+            ];
+            const trees = await Promise.all(
+                frameIds.map((frameId: string) =>
+                    cdp().send('Accessibility.getFullAXTree', { frameId })
                 )
             );
-            expect(new Set(heights).size).toBe(1);
+            const nodes: any[] = trees.flatMap((tree: any) => tree.nodes);
+            const byId = new Map(nodes.map((node) => [node.nodeId, node]));
+            const childrenOf = (node: any, role: string) =>
+                (node.childIds ?? [])
+                    .map((id: string) => byId.get(id))
+                    .filter((child: any) => child?.role?.value === role);
+            const table = nodes.find((node) => node.role?.value === 'table');
+            const lastRow = childrenOf(table, 'rowgroup')
+                .flatMap((group: any) => childrenOf(group, 'row'))
+                .at(-1);
+            const readAs191 = nodes.filter(
+                (node) =>
+                    !node.ignored &&
+                    node.role?.value === 'StaticText' &&
+                    node.name?.value === '191'
+            );
+
+            expect(
+                childrenOf(lastRow, 'cell').map((cell: any) => cell.name?.value)
+            ).toEqual(['', '191', '']);
+            expect(readAs191).toHaveLength(1);
+        });
+
+        it('keeps the aggregates below their columns in a `lowDensity` table, which is narrower than its host', async () => {
+            const { root } = await renderTable({
+                data,
+                columns,
+                layout: 'lowDensity',
+                aggregates: [{ field: 'age', value: 191 }],
+            });
+            const totals = getAggregateCells(root);
+
+            expect(
+                getHeader(root, 0).getBoundingClientRect().left -
+                    root.getBoundingClientRect().left
+            ).toBeGreaterThan(100);
+            for (const [index, header] of getHeaders(root).entries()) {
+                expect(
+                    Math.abs(
+                        totals[index].getBoundingClientRect().left -
+                            header.getBoundingClientRect().left
+                    )
+                ).toBeLessThan(1);
+            }
         });
 
         it('scrolls a row clear of the aggregates when it is brought into view from below', async () => {
@@ -4140,7 +4394,7 @@ describe.each([
             expect(
                 getRow(root, 40).getBoundingClientRect().bottom
             ).toBeLessThanOrEqual(
-                getAggregateRow(root).getBoundingClientRect().top + 1
+                getTotalsStrip(root).getBoundingClientRect().top + 1
             );
         });
 
@@ -4261,7 +4515,7 @@ describe.each([
                 aggregates: [{ field: 'age', value: 191 }],
             });
             const [belowCheckboxes, firstAggregate] =
-                getAggregateRow(root).children;
+                getTotalsStrip(root).children;
             const getZIndex = (cell: Element) =>
                 Number(getComputedStyle(cell).zIndex) || 0;
 
