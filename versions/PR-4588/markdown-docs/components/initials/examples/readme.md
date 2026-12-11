@@ -4,20 +4,25 @@
 
 ## Overview
 
-Size and shape
+Different kinds of names
 
-By default, the tile is a circle that is `2rem` wide and high. To change
-that, set these CSS custom properties on the component, or on any element
-around it:
-- `--initials-size` sets the width and the height.
-- `--initials-border-radius` sets how round the corners are.
+People and companies are named in different ways, so the component needs
+to know what kind of name it is reading. Tell it with `nameType`:
 
-Initials are often shown together with pictures, as in this list of
-contacts, where only some people have a picture. Give the tiles the same
-size and shape as the pictures, and all the names line up in one column.
+- `default` suits most names: of people, but also of pets, products or
+projects. It takes the first letter of the first, the second and the last
+word, so a middle name is included: "Anna Maria Svensson" becomes "AMS".
+- `company` takes the first letter of the first two words. It skips legal
+forms such as "AB", "Oy", "GmbH" or "Ltd", wherever they are in the name,
+because they do not tell one company from another. A short first word
+written in capitals, such as "TNK", is often how people know the company,
+so it is kept whole.
+- `initials` is for when you already know which letters to show. They are
+shown in uppercase, without spaces or punctuation, and at most three of
+them.
 
-The letters grow and shrink together with the tile, but never get so small
-or so large that they become hard to read.
+Notice that the text gets smaller when the tile shows three letters, so
+that they still fit.
 
 ## Dependencies
 
@@ -28,8 +33,8 @@ or so large that they become hard to read.
 ### Graph
 ```mermaid
 graph TD;
-  limel-example-initials-size --> limel-initials
-  style limel-example-initials-size fill:#f9f,stroke:#333,stroke-width:4px
+  limel-example-initials-name-types --> limel-initials
+  style limel-example-initials-name-types fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------
