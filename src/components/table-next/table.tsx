@@ -84,6 +84,14 @@ const toWidthStyle = (
     return { width: width, minWidth: width, maxWidth: width };
 };
 
+const getUntransformedPixels = (
+    element: Element,
+    property: 'width' | 'marginLeft'
+): number => Number.parseFloat(getComputedStyle(element)[property]) || 0;
+
+const getSpaceBeforeTable = (table: HTMLTableElement): number =>
+    getUntransformedPixels(table, 'marginLeft');
+
 const getColumnKey = (column: Column): string =>
     JSON.stringify([String(column.field), column.title]);
 
@@ -1005,13 +1013,10 @@ export class Table {
             return;
         }
 
-        const widths = this.getCellsThatSizeTheTotals().map(
-            (cell) => cell.getBoundingClientRect().width
+        const widths = this.getCellsThatSizeTheTotals().map((cell) =>
+            getUntransformedPixels(cell, 'width')
         );
-        const spaceBeforeTable =
-            table.getBoundingClientRect().left -
-            scroller.getBoundingClientRect().left +
-            scroller.scrollLeft;
+        const spaceBeforeTable = getSpaceBeforeTable(table);
         const scrollbarWidth = scroller.offsetWidth - scroller.clientWidth;
 
         for (const [index, total] of [...totals.children].entries()) {
