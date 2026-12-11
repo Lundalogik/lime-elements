@@ -1516,7 +1516,7 @@ export class Table {
             const column = this.renderedColumns[Number(header.dataset.index)];
             if (column) {
                 this.widthsHeldWhileLoading[getColumnKey(column)] =
-                    header.getBoundingClientRect().width / rootFontSize;
+                    getUntransformedPixels(header, 'width') / rootFontSize;
             }
         }
     }
