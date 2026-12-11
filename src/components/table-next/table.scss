@@ -47,10 +47,6 @@
     scroll-padding-top: var(--limel-table-header-height);
 }
 
-:host(.has-aggregation) > div {
-    scroll-padding-bottom: var(--limel-table-height-of-aggregations-row);
-}
-
 :host([selectable]:not([selectable='false'])) > div {
     scroll-padding-left: var(--limel-table-select-width);
 }
@@ -375,7 +371,7 @@ tbody {
     // Leaves room below the last row, so that something floating above the
     // bottom of the table (such as an action bar) never covers it. In a table
     // that is shorter than its container, it also takes up the height that is
-    // left, which keeps the aggregates at the bottom and the rows unstretched.
+    // left, which keeps the rows unstretched.
     &::after {
         content: '\00a0';
         display: table-row;
@@ -492,9 +488,7 @@ tbody tr[aria-current] > td:first-child {
 }
 
 thead .select,
-thead .drag,
-tfoot .select,
-tfoot .drag {
+thead .drag {
     z-index: 3;
     border-right: none;
 }
@@ -570,21 +564,63 @@ tbody tr:hover .select limel-checkbox,
 
 // ─── Aggregates ──────────────────────────────────────────────────────
 
-tfoot {
-    position: sticky;
-    z-index: 2;
-    bottom: 0;
-}
-
-tfoot td {
-    height: var(--limel-table-height-of-aggregations-row);
-    padding: 0.25rem var(--limel-table-table-cell-padding) 0
+// The row in the table is only there to tie each total to its column, for a
+// screen reader and for the width of the column. What is seen is the copy below
+// the scrolling area, where a horizontal scrollbar neither covers nor lifts it.
+tfoot td,
+footer span {
+    padding: 0 var(--limel-table-table-cell-padding) 0
         calc(
             var(--limel-table-table-cell-padding) +
                 var(--limel-table-sorter-arrow-width)
         );
-
     font-weight: bold;
+
+    &.select,
+    &.drag {
+        padding: 0;
+    }
+}
+
+tfoot td {
+    height: 0;
+    line-height: 0;
+}
+
+tfoot .select,
+tfoot .drag {
+    position: static;
+}
+
+:host > footer {
+    flex-shrink: 0;
+    display: flex;
+    overflow: hidden;
+    height: var(--limel-table-height-of-aggregations-row);
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+        content: '';
+        flex-shrink: 0;
+    }
+
+    &::before {
+        width: var(--limel-table-space-before-totals, 0);
+    }
+
+    &::after {
+        width: var(--limel-table-space-after-totals, 0);
+        background-color: rgb(var(--contrast-500));
+    }
+}
+
+footer span {
+    flex-shrink: 0;
+    overflow: hidden;
+    padding-top: 0.25rem;
+
+    text-overflow: ellipsis;
     background-color: rgb(var(--contrast-500));
 
     :host(.has-selection) & {
