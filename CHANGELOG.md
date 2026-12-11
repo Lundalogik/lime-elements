@@ -1,3 +1,10 @@
+## [40.40.4](https://github.com/Lundalogik/lime-elements/compare/v40.40.3...v40.40.4) (2026-12-11)
+
+### Bug Fixes
+
+
+* **list:** keep rows focusable after items change ([e9ac232](https://github.com/Lundalogik/lime-elements/commit/e9ac232cabb32d63c59e85786d262d5bf2d8c1f9)), closes [#4584](https://github.com/Lundalogik/lime-elements/issues/4584)
+
 ## [40.40.3](https://github.com/Lundalogik/lime-elements/compare/v40.40.2...v40.40.3) (2026-12-10)
 
 ### Bug Fixes
