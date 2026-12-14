@@ -1,0 +1,1 @@
+import{r as e,h as o}from"./index-kPrYIki-.js";const r=class{constructor(o){e(this,o)}render(){return o("limel-code-diff",{key:"3acc5360d3e44f465a0204b81fdda835f8f973ca",oldValue:"const port = 3000;",newValue:"const port = 8080;",oldHeading:"Before",newHeading:"After"})}};export{r as limel_example_code_diff_headings}
