@@ -63,7 +63,7 @@
     "@rjsf/utils": "^6.11.1",
     "@rjsf/validator-ajv8": "^6.11.1",
     "@stencil/core": "^4.43.5",
-    "@stencil/sass": "^3.3.3",
+    "@stencil/sass": "^3.3.4",
     "@stencil/vitest": "^1.16.3",
     "@types/codemirror": "^5.60.17",
     "@types/html-escaper": "^3.0.4",
