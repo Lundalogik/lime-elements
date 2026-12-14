@@ -1,1 +1,0 @@
-import{h as o}from"./index-kPrYIki-.js";function r(r,i){var n;if(!(null===(n=null==r?void 0:r.name)||void 0===n?void 0:n.includes("-")))return;const t=r.name,e=r.props||{},l=[i,e.class].filter(Boolean).join(" ")||void 0;return o(t,Object.assign({},e,{class:l}))}export{r}
