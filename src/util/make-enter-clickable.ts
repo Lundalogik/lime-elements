@@ -45,6 +45,7 @@ class EnterClickable {
             return;
         }
 
+        event.preventDefault();
         event.stopImmediatePropagation();
     };
 
@@ -80,6 +81,8 @@ class EnterClickable {
 /**
  * Overrides the default browser behavior for clickable elements.
  * When focused and pressing down Enter, avoids calling onClick repeatedly.
+ * The repeated clicks are also cancelled, so a link does not open its
+ * address on them.
  *
  * **Accessibility Context:**
  * Per WCAG 2.1 guidelines, keyboard users must be able to activate buttons and
