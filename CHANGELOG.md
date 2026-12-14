@@ -1,3 +1,10 @@
+## [40.40.7](https://github.com/Lundalogik/lime-elements/compare/v40.40.6...v40.40.7) (2026-12-14)
+
+### Bug Fixes
+
+
+* **make-enter-clickable:** cancel the repeated clicks of a held Enter ([5e6943f](https://github.com/Lundalogik/lime-elements/commit/5e6943f9361d70ad92dd6b7002173a7f46a32066))
+
 ## [40.40.6](https://github.com/Lundalogik/lime-elements/compare/v40.40.5...v40.40.6) (2026-12-11)
 
 ### Bug Fixes
