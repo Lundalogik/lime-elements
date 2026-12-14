@@ -4,11 +4,18 @@
 
 ## Overview
 
-`type="shrink"`
-Indicates that the content it belongs to can be shown in a smaller view.
-Can be used to indicate that fullscreen mode can be exited, that a main
-view can be made into a side panel, or that a larger side panel can be
-made into a smaller one.
+`type="newTab"`
+Indicates that the content it belongs to will be opened in a new
+browser tab.
+:::note
+When the button has an `href`, this type automatically sets
+`target="_blank"` on the link, so you do not need to do anything more
+to open it in a new tab.
+
+Without an `href`, the button does not open anything by itself. Prefer
+the link for this type, so that the browser and screen readers treat it
+as one.
+:::
 
 ## Dependencies
 
@@ -19,12 +26,12 @@ made into a smaller one.
 ### Graph
 ```mermaid
 graph TD;
-  limel-example-navigation-button-shrink --> limel-navigation-button
+  limel-example-navigation-button-new-tab --> limel-navigation-button
   limel-navigation-button --> limel-tooltip
   limel-tooltip --> limel-portal
   limel-tooltip --> limel-tooltip-content
   limel-tooltip-content --> limel-hotkey
-  style limel-example-navigation-button-shrink fill:#f9f,stroke:#333,stroke-width:4px
+  style limel-example-navigation-button-new-tab fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------
