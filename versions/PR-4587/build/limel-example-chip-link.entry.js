@@ -1,1 +1,0 @@
-import{r as t,h as i}from"./index-kPrYIki-.js";const e=class{constructor(i){t(this,i),this.link={href:"https://github.com",title:"Open Github",target:"_blank"}}render(){return i("limel-chip",{key:"87677c4276136a0b5f60e25a59644b4b6fd1ae59",text:"Github",icon:"github_copyrighted",link:this.link})}};export{e as limel_example_chip_link}
