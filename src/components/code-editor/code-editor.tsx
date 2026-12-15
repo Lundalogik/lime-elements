@@ -20,6 +20,7 @@ import 'codemirror/addon/selection/active-line';
 import 'codemirror/addon/edit/matchbrackets';
 import 'codemirror/addon/edit/matchtags';
 import 'codemirror/addon/lint/lint';
+import type { Linter } from 'codemirror/addon/lint/lint';
 import 'codemirror/addon/lint/json-lint';
 import 'codemirror/addon/fold/foldgutter';
 import 'codemirror/addon/fold/brace-fold';
@@ -332,7 +333,7 @@ export class CodeEditor {
             styleActiveLine: true,
             matchBrackets: true,
             matchTags: { bothTags: true },
-            lint: this.lint,
+            lint: this.lint && { getAnnotations: lintUnlessEmpty },
             foldGutter: this.fold,
             gutters: gutters,
         };
@@ -530,3 +531,23 @@ export class CodeEditor {
         }
     }
 }
+
+interface EditorWithHelpers extends CodeMirror.Editor {
+    getHelper(
+        position: CodeMirror.Position,
+        type: 'lint'
+    ): Linter<unknown> | undefined;
+}
+
+const lintUnlessEmpty: Linter<unknown> = (content, options, editor) => {
+    if (content.trim() === '') {
+        return [];
+    }
+
+    const lint = (editor as EditorWithHelpers).getHelper(
+        CodeMirror.Pos(0, 0),
+        'lint'
+    );
+
+    return lint ? lint(content, options, editor) : [];
+};
