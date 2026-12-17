@@ -57,7 +57,7 @@
     "@commitlint/config-conventional": "^21.2.4",
     "@limetech/eslint-config": "^5.0.6",
     "@microsoft/api-extractor": "^7.61.0",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@popperjs/core": "^2.11.8",
     "@rjsf/core": "^6.11.0",
     "@rjsf/utils": "^6.11.1",
