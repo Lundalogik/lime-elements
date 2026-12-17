@@ -1,0 +1,1 @@
+import{r as o}from"./index-kPrYIki-.js";import{g as t}from"./config-DglwTmAr.js";const i=class{constructor(t){o(this,t)}componentDidLoad(){this.setGlobalConfig()}componentDidUpdate(){this.setGlobalConfig()}setGlobalConfig(){if(this.config)for(const[o,i]of Object.entries(this.config))t[o]=i}render(){return null}};export{i as limel_config}
