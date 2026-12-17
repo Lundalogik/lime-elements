@@ -5,6 +5,11 @@
 
 :host(limel-date-picker) {
     position: relative;
+    display: block;
+}
+
+:host([hidden]) {
+    display: none;
 }
 
 limel-input-field[disabled],
