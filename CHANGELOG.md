@@ -1,3 +1,10 @@
+## [40.18.6](https://github.com/Lundalogik/lime-elements/compare/v40.18.5...v40.18.6) (2026-12-18)
+
+### Bug Fixes
+
+
+* **date-picker:** keep the calendar from covering the field ([d86a184](https://github.com/Lundalogik/lime-elements/commit/d86a184fc520a33f8b86e3049437f5240e35dab8))
+
 ## [40.18.5](https://github.com/Lundalogik/lime-elements/compare/v40.18.4...v40.18.5) (2026-11-17)
 
 ### Bug Fixes
