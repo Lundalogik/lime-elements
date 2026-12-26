@@ -11,10 +11,10 @@
 set -euo pipefail
 
 # Keep this digest in lockstep with the @playwright/test version in package.json.
-# The tag (v1.66.0-jammy) is the human-readable handle; the digest is what we
+# The tag (v1.66.1-jammy) is the human-readable handle; the digest is what we
 # actually pull, for supply-chain integrity. To rebump: docker pull <tag> then
 # `docker inspect --format='{{index .RepoDigests 0}}' <tag>`.
-IMAGE="mcr.microsoft.com/playwright@sha256:41b22a30d6840075a1293dca2774c05b79d3fa3449459b3797c655e1c72f8904"
+IMAGE="mcr.microsoft.com/playwright@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673"
 
 # We run as root inside the container (the image default) so the anonymous
 # node_modules volume and npm's HOME stay writable. The downside is that files
