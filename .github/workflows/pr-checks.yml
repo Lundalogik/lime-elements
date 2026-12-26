@@ -52,8 +52,8 @@ jobs:
     # in lockstep with @playwright/test in package.json (same image as the
     # example-test jobs).
     container:
-      # v1.66.0-jammy
-      image: mcr.microsoft.com/playwright@sha256:41b22a30d6840075a1293dca2774c05b79d3fa3449459b3797c655e1c72f8904
+      # v1.66.1-jammy
+      image: mcr.microsoft.com/playwright@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673
       # Chromium can exhaust Docker's default 64MB /dev/shm and crash; an OOM
       # crash would masquerade as a flaky test. Playwright's Docker guidance
       # recommends host IPC for Chromium in CI.
@@ -110,8 +110,8 @@ jobs:
     # Digest-pinned; keep it in lockstep with @playwright/test in package.json
     # (same image as the accessibility-tests and component-tests jobs).
     container:
-      # v1.66.0-jammy
-      image: mcr.microsoft.com/playwright@sha256:41b22a30d6840075a1293dca2774c05b79d3fa3449459b3797c655e1c72f8904
+      # v1.66.1-jammy
+      image: mcr.microsoft.com/playwright@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673
       # Chromium can exhaust Docker's default 64MB /dev/shm and crash; an OOM
       # crash would masquerade as a flaky test. Playwright's Docker guidance
       # recommends host IPC for Chromium in CI.
@@ -165,8 +165,8 @@ jobs:
     # Digest-pinned for supply-chain integrity; keep it in lockstep with
     # @playwright/test in package.json (same image as the component-tests job).
     container:
-      # v1.66.0-jammy
-      image: mcr.microsoft.com/playwright@sha256:41b22a30d6840075a1293dca2774c05b79d3fa3449459b3797c655e1c72f8904
+      # v1.66.1-jammy
+      image: mcr.microsoft.com/playwright@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673
       # Chromium can exhaust Docker's default 64MB /dev/shm and crash; an OOM
       # crash would masquerade as a flaky test. Playwright's Docker guidance
       # recommends host IPC for Chromium in CI.
@@ -219,8 +219,8 @@ jobs:
     # Digest-pinned for supply-chain integrity; the tag in the comment is the
     # human-readable handle for the same image.
     container:
-      # v1.66.0-jammy
-      image: mcr.microsoft.com/playwright@sha256:41b22a30d6840075a1293dca2774c05b79d3fa3449459b3797c655e1c72f8904
+      # v1.66.1-jammy
+      image: mcr.microsoft.com/playwright@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673
       # Chromium can exhaust Docker's default 64MB /dev/shm and crash; an OOM
       # crash would masquerade as a flaky test. Playwright's Docker guidance
       # recommends host IPC for Chromium in CI.
