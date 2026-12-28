@@ -1209,6 +1209,102 @@ describe.each([
         });
     });
 
+    describe('digits', () => {
+        const getDigitSetting = (element: Element) =>
+            getComputedStyle(element).fontVariantNumeric;
+
+        const getTextWidth = (element: Element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+
+            return range.getBoundingClientRect().width;
+        };
+
+        it('asks the font for digits of equal width in the header, the cells and the aggregates', async () => {
+            const { root } = await renderTable({
+                data,
+                columns,
+                aggregates: [{ field: 'age', value: 191 }],
+            });
+            const totalInTheTable = found(
+                getTable(root).shadowRoot.querySelector<HTMLElement>(
+                    'table > tfoot > tr > td:nth-of-type(2)'
+                ),
+                'aggregate in the table'
+            );
+
+            expect(textOf(totalInTheTable)).toBe('191');
+            expect(getDigitSetting(getHeader(root, 1))).toBe('tabular-nums');
+            expect(getDigitSetting(getCell(root, 0, 1))).toBe('tabular-nums');
+            expect(getDigitSetting(totalInTheTable)).toBe('tabular-nums');
+            expect(getDigitSetting(getAggregateCells(root)[1])).toBe(
+                'tabular-nums'
+            );
+        });
+
+        it('asks for digits of equal width inside a component in a cell too', async () => {
+            const { root } = await renderTable({
+                data,
+                columns: [
+                    columns[0],
+                    {
+                        ...columns[1],
+                        component: {
+                            name: 'limel-chip',
+                            propsFactory: (row: { age: number }) => ({
+                                text: String(row.age),
+                            }),
+                        },
+                    },
+                ],
+            });
+            const chip = getCellComponent(root, 0, 1, 'limel-chip');
+
+            await vi.waitFor(() => {
+                expect(chip.shadowRoot?.querySelector('.text')).not.toBeNull();
+            });
+
+            expect(
+                getDigitSetting(chip.shadowRoot.querySelector('.text'))
+            ).toBe('tabular-nums');
+        });
+
+        it('draws the digits in a cell as wide as the font draws digits of equal width', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data: [
+                    { id: 1, name: 'Cid', age: 1111 },
+                    { id: 2, name: 'Ann', age: 8888 },
+                ],
+                columns,
+            });
+            root.style.fontFamily = 'system-ui';
+            await waitForChanges();
+
+            const getWidthWithEqualDigits = (text: string) => {
+                const probe = document.createElement('span');
+                probe.textContent = text;
+                const cellStyle = getComputedStyle(getCell(root, 0, 1));
+                probe.style.fontFamily = cellStyle.fontFamily;
+                probe.style.fontSize = cellStyle.fontSize;
+                probe.style.fontWeight = cellStyle.fontWeight;
+                probe.style.fontVariantNumeric = 'tabular-nums';
+                document.body.append(probe);
+                const width = getTextWidth(probe);
+                probe.remove();
+
+                return width;
+            };
+
+            expect(getWidthWithEqualDigits('1111')).toBeGreaterThan(0);
+            expect(getTextWidth(getCell(root, 0, 1))).toBe(
+                getWidthWithEqualDigits('1111')
+            );
+            expect(getTextWidth(getCell(root, 1, 1))).toBe(
+                getWidthWithEqualDigits('8888')
+            );
+        });
+    });
+
     describe('data updates', () => {
         it('shows the same rows given in a new array, and emits nothing', async () => {
             const { root, events, waitForChanges, setProps } =
