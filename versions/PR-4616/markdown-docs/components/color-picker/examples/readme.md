@@ -4,15 +4,23 @@
 
 ## Overview
 
-Disallowing manual input
-By default, users can not only pick a color from the palette,
-but also type in any valid color name or color value.
+Custom palette example
+You can easily provide your own array of colors, to be rendered
+as a palette of swatches. To improve accessibility, we recommend that you
+also provide a name for each color, which will be used as tooltip
+and screen reader text.
 
-By setting the `manualInput` to `false` you can easily prevent users from
-typing a custom color value into the input field.
+:::note
+The number of provided colors will determine the number of columns
+in the palette.
 
-Naturally, setting this prop to `false` does not completely disable the color picker.
-It will only allow users to pick from the provided color palette.
+However, if the provided array includes many colors,
+the grid will render at the maximum only 25 columns to avoid
+unusable UI.
+
+If you want to control the number of columns, you can
+use the `paletteColumnCount` prop.
+:::
 
 ## Dependencies
 
@@ -25,9 +33,9 @@ It will only allow users to pick from the provided color palette.
 ### Graph
 ```mermaid
 graph TD;
-  limel-example-color-picker-manual-input --> limel-color-picker
-  limel-example-color-picker-manual-input --> limel-example-controls
-  limel-example-color-picker-manual-input --> limel-checkbox
+  limel-example-color-picker-custom-palette --> limel-color-picker
+  limel-example-color-picker-custom-palette --> limel-example-controls
+  limel-example-color-picker-custom-palette --> limel-checkbox
   limel-color-picker --> limel-tooltip
   limel-color-picker --> limel-popover
   limel-color-picker --> limel-color-picker-palette
@@ -47,7 +55,7 @@ graph TD;
   limel-checkbox --> limel-dynamic-label
   limel-checkbox --> limel-helper-line
   limel-dynamic-label --> limel-icon
-  style limel-example-color-picker-manual-input fill:#f9f,stroke:#333,stroke-width:4px
+  style limel-example-color-picker-custom-palette fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------

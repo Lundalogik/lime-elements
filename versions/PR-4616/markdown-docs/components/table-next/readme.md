@@ -12,6 +12,7 @@ removed, this becomes `limel-table` itself. Use `limel-table`, not this.
 
 To see the examples of `limel-table` drawn with it, run
 `localStorage.setItem('useNewLimelTable', 'true')` and reload the page.
+The examples here show what only this table can do, whatever the switch is.
 
 ## Properties
 
@@ -56,6 +57,7 @@ To see the examples of `limel-table` drawn with it, run
 
 ### Used by
 
+ - [limel-example-table-formatted-totals](examples)
  - [limel-table](../table)
 
 ### Depends on
@@ -95,6 +97,7 @@ graph TD;
   limel-checkbox --> limel-helper-line
   limel-dynamic-label --> limel-icon
   limel-drag-handle --> limel-tooltip
+  limel-example-table-formatted-totals --> limel-table-next
   limel-table --> limel-table-next
   style limel-table-next fill:#f9f,stroke:#333,stroke-width:4px
 ```
