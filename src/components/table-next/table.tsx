@@ -45,6 +45,7 @@ import translate from '../../global/translations';
 const FIRST_PAGE = 1;
 const MIN_COLUMN_WIDTH = 40;
 const DEFAULT_ROOT_FONT_SIZE = 16;
+const HOVER_PAUSE_AFTER_SCROLL = 150;
 
 const ARIA_SORT = {
     ASC: 'ascending',
@@ -366,6 +367,8 @@ export class Table {
         sorting?: boolean;
     } = {};
     private scrollContainer: HTMLElement;
+    private lastScrollTop = 0;
+    private scrollEndTimer?: ReturnType<typeof setTimeout>;
     private totalsElement?: HTMLElement;
     private totalsObserver?: ResizeObserver;
     private observedTotals: Element[] = [];
@@ -435,6 +438,7 @@ export class Table {
     public disconnectedCallback() {
         this.rowReorder?.teardown();
         this.stopPointerTracking?.();
+        this.allowHoverEffects();
         this.totalsObserver?.disconnect();
         this.observedTotals = [];
     }
@@ -1041,6 +1045,32 @@ export class Table {
         this.scrollTotalsWithTable();
     }
 
+    private readonly handleScroll = () => {
+        this.scrollTotalsWithTable();
+        this.pauseHoverEffects();
+    };
+
+    private pauseHoverEffects() {
+        const { scrollTop, dataset } = this.scrollContainer;
+        if (scrollTop !== this.lastScrollTop) {
+            this.lastScrollTop = scrollTop;
+            dataset.scrolling = 'vertically';
+        } else if (!dataset.scrolling) {
+            dataset.scrolling = 'sideways';
+        }
+
+        clearTimeout(this.scrollEndTimer);
+        this.scrollEndTimer = setTimeout(
+            this.allowHoverEffects,
+            HOVER_PAUSE_AFTER_SCROLL
+        );
+    }
+
+    private readonly allowHoverEffects = () => {
+        clearTimeout(this.scrollEndTimer);
+        delete this.scrollContainer?.dataset.scrolling;
+    };
+
     private readonly scrollTotalsWithTable = () => {
         if (this.totalsElement && this.scrollContainer) {
             this.totalsElement.scrollLeft = this.scrollContainer.scrollLeft;
@@ -1599,7 +1629,7 @@ export class Table {
             >
                 <div
                     ref={(element) => (this.scrollContainer = element)}
-                    onScroll={this.scrollTotalsWithTable}
+                    onScroll={this.handleScroll}
                 >
                     <table aria-busy={this.loading ? 'true' : undefined}>
                         <thead>
