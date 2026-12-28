@@ -103,6 +103,9 @@ thead .filler,
     display: none;
 }
 
+$while-not-scrolling: ':where(div:not([data-scrolling]) > table)';
+$while-rows-stay-in-place: ':where(div:not([data-scrolling="vertically"]) > table)';
+
 // ─── Header ──────────────────────────────────────────────────────────
 
 thead th,
@@ -123,12 +126,6 @@ thead td {
 thead th {
     transition: background-color 0.2s ease;
     border-right: functions.pxToRem(1) solid rgb(var(--contrast-200));
-
-    &[aria-sort]:hover {
-        background-color: rgb(
-            var(--table-header-background-color--hover, var(--contrast-400))
-        );
-    }
 
     &[data-dragging] {
         opacity: 0.5;
@@ -166,6 +163,12 @@ thead th {
             padding-left: 0.75rem;
         }
     }
+}
+
+#{$while-not-scrolling} thead th[aria-sort]:hover {
+    background-color: rgb(
+        var(--table-header-background-color--hover, var(--contrast-400))
+    );
 }
 
 :host([movable-columns]:not([movable-columns='false'])) thead th[data-index] {
@@ -214,7 +217,7 @@ thead th > div > button > i {
     border-bottom-color: rgb(var(--table-arrow-color, var(--contrast-800)));
 }
 
-thead th:hover > div > button > i,
+#{$while-not-scrolling} thead th:hover > div > button > i,
 thead th > div > button:focus-visible > i {
     opacity: 1;
 }
@@ -240,11 +243,21 @@ thead th[aria-sort='ascending'] > div > button > i {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    thead th:not([aria-sort$='ending']):hover > div > button > i {
+    #{$while-not-scrolling}
+        thead
+        th:not([aria-sort$='ending']):hover
+        > div
+        > button
+        > i {
         animation: limel-table-hint-at-sorting 2s ease forwards;
     }
 
-    thead th[aria-sort$='ending']:hover > div > button > i {
+    #{$while-not-scrolling}
+        thead
+        th[aria-sort$='ending']:hover
+        > div
+        > button
+        > i {
         animation: limel-table-nudge-sorting-arrow 0.5s ease;
     }
 }
@@ -388,15 +401,6 @@ tbody {
         background-color 0.2s ease,
         box-shadow 0.2s ease;
 
-    &:hover:not(:has(td > :hover)) {
-        --limel-table-row-surface: var(
-            --table-row-background-color--hover,
-            var(--lime-elevated-surface-background-color)
-        );
-        z-index: 1;
-        box-shadow: var(--button-shadow-hovered);
-    }
-
     &:active {
         box-shadow: var(--button-shadow-pressed);
     }
@@ -409,19 +413,30 @@ tbody {
             rgb(var(--limel-table-row-background-color))
         );
         box-shadow: var(--button-shadow-inset-pressed);
-
-        &:hover {
-            --limel-table-row-surface: color-mix(
-                in srgb,
-                var(
-                        --table-row-background-color--active,
-                        var(--mdc-theme-primary)
-                    )
-                    30%,
-                rgb(var(--limel-table-row-background-color))
-            );
-        }
     }
+}
+
+:host(.has-interactive-rows)
+    #{$while-rows-stay-in-place}
+    tbody
+    tr:hover:not(:has(td > :hover)) {
+    --limel-table-row-surface: var(
+        --table-row-background-color--hover,
+        var(--lime-elevated-surface-background-color)
+    );
+    z-index: 1;
+    box-shadow: var(--button-shadow-hovered);
+}
+
+:host(.has-interactive-rows)
+    #{$while-rows-stay-in-place}
+    tbody
+    tr[aria-current]:hover {
+    --limel-table-row-surface: color-mix(
+        in srgb,
+        var(--table-row-background-color--active, var(--mdc-theme-primary)) 30%,
+        rgb(var(--limel-table-row-background-color))
+    );
 }
 
 tbody tr[aria-current] > td:first-child {
@@ -557,7 +572,7 @@ tbody .select limel-checkbox {
     opacity: 0.3;
 }
 
-tbody tr:hover .select limel-checkbox,
+#{$while-rows-stay-in-place} tbody tr:hover .select limel-checkbox,
 :host(.has-selection) tbody .select limel-checkbox {
     opacity: 1;
 }

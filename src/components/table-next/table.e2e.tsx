@@ -1616,6 +1616,238 @@ describe.each([
         });
     });
 
+    describe('hover effects while the table scrolls', () => {
+        const renderScrollingTable = async (props = {}) => {
+            const result = await renderRecordingTable({
+                columns: Array.from({ length: 12 }, (_, index) => ({
+                    field: `field${index}`,
+                    title: `Column number ${index}`,
+                })),
+                data: Array.from({ length: 60 }, (_, index) => ({
+                    id: index + 1,
+                    field0: `Row ${index}`,
+                })),
+                class: 'has-interactive-rows',
+                ...props,
+            });
+            const scroller = getScrollContainer(result.root);
+            const box = scroller.getBoundingClientRect();
+            const middle = {
+                x: box.left + box.width / 2,
+                y: box.top + box.height / 2,
+            };
+
+            return { ...result, scroller: scroller, middle: middle };
+        };
+
+        const showStylesAtOnce = (root: HTMLElement) => {
+            const style = document.createElement('style');
+            style.textContent = '* { transition: none !important; }';
+            getTable(root).shadowRoot.append(style);
+
+            const colors = {
+                '--contrast-100': '100, 100, 100',
+                '--contrast-200': '120, 120, 120',
+                '--contrast-400': '140, 140, 140',
+                '--contrast-500': '160, 160, 160',
+                '--table-row-background-color--active': 'rgb(0, 0, 255)',
+                '--table-row-background-color--hover': 'rgb(255, 0, 0)',
+            };
+            for (const [name, value] of Object.entries(colors)) {
+                root.style.setProperty(name, value);
+            }
+        };
+
+        const getRaisedRows = (root: HTMLElement) =>
+            getRows(root).filter((row) => getComputedStyle(row).zIndex === '1');
+
+        const scrollAndSample = async <T,>(
+            scroller: HTMLElement,
+            step: ScrollToOptions,
+            sample: () => T
+        ) => {
+            const samples: T[] = [];
+            for (let frame = 0; frame < 20; frame++) {
+                scroller.scrollBy(step);
+                await nextFrame();
+                await nextFrame();
+                samples.push(sample());
+            }
+
+            return samples;
+        };
+
+        it('leaves the hover look off the rows that pass under the pointer, and gives it back after the scroll', async () => {
+            const { root, scroller, middle } = await renderScrollingTable();
+            await sendMouse('mouseMoved', middle, 0);
+            await vi.waitFor(() => expect(getRaisedRows(root)).toHaveLength(1));
+            const rowBeforeScroll = getRaisedRows(root)[0];
+
+            const raisedPerFrame = await scrollAndSample(
+                scroller,
+                { top: 15 },
+                () => getRaisedRows(root).length
+            );
+
+            expect(scroller.scrollTop).toBe(300);
+            expect(raisedPerFrame).toEqual(raisedPerFrame.map(() => 0));
+            await vi.waitFor(() => expect(getRaisedRows(root)).toHaveLength(1));
+            expect(getRaisedRows(root)[0]).not.toBe(rowBeforeScroll);
+        });
+
+        it('keeps the hover look of the row that stays under the pointer in a sideways scroll', async () => {
+            const { root, scroller, middle } = await renderScrollingTable();
+            await sendMouse('mouseMoved', middle, 0);
+            await vi.waitFor(() => expect(getRaisedRows(root)).toHaveLength(1));
+            const row = getRaisedRows(root)[0];
+
+            const keptPerFrame = await scrollAndSample(
+                scroller,
+                { left: 10 },
+                () => getRaisedRows(root).includes(row)
+            );
+
+            expect(scroller.scrollLeft).toBe(200);
+            expect(keptPerFrame).toEqual(keptPerFrame.map(() => true));
+        });
+
+        it('leaves the hover look off the headers that pass under the pointer, and gives it back after the scroll', async () => {
+            const { root, scroller, middle } = await renderScrollingTable();
+            const overHeaders = {
+                x: middle.x,
+                y: centerOf(getHeader(root, 0)).y,
+            };
+            const getAnimatedArrows = () =>
+                getHeaders(root).filter(
+                    (header) =>
+                        getComputedStyle(header.querySelector('i'))
+                            .animationName !== 'none'
+                );
+            await sendMouse('mouseMoved', overHeaders, 0);
+            await vi.waitFor(() => expect(getAnimatedArrows()).toHaveLength(1));
+
+            const animatedPerFrame = await scrollAndSample(
+                scroller,
+                { left: 10 },
+                () => getAnimatedArrows().length
+            );
+
+            expect(scroller.scrollLeft).toBe(200);
+            expect(animatedPerFrame).toEqual(animatedPerFrame.map(() => 0));
+            await vi.waitFor(() => expect(getAnimatedArrows()).toHaveLength(1));
+        });
+
+        it('leaves the checkbox and the tint of the active row as they are when they pass under the pointer', async () => {
+            const { root, scroller, middle } = await renderScrollingTable({
+                selectable: true,
+                activeRow: { id: 10 },
+            });
+            showStylesAtOnce(root);
+            const getLook = () =>
+                [
+                    getComputedStyle(getRow(root, 9)).backgroundColor,
+                    ...getRows(root).map(
+                        (_, index) =>
+                            getComputedStyle(getRowCheckbox(root, index))
+                                .opacity
+                    ),
+                ].join(' ');
+            await sendMouse('mouseMoved', { x: 0, y: 0 }, 0);
+            const lookWithoutPointer = getLook();
+            await sendMouse('mouseMoved', middle, 0);
+            await vi.waitFor(() =>
+                expect(getLook()).not.toBe(lookWithoutPointer)
+            );
+
+            const looks = await scrollAndSample(scroller, { top: 15 }, getLook);
+
+            expect(looks).toEqual(looks.map(() => lookWithoutPointer));
+        });
+
+        it('leaves the background and the arrow of the headers that pass under the pointer as they are', async () => {
+            const { root, scroller, middle } = await renderScrollingTable();
+            clickHeader(root, 3);
+            await vi.waitFor(() =>
+                expect(getSortDirection(root, 3)).toBe('descending')
+            );
+            showStylesAtOnce(root);
+            const getLook = () =>
+                getHeaders(root)
+                    .map((header) => {
+                        const arrow = getComputedStyle(
+                            header.querySelector('i')
+                        );
+
+                        return [
+                            getComputedStyle(header).backgroundColor,
+                            arrow.opacity,
+                            arrow.animationName,
+                        ].join(' ');
+                    })
+                    .join(', ');
+            await sendMouse('mouseMoved', middle, 0);
+            const lookWithoutPointer = getLook();
+            await sendMouse(
+                'mouseMoved',
+                { x: middle.x, y: centerOf(getHeader(root, 0)).y },
+                0
+            );
+            await vi.waitFor(() =>
+                expect(getLook()).not.toBe(lookWithoutPointer)
+            );
+
+            const looks = await scrollAndSample(
+                scroller,
+                { left: 10 },
+                getLook
+            );
+
+            expect(looks).toEqual(looks.map(() => lookWithoutPointer));
+        });
+
+        it('still activates the row that is clicked right after a scroll', async () => {
+            const { root, scroller, middle, events } =
+                await renderScrollingTable();
+            await sendMouse('mouseMoved', middle, 0);
+            await scrollAndSample(scroller, { top: 15 }, () => null);
+
+            scroller.scrollBy({ top: 15 });
+            await nextFrame();
+            const raisedWhenPressed = getRaisedRows(root).length;
+            const pressedRow = getTable(root)
+                .shadowRoot.elementFromPoint(middle.x, middle.y)
+                .closest('tr');
+            const pressedId = getRows(root).indexOf(pressedRow) + 1;
+            await sendMouse('mousePressed', middle, 1);
+            await sendMouse('mouseReleased', middle, 0);
+
+            expect(raisedWhenPressed).toBe(0);
+            expect(pressedId).toBeGreaterThan(1);
+            await vi.waitFor(() =>
+                expect(
+                    events.filter((event) => event.startsWith('activate'))
+                ).toEqual([`activate: ${pressedId}`])
+            );
+        });
+
+        it('keeps the focus outline of a row while the table scrolls', async () => {
+            const { root, scroller } = await renderScrollingTable();
+            root.style.setProperty('--lime-primary-color', 'rgb(0, 0, 255)');
+            getRow(root, 0).focus();
+            await userEvent.keyboard('{ArrowDown}');
+            const focusedRow = getRow(root, 1);
+
+            const outlinePerFrame = await scrollAndSample(
+                scroller,
+                { top: 5 },
+                () => getComputedStyle(focusedRow).outlineStyle
+            );
+
+            expect(getTable(root).shadowRoot.activeElement).toBe(focusedRow);
+            expect(outlinePerFrame).toEqual(outlinePerFrame.map(() => 'solid'));
+        });
+    });
+
     describe('sorting given as nothing', () => {
         it('draws the rows as given when it is created with `sorting`, `selection` and `aggregates` as `null`', async () => {
             const { root } = await renderTable({
