@@ -4006,6 +4006,99 @@ describe.each([
             });
         });
 
+        describe('a built-in aggregator in a column with a formatter', () => {
+            const withFormatter = (
+                aggregator: string,
+                formatter: (value: number) => string
+            ) => [
+                columns[0],
+                { ...columns[1], aggregator: aggregator, formatter: formatter },
+            ];
+            const addYears = (value: number) => `${value} years`;
+
+            it('shows the total with the formatter of the column, in the strip and in the row that is read with the columns', async () => {
+                const { root } = await renderTable({
+                    data,
+                    columns: withFormatter('sum', addYears),
+                });
+
+                expect(getAggregates(root)).toEqual(['', '191 years']);
+                expect(getAggregatesReadWithTheirColumns(root)).toEqual([
+                    '',
+                    '191 years',
+                ]);
+            });
+
+            it('formats an average, a minimum and a maximum, and not a count', async () => {
+                const totals: Record<string, string> = {};
+                for (const aggregator of ['avg', 'min', 'max', 'count']) {
+                    const { root } = await renderTable({
+                        data,
+                        columns: withFormatter(aggregator, addYears),
+                    });
+                    totals[aggregator] = getAggregates(root)[1];
+                }
+
+                expect(totals).toEqual({
+                    avg: '38.2 years',
+                    min: '4 years',
+                    max: '120 years',
+                    count: '5',
+                });
+            });
+
+            it('makes the column wide enough for a formatted total that is wider than every value', async () => {
+                const getWidth = (root: HTMLElement) =>
+                    Math.round(
+                        getHeader(root, 1).getBoundingClientRect().width
+                    );
+                const plain = await renderTable({
+                    data,
+                    columns: [columns[0], { ...columns[1], aggregator: 'sum' }],
+                });
+                const widthOfPlainTotal = getWidth(plain.root);
+
+                const { root } = await renderTable({
+                    data,
+                    columns: withFormatter('sum', (value) =>
+                        typeof value === 'number' && value > 190
+                            ? `${value} years, for all of them together`
+                            : String(value)
+                    ),
+                });
+                const total = getAggregateCells(root)[1];
+
+                expect(textOf(total)).toBe(
+                    '191 years, for all of them together'
+                );
+                expect(getWidth(root)).toBeGreaterThan(widthOfPlainTotal);
+                expect(total.scrollWidth).toBeLessThanOrEqual(
+                    total.clientWidth
+                );
+            });
+
+            it('shows the total without formatting, and warns once, when the formatter fails without a row', async () => {
+                const warn = vi
+                    .spyOn(console, 'warn')
+                    .mockImplementation(() => {});
+                const { root } = await renderTable({
+                    data,
+                    columns: withFormatter(
+                        'sum',
+                        ((value: number, row: { name: string }) =>
+                            `${value}, ${row.name.length}`) as (
+                            value: number
+                        ) => string
+                    ),
+                });
+
+                expect(getRows(root)).toHaveLength(5);
+                expect(getAggregates(root)).toEqual(['', '191']);
+                expect(warn).toHaveBeenCalledTimes(1);
+                expect(warn.mock.calls[0][0]).toContain('"age"');
+            });
+        });
+
         it('calls an aggregator function with the column, the values and the rows', async () => {
             const aggregator = vi.fn().mockReturnValue(191);
             const column = { ...columns[1], aggregator: aggregator };

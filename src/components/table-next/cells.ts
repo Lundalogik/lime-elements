@@ -1,4 +1,5 @@
 import { Column, RowData } from '../table/table.types';
+import { formatsTotal } from './aggregation';
 import { hasTextForm, toText } from './values';
 import { warnOnce } from './warn';
 
@@ -271,12 +272,17 @@ export function toAggregateText(column: Column, value: unknown): string {
 }
 
 function getAggregateAdvice(column: Column): string {
-    if (column.aggregator) {
-        return 'Let the `aggregator` of the column return text or a number.';
+    const isFormatted = formatsTotal(column);
+    if (isFormatted && column.aggregator) {
+        return 'Let the `formatter` of the column return text for the total, which it gets without a row.';
     }
 
-    if (column.formatter) {
-        return 'Let the `formatter` of the column return text for the value in `aggregates`.';
+    if (isFormatted) {
+        return 'Let the `formatter` of the column return text for the value in `aggregates`, which it gets without a row, or give text or a number as its `value`.';
+    }
+
+    if (column.aggregator) {
+        return 'Let the `aggregator` of the column return text or a number.';
     }
 
     return 'Give text or a number as its `value` in `aggregates`.';

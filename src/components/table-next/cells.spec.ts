@@ -4,7 +4,7 @@ import {
     createHeaderView,
     toAggregateText,
 } from './cells';
-import { Column } from '../table/table.types';
+import { Column, ColumnAggregatorType } from '../table/table.types';
 
 describe('createCellView', () => {
     let column: Column;
@@ -240,6 +240,34 @@ describe('createCellView', () => {
             toAggregateText(column, { secret: 'value' });
 
             expect(warn.mock.calls[0][0]).toContain('in `aggregates`');
+        });
+
+        it('says that the `formatter` is to return text when it formats the total of a built-in aggregator', () => {
+            column.aggregator = ColumnAggregatorType.Sum;
+            column.formatter = () => ({ secret: 'value' }) as unknown as string;
+
+            expect(toAggregateText(column, { secret: 'value' })).toBe('');
+            expect(warn.mock.calls[0][0]).toContain('`formatter`');
+            expect(warn.mock.calls[0][0]).not.toContain('`aggregator`');
+        });
+
+        it('names both the `formatter` and the value in `aggregates` when the column has a formatter and no `aggregator`', () => {
+            column.formatter = String;
+
+            toAggregateText(column, { secret: 'value' });
+
+            expect(warn.mock.calls[0][0]).toContain('`formatter`');
+            expect(warn.mock.calls[0][0]).toContain('in `aggregates`');
+            expect(warn.mock.calls[0][0]).toContain('`value`');
+        });
+
+        it('says that the `aggregator` is to return text when it is a function, also with a formatter', () => {
+            column.aggregator = () => ({ secret: 'value' });
+            column.formatter = String;
+
+            toAggregateText(column, { secret: 'value' });
+
+            expect(warn.mock.calls[0][0]).toContain('`aggregator`');
         });
 
         it('shows an aggregate as empty, and says once that the `aggregator` is to return text', () => {
