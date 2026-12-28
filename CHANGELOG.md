@@ -1,3 +1,10 @@
+## [40.40.8](https://github.com/Lundalogik/lime-elements/compare/v40.40.7...v40.40.8) (2026-12-28)
+
+### Bug Fixes
+
+
+* **table:** show built-in totals with the formatter of the column ([dc07299](https://github.com/Lundalogik/lime-elements/commit/dc0729959d0a27073863f5f7691bdbee8605a768))
+
 ## [40.40.7](https://github.com/Lundalogik/lime-elements/compare/v40.40.6...v40.40.7) (2026-12-14)
 
 ### Bug Fixes
