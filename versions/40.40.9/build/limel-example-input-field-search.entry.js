@@ -1,0 +1,1 @@
+import{r as e,h as a}from"./index-kPrYIki-.js";const i=class{constructor(a){e(this,a),this.handleChange=e=>{this.value=e.detail}}render(){return a("limel-input-field",{key:"cda5358cf2c9a01ac7f47308eaa0a1aeca183f4b",label:"Search",type:"search",leadingIcon:"search",value:this.value,onChange:this.handleChange})}};export{i as limel_example_input_field_search}

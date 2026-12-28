@@ -1,0 +1,1 @@
+import{r as e,h as a}from"./index-kPrYIki-.js";const t=class{constructor(a){e(this,a)}render(){return a("limel-markdown",{key:"96aaa915aa88135c14b6ac280b9b50f804af0221",value:'This is 20% <meter value="0.2"></meter> and this is 100% <meter value="1" />',whitelist:[{tagName:"meter",attributes:["value"]}]})}};export{t as limel_example_markdown_custom_component}
