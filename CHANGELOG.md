@@ -1,3 +1,10 @@
+## [40.40.10](https://github.com/Lundalogik/lime-elements/compare/v40.40.9...v40.40.10) (2026-12-28)
+
+### Bug Fixes
+
+
+* **table:** line up the digits in the new table ([f1d63cc](https://github.com/Lundalogik/lime-elements/commit/f1d63cc7f04727924353169be1b753b122524e4a))
+
 ## [40.40.9](https://github.com/Lundalogik/lime-elements/compare/v40.40.8...v40.40.9) (2026-12-28)
 
 ### Bug Fixes
