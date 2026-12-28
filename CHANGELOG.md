@@ -1,3 +1,10 @@
+## [40.40.9](https://github.com/Lundalogik/lime-elements/compare/v40.40.8...v40.40.9) (2026-12-28)
+
+### Bug Fixes
+
+
+* **table:** turn hover effects off while the table scrolls ([e77d155](https://github.com/Lundalogik/lime-elements/commit/e77d155cdeb9f831d548b7d127349c38b7688eae))
+
 ## [40.40.8](https://github.com/Lundalogik/lime-elements/compare/v40.40.7...v40.40.8) (2026-12-28)
 
 ### Bug Fixes
