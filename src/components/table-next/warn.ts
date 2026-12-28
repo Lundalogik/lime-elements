@@ -5,9 +5,10 @@ interface Warned<Key> {
 
 /**
  * @param message - what to say, without the name of the component
+ * @param details - what to show after the message, for example an error
  */
-export function warn(message: string) {
-    console.warn(`limel-table: ${message}`);
+export function warn(message: string, ...details: unknown[]) {
+    console.warn(`limel-table: ${message}`, ...details);
 }
 
 /**
@@ -16,12 +17,18 @@ export function warn(message: string) {
  * @param warned - the keys that this warning has been given for
  * @param key - what the warning is about, for example a column object
  * @param message - what to say, without the name of the component
+ * @param details - what to show after the message, for example an error
  */
-export function warnOnce<Key>(warned: Warned<Key>, key: Key, message: string) {
+export function warnOnce<Key>(
+    warned: Warned<Key>,
+    key: Key,
+    message: string,
+    ...details: unknown[]
+) {
     if (warned.has(key)) {
         return;
     }
 
     warned.add(key);
-    warn(message);
+    warn(message, ...details);
 }

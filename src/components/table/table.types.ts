@@ -46,6 +46,13 @@ export interface Column<T extends object = any> {
 
 /**
  * Definition for a formatter function
+ *
+ * With the feature switch `useNewLimelTable` on, the table also uses the
+ * formatter for the total below the column, unless the total is a count or
+ * comes from your own aggregator function. A total belongs to no row, so
+ * `data` is `undefined` then. Without the switch, only totals given in
+ * `aggregates` are formatted.
+ *
  * @param value - The value to be formatted
  * @param data - The data for the current row
  * @returns The formatted value

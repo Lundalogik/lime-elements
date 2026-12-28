@@ -123,7 +123,9 @@ const canChangeInPlace = (value: unknown): boolean =>
  *
  * To see the examples of `limel-table` drawn with it, run
  * `localStorage.setItem('useNewLimelTable', 'true')` and reload the page.
+ * The examples here show what only this table can do, whatever the switch is.
  *
+ * @exampleComponent limel-example-table-formatted-totals
  * @private
  */
 @Component({
@@ -242,6 +244,11 @@ export class Table {
     /**
      * Column aggregates to be displayed in the table. A column that has its
      * own `aggregator` shows that instead of the value given here.
+     *
+     * A value given here, and a sum, average, minimum or maximum that the
+     * table works out, is shown with the `formatter` of its column. The
+     * formatter gets the total alone, without a row. A count, and what an
+     * aggregator function returns, is shown as it is.
      */
     @Prop()
     public aggregates: ColumnAggregate[];
