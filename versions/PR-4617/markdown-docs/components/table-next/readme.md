@@ -12,13 +12,14 @@ removed, this becomes `limel-table` itself. Use `limel-table`, not this.
 
 To see the examples of `limel-table` drawn with it, run
 `localStorage.setItem('useNewLimelTable', 'true')` and reload the page.
+The examples here show what only this table can do, whatever the switch is.
 
 ## Properties
 
 | Property             | Attribute             | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Type                                                                   | Default     |
 | -------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------- |
 | `activeRow`          | --                    | Active row in the table                                                                                                                                                                                                                                                                                                                                                                                                                                          | `{ id?: string \| number; }`                                           | `undefined` |
-| `aggregates`         | --                    | Column aggregates to be displayed in the table. A column that has its own `aggregator` shows that instead of the value given here.                                                                                                                                                                                                                                                                                                                               | `ColumnAggregate[]`                                                    | `undefined` |
+| `aggregates`         | --                    | Column aggregates to be displayed in the table. A column that has its own `aggregator` shows that instead of the value given here.  A value given here, and a sum, average, minimum or maximum that the table works out, is shown with the `formatter` of its column. The formatter gets the total alone, without a row. A count, and what an aggregator function returns, is shown as it is.                                                                    | `ColumnAggregate[]`                                                    | `undefined` |
 | `columns`            | --                    | Columns used to display the data                                                                                                                                                                                                                                                                                                                                                                                                                                 | `Column<any>[]`                                                        | `[]`        |
 | `data`               | --                    | Data to be displayed in the table. Provide a stable `id` on each row to keep scroll position, focus, and selections intact across updates.  To change a row, give a new object for it. A cell can keep showing its old content when its row object is changed in place.                                                                                                                                                                                          | `object[]`                                                             | `[]`        |
 | `emptyMessage`       | `empty-message`       | A message to display when the table has no data                                                                                                                                                                                                                                                                                                                                                                                                                  | `string`                                                               | `undefined` |
@@ -56,6 +57,7 @@ To see the examples of `limel-table` drawn with it, run
 
 ### Used by
 
+ - [limel-example-table-formatted-totals](examples)
  - [limel-table](../table)
 
 ### Depends on
@@ -95,6 +97,7 @@ graph TD;
   limel-checkbox --> limel-helper-line
   limel-dynamic-label --> limel-icon
   limel-drag-handle --> limel-tooltip
+  limel-example-table-formatted-totals --> limel-table-next
   limel-table --> limel-table-next
   style limel-table-next fill:#f9f,stroke:#333,stroke-width:4px
 ```

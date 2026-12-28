@@ -90,6 +90,7 @@ the option is picked with `Enter` or a click.
  - [limel-example-select-with-secondary-text](examples)
  - [limel-example-select-with-separators](examples)
  - [limel-example-side-panel-accessibility](../side-panel/examples)
+ - [limel-example-table-formatted-totals](../table-next/examples)
  - [limel-example-table-pagination](../table/examples)
  - [limel-example-text-editor-composite](../text-editor/examples)
  - [limel-example-text-editor-ui](../text-editor/examples)
@@ -161,6 +162,7 @@ graph TD;
   limel-example-select-with-secondary-text --> limel-select
   limel-example-select-with-separators --> limel-select
   limel-example-side-panel-accessibility --> limel-select
+  limel-example-table-formatted-totals --> limel-select
   limel-example-table-pagination --> limel-select
   limel-example-text-editor-composite --> limel-select
   limel-example-text-editor-ui --> limel-select
