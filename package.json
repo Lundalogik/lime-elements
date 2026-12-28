@@ -81,7 +81,7 @@
     "eslint": "^10.17.0",
     "flatpickr": "^4.6.13",
     "glob": "^15.0.10",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "hast-util-from-dom": "^5.0.1",
     "hast-util-to-mdast": "^10.1.4",
     "html-escaper": "^3.0.3",
