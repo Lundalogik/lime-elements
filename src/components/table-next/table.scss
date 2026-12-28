@@ -33,6 +33,7 @@
         var(--limel-theme-text-primary-on-background-color)
     );
     font-size: functions.pxToRem(14);
+    font-variant-numeric: tabular-nums;
     line-height: 1.4;
 }
 
