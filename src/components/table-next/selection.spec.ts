@@ -76,12 +76,12 @@ describe('selection', () => {
         });
     });
 
-    describe('forgetLastToggledIndex', () => {
+    describe('forgetRanges', () => {
         it('makes the next range selection toggle only the item it is made on', () => {
             data = [{}, {}, {}, {}];
             selection.toggleSelection(0);
 
-            selection.forgetLastToggledIndex();
+            selection.forgetRanges();
             selection.toggleSelectionFromLastIndex(2);
 
             expect(selection.items).toEqual([data[0], data[2]]);
@@ -201,5 +201,48 @@ describe('selection', () => {
 
             expect(selection.items).toEqual([]);
         });
+    });
+
+    describe('moveRange', () => {
+        const rows = [{}, {}, {}, {}];
+
+        beforeEach(() => {
+            data.push(...rows);
+        });
+
+        it('selects the items from the anchor to the new end', () => {
+            selection.moveRange(1, 1, 2);
+
+            expect(selection.items).toEqual([rows[1], rows[2]]);
+        });
+
+        it('lets go of the items that the range leaves behind', () => {
+            selection.moveRange(1, 1, 3);
+            selection.moveRange(1, 3, 0);
+
+            expect(selection.items).toEqual([rows[1], rows[0]]);
+        });
+
+        it('keeps what is selected outside the range', () => {
+            selection.items = [rows[3]];
+
+            selection.moveRange(0, 0, 1);
+
+            expect(selection.items).toEqual([rows[3], rows[0], rows[1]]);
+        });
+    });
+
+    it('continues a range only from where it ended', () => {
+        const data = [0, 1, 2, 3, 4, 5];
+        const selection = new Selection((index) => data[index]);
+
+        selection.extendRange(1, 2);
+        selection.extendRange(2, 3);
+        selection.extendRange(3, 2);
+        expect(selection.items).toEqual([1, 2]);
+
+        selection.items = [];
+        selection.extendRange(2, 3);
+        expect(selection.items).toEqual([2, 3]);
     });
 });

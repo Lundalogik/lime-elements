@@ -335,6 +335,12 @@ thead th > hr {
 
 // ─── Rows ────────────────────────────────────────────────────────────
 
+th:focus-visible,
+td:focus-visible {
+    outline: functions.pxToRem(2) solid var(--limel-table-primary-color);
+    outline-offset: functions.pxToRem(-2);
+}
+
 tbody {
     tr {
         --limel-table-row-surface: rgb(var(--limel-table-row-background-color));

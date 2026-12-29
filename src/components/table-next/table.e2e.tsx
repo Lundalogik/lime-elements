@@ -3998,7 +3998,7 @@ describe.each([
             expect(getRowsInTabOrder(root)).toEqual([2]);
         });
 
-        it('puts another row in the tab order when the focused row is removed', async () => {
+        it('keeps the tab order at the same place when the focused row is removed', async () => {
             const { root, waitForChanges, setProps } = await renderTable({
                 data,
                 columns,
@@ -4008,7 +4008,7 @@ describe.each([
             setProps({ data: data.filter((row) => row.id !== 3) });
             await waitForChanges();
 
-            expect(getRowsInTabOrder(root)).toEqual([0]);
+            expect(getRowsInTabOrder(root)).toEqual([2]);
         });
 
         it('does nothing when another key is pressed on a focused row', async () => {
@@ -4170,18 +4170,6 @@ describe.each([
             expect(events).toEqual(['activate: 5']);
         });
 
-        it('leaves keys alone that are pressed inside a cell', async () => {
-            const { root, events, waitForChanges } = await renderRecordingTable(
-                { data, columns }
-            );
-
-            const event = press(getCell(root, 1), 'Enter');
-            await waitForChanges();
-
-            expect(events).toEqual([]);
-            expect(event.defaultPrevented).toBe(false);
-        });
-
         it('activates a row once while Space is held down', async () => {
             const { root, events, waitForChanges } = await renderRecordingTable(
                 { data, columns }
@@ -4195,6 +4183,981 @@ describe.each([
 
             expect(events).toEqual(['activate: 1']);
             expect(repeated.defaultPrevented).toBe(true);
+        });
+    });
+
+    describe('moving around with the keyboard', () => {
+        const getFocused = (root: HTMLElement): HTMLElement => {
+            let element = document.activeElement as HTMLElement;
+            while (element?.shadowRoot?.activeElement) {
+                element = element.shadowRoot.activeElement as HTMLElement;
+            }
+
+            return element === document.body ? root : element;
+        };
+        const describeFocus = (root: HTMLElement) => {
+            const rows = getRows(root);
+            const focused = getFocused(root);
+            const row = rows.indexOf(focused);
+            if (row !== -1) {
+                return `row ${row}`;
+            }
+
+            let element = focused;
+            while (element && !element.matches('th, td')) {
+                element =
+                    element.parentElement ??
+                    ((element.getRootNode() as ShadowRoot).host as HTMLElement);
+            }
+
+            if (!element) {
+                return 'outside the table';
+            }
+
+            const rowElement = element.parentElement;
+            const place =
+                rowElement.parentElement.localName === 'thead'
+                    ? 'header'
+                    : `row ${rows.indexOf(rowElement)}`;
+            const column =
+                element.dataset.column === 'select'
+                    ? 'select'
+                    : JSON.parse(element.dataset.column)[0];
+            const control = focused === element ? '' : `, ${focused.localName}`;
+
+            return `${place}, ${column}${control}`;
+        };
+        const tabInto = async (root: HTMLElement) => {
+            const before = document.createElement('button');
+            root.before(before);
+            const after = document.createElement('button');
+            root.after(after);
+            before.focus();
+            await userEvent.tab();
+            onTestFinished(() => {
+                before.remove();
+                after.remove();
+            });
+        };
+        const pressKeys = async (
+            waitForChanges: () => Promise<void>,
+            keys: string
+        ) => {
+            await userEvent.keyboard(keys);
+            await waitForChanges();
+        };
+        const linkTag = 'test-cell-with-a-link';
+        const controlsTag = 'test-cell-with-two-controls';
+        const defineShadowElement = (tagName: string, html: string) => {
+            if (customElements.get(tagName)) {
+                return;
+            }
+
+            customElements.define(
+                tagName,
+                class extends HTMLElement {
+                    public constructor() {
+                        super();
+                        this.attachShadow({ mode: 'open' }).innerHTML = html;
+                    }
+                }
+            );
+        };
+        const getColumnsWithControls = (): Column[] => {
+            defineShadowElement(linkTag, '<a href="#link">link</a>');
+            defineShadowElement(
+                controlsTag,
+                '<a href="#first">first</a> <button>second</button>'
+            );
+
+            return [
+                { field: 'name', title: 'Name' },
+                { field: 'age', title: 'Link', component: { name: linkTag } },
+                {
+                    field: 'id',
+                    title: 'Controls',
+                    component: { name: controlsTag },
+                },
+            ];
+        };
+
+        it('tells screen readers that it is a grid, and which rows are selected', async () => {
+            const { root } = await renderTable({
+                data,
+                columns,
+                selectable: true,
+                selection: [data[1]],
+            });
+            const table = getTable(root).shadowRoot.querySelector('table');
+
+            expect(table.getAttribute('role')).toBe('grid');
+            expect(table.getAttribute('aria-multiselectable')).toBe('true');
+            expect(
+                getRows(root).map((row) => row.getAttribute('aria-selected'))
+            ).toEqual(['false', 'true', 'false', 'false', 'false']);
+        });
+
+        it('is one stop in the tab order, with controls in headers and cells', async () => {
+            const { root } = await renderTable({
+                data,
+                columns: getColumnsWithControls(),
+                selectable: true,
+            });
+
+            await tabInto(root);
+            expect(describeFocus(root)).toBe('row 0');
+
+            await userEvent.tab();
+            expect(describeFocus(root)).toBe('outside the table');
+        });
+
+        it('goes from a row into its cells with the arrow keys, and back', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns,
+            });
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 0, name');
+            await pressKeys(waitForChanges, '{ArrowRight}{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 0, age');
+            await pressKeys(waitForChanges, '{ArrowDown}');
+            expect(describeFocus(root)).toBe('row 1, age');
+            await pressKeys(waitForChanges, '{ArrowLeft}{ArrowLeft}');
+            expect(describeFocus(root)).toBe('row 1');
+        });
+
+        it('goes to the header cells from the first row, where a single control gets the focus', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns,
+            });
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowUp}');
+            expect(describeFocus(root)).toBe('header, name, button');
+            await pressKeys(waitForChanges, '{ArrowRight}');
+            expect(describeFocus(root)).toBe('header, age, button');
+            await pressKeys(waitForChanges, '{ArrowDown}');
+            expect(describeFocus(root)).toBe('row 0, age');
+        });
+
+        it('comes back to the same cell with Tab', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns,
+            });
+            await tabInto(root);
+            await pressKeys(
+                waitForChanges,
+                '{ArrowDown}{ArrowRight}{ArrowRight}'
+            );
+
+            await userEvent.tab();
+            await userEvent.tab({ shift: true });
+
+            expect(describeFocus(root)).toBe('row 1, age');
+        });
+
+        it('jumps with Home and End, between rows on a row and between cells in one', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns,
+            });
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{End}');
+            expect(describeFocus(root)).toBe('row 4');
+            await pressKeys(waitForChanges, '{Home}{ArrowRight}{End}');
+            expect(describeFocus(root)).toBe('row 0, age');
+            await pressKeys(waitForChanges, '{Control>}{End}{/Control}');
+            expect(describeFocus(root)).toBe('row 4, age');
+            await pressKeys(waitForChanges, '{Home}');
+            expect(describeFocus(root)).toBe('row 4, name');
+        });
+
+        it('moves one screenful of rows with Page Down, without changing page', async () => {
+            const manyRows = Array.from({ length: 40 }, (_, index) => ({
+                id: index,
+                name: `Name ${index}`,
+            }));
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data: manyRows, columns, pageSize: 30 }
+            );
+            await tabInto(root);
+            events.length = 0;
+
+            await pressKeys(waitForChanges, '{PageDown}');
+            const first = getRows(root).indexOf(getFocused(root));
+            await pressKeys(
+                waitForChanges,
+                '{PageDown}{PageDown}{PageDown}{PageDown}{PageDown}'
+            );
+
+            expect(first).toBeGreaterThan(1);
+            expect(first).toBeLessThan(29);
+            expect(describeFocus(root)).toBe('row 29');
+            expect(events).toEqual([]);
+        });
+
+        it('opens the row with Enter or Space on a cell with only text', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns }
+            );
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight}{Enter}');
+            await pressKeys(waitForChanges, '{ArrowDown} ');
+
+            expect(events).toEqual(['activate: 1', 'activate: 2']);
+        });
+
+        it('gives the focus to the only control of a cell, and keeps moving with the arrow keys', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: getColumnsWithControls(),
+            });
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight}{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 0, age, a');
+            await pressKeys(waitForChanges, '{ArrowDown}');
+            expect(describeFocus(root)).toBe('row 1, age, a');
+
+            await userEvent.tab();
+            expect(describeFocus(root)).toBe('outside the table');
+            await userEvent.tab({ shift: true });
+            expect(describeFocus(root)).toBe('row 1, age, a');
+        });
+
+        it('goes into a cell with several controls with Enter, goes round them with Tab and leaves with Escape', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns: getColumnsWithControls() }
+            );
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}{End}');
+            expect(describeFocus(root)).toBe('row 0, id');
+
+            await pressKeys(waitForChanges, '{Enter}');
+            expect(describeFocus(root)).toBe('row 0, id, a');
+            await userEvent.tab();
+            expect(describeFocus(root)).toBe('row 0, id, button');
+            await userEvent.tab();
+            expect(describeFocus(root)).toBe('row 0, id, a');
+            await userEvent.tab({ shift: true });
+            expect(describeFocus(root)).toBe('row 0, id, button');
+
+            await pressKeys(waitForChanges, '{Escape}');
+            expect(describeFocus(root)).toBe('row 0, id');
+            expect(events).toEqual([]);
+        });
+
+        it('takes controls that a cell draws late out of the tab order', async () => {
+            const tagName = 'test-cell-that-draws-late';
+            if (!customElements.get(tagName)) {
+                customElements.define(
+                    tagName,
+                    class extends HTMLElement {
+                        public connectedCallback() {
+                            setTimeout(() => {
+                                this.innerHTML = '<a href="#late">late</a>';
+                            }, 50);
+                        }
+                    }
+                );
+            }
+
+            const { root } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await vi.waitFor(() => {
+                expect(getRow(root, 4).querySelector('a')).not.toBeNull();
+            });
+            await nextTask();
+            await tabInto(root);
+
+            await userEvent.tab();
+
+            expect(describeFocus(root)).toBe('outside the table');
+        });
+
+        it('focuses the row on a click beside the controls of a component', async () => {
+            const tagName = 'test-cell-with-text-in-a-shadow';
+            defineShadowElement(tagName, '<span>text</span>');
+            const { root } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+
+            await userEvent.click(getRow(root, 1).querySelector(tagName));
+
+            expect(describeFocus(root)).toBe('row 1');
+        });
+
+        it('does not stop on something in a cell that only shows a value, also after a click on it', async () => {
+            const tagName = 'test-cell-with-a-meter';
+            defineShadowElement(
+                tagName,
+                '<div role="meter" tabindex="0">60 %</div>'
+            );
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                {
+                    data,
+                    columns: [{ field: 'name', component: { name: tagName } }],
+                }
+            );
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 0, name');
+            await pressKeys(waitForChanges, '{Enter}');
+            expect(events).toEqual(['activate: 1']);
+
+            await userEvent.click(
+                getRow(root, 1)
+                    .querySelector(tagName)
+                    .shadowRoot.querySelector('div')
+            );
+            await waitForChanges();
+            expect(describeFocus(root)).toBe('row 1');
+        });
+
+        it('ticks the row with Shift+Space from a row, a cell and its checkbox', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns, selectable: true }
+            );
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{Shift>} {/Shift}');
+            await pressKeys(waitForChanges, '{ArrowDown}{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 1, select, input');
+            await pressKeys(waitForChanges, '{Shift>} {/Shift}');
+            await pressKeys(waitForChanges, '{ArrowRight}');
+            await pressKeys(waitForChanges, '{Shift>} {/Shift}');
+
+            expect(events).toEqual(['select: 1', 'select: 1, 2', 'select: 1']);
+        });
+
+        it('ticks the row with Space on its checkbox', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns, selectable: true }
+            );
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight} ');
+
+            expect(events).toEqual(['select: 1']);
+        });
+
+        it('keeps the focus on a checkbox that gets it from outside the arrow keys', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns,
+                selectable: true,
+            });
+
+            getRowCheckbox(root, 1).shadowRoot.querySelector('input').focus();
+            await waitForChanges();
+            expect(describeFocus(root)).toBe('row 1, select, input');
+
+            await pressKeys(waitForChanges, '{ArrowDown}');
+            expect(describeFocus(root)).toBe('row 2, select, input');
+        });
+
+        it('ticks the row once when Shift is released before Space on a checkbox', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns, selectable: true }
+            );
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}');
+
+            await pressKeys(waitForChanges, '{Shift>}{ >}{/Shift}{/ }');
+
+            expect(events).toEqual(['select: 1']);
+        });
+
+        it('moves on from the row after its checkbox is clicked', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns, selectable: true }
+            );
+
+            await userEvent.click(getRowCheckbox(root, 1));
+            await waitForChanges();
+            expect(describeFocus(root)).toBe('row 1');
+            await pressKeys(waitForChanges, '{ArrowDown}');
+
+            expect(describeFocus(root)).toBe('row 2');
+            expect(events).toEqual(['select: 2']);
+        });
+
+        it('leaves Escape to a popup that is open in the cell, then goes back to the cell', async () => {
+            const tagName = 'test-cell-with-a-popup';
+            if (!customElements.get(tagName)) {
+                customElements.define(
+                    tagName,
+                    class extends HTMLElement {
+                        public connectedCallback() {
+                            this.attachShadow({ mode: 'open' }).innerHTML =
+                                '<button aria-haspopup="true" aria-expanded="true">filter</button> <a href="#second">second</a>';
+                            const trigger =
+                                this.shadowRoot.querySelector('button');
+                            document.addEventListener('keydown', (event) => {
+                                if (event.key === 'Escape') {
+                                    trigger.setAttribute(
+                                        'aria-expanded',
+                                        'false'
+                                    );
+                                }
+                            });
+                        }
+                    }
+                );
+            }
+
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}{Enter}');
+
+            await pressKeys(waitForChanges, '{Escape}');
+            expect(describeFocus(root)).toBe('row 0, name, button');
+            await pressKeys(waitForChanges, '{Escape}');
+            expect(describeFocus(root)).toBe('row 0, name');
+        });
+
+        it('reaches and presses the buttons of Lime Elements in a cell', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [
+                    { field: 'name' },
+                    {
+                        field: 'age',
+                        component: {
+                            name: 'limel-icon-button',
+                            props: { icon: 'star', label: 'Star' },
+                        },
+                    },
+                    {
+                        field: 'id',
+                        component: {
+                            name: 'limel-navigation-button',
+                            props: { type: 'close', label: 'Close' },
+                        },
+                    },
+                ],
+            });
+            await tabInto(root);
+            const onClick = vi.fn();
+            getTable(root)
+                .shadowRoot.querySelector('limel-icon-button')
+                .addEventListener('click', onClick);
+
+            await pressKeys(
+                waitForChanges,
+                '{ArrowRight}{ArrowRight}{ArrowRight}'
+            );
+            expect(describeFocus(root)).toBe('row 0, id, button');
+            await pressKeys(waitForChanges, '{ArrowLeft}');
+            expect(describeFocus(root)).toBe('row 0, age, button');
+            await pressKeys(waitForChanges, '{Enter}');
+
+            expect(onClick).toHaveBeenCalledTimes(1);
+        });
+
+        it('keeps the arrow keys in a text field, which Enter goes into', async () => {
+            const tagName = 'test-cell-with-a-field';
+            defineShadowElement(tagName, '<input value="text">');
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 0, name');
+            await pressKeys(waitForChanges, '{Enter}{ArrowDown}{ArrowLeft}');
+            expect(describeFocus(root)).toBe('row 0, name, input');
+            await pressKeys(waitForChanges, '{Escape}');
+            expect(describeFocus(root)).toBe('row 0, name');
+        });
+
+        it('leaves a cell with Escape also when something in it is expanded', async () => {
+            const tagName = 'test-cell-with-an-open-section';
+            defineShadowElement(
+                tagName,
+                '<button aria-expanded="true">section</button> <a href="#more">more</a>'
+            );
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}{Enter}');
+
+            await pressKeys(waitForChanges, '{Escape}');
+            expect(describeFocus(root)).toBe('row 0, name');
+        });
+
+        it('leaves a field inside a host that passes the focus on with Escape', async () => {
+            const tagName = 'test-cell-that-delegates-focus';
+            if (!customElements.get(tagName)) {
+                customElements.define(
+                    tagName,
+                    class extends HTMLElement {
+                        public constructor() {
+                            super();
+                            this.attachShadow({
+                                mode: 'open',
+                                delegatesFocus: true,
+                            }).innerHTML = '<input value="text">';
+                        }
+
+                        public connectedCallback() {
+                            this.setAttribute('tabindex', '0');
+                        }
+                    }
+                );
+            }
+
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}{Enter}');
+            expect(describeFocus(root)).toBe('row 0, name, input');
+
+            await pressKeys(waitForChanges, '{Escape}');
+            expect(describeFocus(root)).toBe('row 0, name');
+        });
+
+        it('treats a cell whose only control is hidden as a cell without one', async () => {
+            const tagName = 'test-cell-with-a-hidden-button';
+            defineShadowElement(
+                tagName,
+                '<button style="visibility: hidden">hidden</button>'
+            );
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight}');
+
+            expect(describeFocus(root)).toBe('row 0, name');
+        });
+
+        it('leaves Escape and Tab to a dialog that a cell component opens', async () => {
+            const tagName = 'test-cell-with-a-dialog';
+            defineShadowElement(
+                tagName,
+                '<button>delete</button><limel-dialog><button slot="button">cancel</button><button slot="button">confirm</button></limel-dialog>'
+            );
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}');
+            const cellContent =
+                getTable(root).shadowRoot.querySelector(tagName);
+            const dialog = cellContent.shadowRoot.querySelector('limel-dialog');
+            const [cancel] = dialog.querySelectorAll('button');
+            const onClose = vi.fn();
+            dialog.addEventListener('close', onClose);
+
+            dialog.open = true;
+            // The dialog takes the focus when it has opened
+            await vi.waitFor(() =>
+                expect(cellContent.shadowRoot.activeElement).toBe(dialog)
+            );
+            cancel.focus();
+            await pressKeys(waitForChanges, '{Tab}');
+            expect(cellContent.shadowRoot.activeElement?.textContent).toBe(
+                'confirm'
+            );
+            await pressKeys(waitForChanges, '{Escape}');
+
+            await vi.waitFor(() => expect(onClose).toHaveBeenCalled());
+        });
+
+        it('keeps Tab inside a dialog that opens in a cell with several controls', async () => {
+            const tagName = 'test-cell-with-buttons-and-a-dialog';
+            defineShadowElement(
+                tagName,
+                '<button>edit</button><button>delete</button><limel-dialog><button slot="button">cancel</button><button slot="button">confirm</button></limel-dialog>'
+            );
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}{Enter}');
+            const cellContent =
+                getTable(root).shadowRoot.querySelector(tagName);
+            const dialog = cellContent.shadowRoot.querySelector('limel-dialog');
+            const [cancel] = dialog.querySelectorAll('button');
+
+            dialog.open = true;
+            await vi.waitFor(() =>
+                expect(cellContent.shadowRoot.activeElement).toBe(dialog)
+            );
+            cancel.focus();
+            await pressKeys(waitForChanges, '{Tab}');
+
+            expect(cellContent.shadowRoot.activeElement?.textContent).toBe(
+                'confirm'
+            );
+        });
+
+        it('keeps Tab inside a dialog that a cell component without a shadow root opens', async () => {
+            const tagName = 'test-cell-with-a-light-dom-dialog';
+            if (!customElements.get(tagName)) {
+                customElements.define(
+                    tagName,
+                    class extends HTMLElement {
+                        public connectedCallback() {
+                            this.innerHTML =
+                                '<div><dialog><button>cancel</button><button>confirm</button></dialog></div>';
+                        }
+                    }
+                );
+            }
+
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+            const dialog = getTable(root).shadowRoot.querySelector('dialog');
+
+            dialog.showModal();
+            await waitForChanges();
+            await pressKeys(waitForChanges, '{Tab}');
+
+            const focused = getTable(root).shadowRoot.activeElement;
+            expect(focused.textContent).toBe('confirm');
+        });
+
+        it('keeps a stop when the component with it redraws while the focus is elsewhere', async () => {
+            const tagName = 'test-cell-with-a-link-that-goes';
+            defineShadowElement(tagName, '<a href="#link">link</a>');
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}{Tab}');
+            const cellContent =
+                getTable(root).shadowRoot.querySelector(tagName);
+
+            cellContent.shadowRoot.innerHTML = 'text';
+            await waitForChanges();
+            await pressKeys(waitForChanges, '{Shift>}{Tab}{/Shift}');
+
+            expect(describeFocus(root)).toBe('row 0, name');
+        });
+
+        it('falls back to the row when the columns are removed', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns,
+            });
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}');
+
+            (root as HTMLLimelTableElement).columns = [];
+            await waitForChanges();
+
+            expect(getRow(root, 0).getAttribute('tabindex')).toBe('0');
+        });
+
+        it('adds no stop when a disabled button in a cell is enabled', async () => {
+            const tagName = 'test-cell-with-a-disabled-button';
+            if (!customElements.get(tagName)) {
+                customElements.define(
+                    tagName,
+                    class extends HTMLElement {
+                        public connectedCallback() {
+                            this.innerHTML = '<button disabled>later</button>';
+                        }
+                    }
+                );
+            }
+
+            const { root } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            const button = getTable(
+                root
+            ).shadowRoot.querySelector<HTMLButtonElement>(`${tagName} button`);
+
+            button.disabled = false;
+
+            expect(button.getAttribute('tabindex')).toBe('-1');
+        });
+
+        it('does not stop on a link chip that cannot be used', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                {
+                    data,
+                    columns: [
+                        {
+                            field: 'name',
+                            component: {
+                                name: 'limel-chip',
+                                props: {
+                                    text: 'Chip',
+                                    readonly: true,
+                                    link: { href: '#chip' },
+                                },
+                            },
+                        },
+                    ],
+                }
+            );
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 0, name');
+            await pressKeys(waitForChanges, '{Enter}');
+
+            expect(events).toContain('activate: 1');
+        });
+
+        it('lets a plain Space tick a checkbox after a release it never saw', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns, selectable: true }
+            );
+            await tabInto(root);
+            // The keyup goes elsewhere when the focus leaves while held down
+            getRow(root, 0).dispatchEvent(
+                new KeyboardEvent('keydown', {
+                    key: ' ',
+                    shiftKey: true,
+                    bubbles: true,
+                    cancelable: true,
+                })
+            );
+            await waitForChanges();
+
+            await pressKeys(waitForChanges, '{ArrowRight} ');
+
+            expect(events).toEqual(['select: 1', 'select: ']);
+        });
+
+        it('keeps a tabindex that is set on a control while it is out of the tab order', async () => {
+            const tagName = 'test-cell-with-two-plain-links';
+            defineShadowElement(
+                tagName,
+                '<a href="#a">first</a> <a href="#b">second</a>'
+            );
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            const host = getTable(root).shadowRoot.querySelector(tagName);
+            host.setAttribute('tabindex', '5');
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight}{Enter}');
+
+            expect(host.getAttribute('tabindex')).toBe('5');
+        });
+
+        it('moves a screen of rows with Page Down and Page Up', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data: Array.from({ length: 30 }, (_, index) => ({
+                    id: index,
+                    name: `Name ${index}`,
+                })),
+                columns: [{ field: 'name' }],
+                style: { height: '200px' },
+            });
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{PageDown}');
+            const row = getRows(root).indexOf(
+                document.activeElement.shadowRoot.activeElement as HTMLElement
+            );
+            expect(describeFocus(root)).not.toBe('row 0');
+            expect(describeFocus(root)).not.toBe('row 29');
+            await pressKeys(waitForChanges, '{PageUp}');
+
+            expect(describeFocus(root)).toBe('row 0');
+            expect(row).not.toBe(0);
+        });
+
+        it('leaves the drag handle of movable rows out of the arrow keys', async () => {
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns,
+                movableRows: true,
+            });
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 0, name');
+            await pressKeys(waitForChanges, '{ArrowLeft}');
+            expect(describeFocus(root)).toBe('row 0');
+        });
+
+        it('notices the focus also when a cell component stops the event', async () => {
+            const tagName = 'test-cell-that-stops-focusin';
+            if (!customElements.get(tagName)) {
+                customElements.define(
+                    tagName,
+                    class extends HTMLElement {
+                        public constructor() {
+                            super();
+                            this.attachShadow({ mode: 'open' }).innerHTML =
+                                '<a href="#link">link</a>';
+                            this.addEventListener('focusin', (event) =>
+                                event.stopPropagation()
+                            );
+                        }
+                    }
+                );
+            }
+
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [{ field: 'name', component: { name: tagName } }],
+            });
+            await tabInto(root);
+            const second =
+                getTable(root).shadowRoot.querySelectorAll(tagName)[1];
+
+            second.shadowRoot.querySelector('a').focus();
+            await waitForChanges();
+
+            // The stop has left the first row
+            expect(getRow(root, 0).getAttribute('tabindex')).toBe('-1');
+        });
+
+        it('starts a new range after a row is ticked with a click', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns, selectable: true }
+            );
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{Shift>}{ArrowDown}{/Shift}');
+            const rows = getRows(root);
+            rows[0].querySelector<HTMLElement>('td.select').click();
+            await waitForChanges();
+            rows[1].focus();
+
+            await pressKeys(waitForChanges, '{Shift>}{ArrowDown}{/Shift}');
+
+            // Going on with the old range would tick the first row again
+            expect(events.at(-1)).toBe('select: 2, 3');
+        });
+
+        it('opens the row with Enter also when Control or Command is held', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns }
+            );
+            await tabInto(root);
+
+            await pressKeys(waitForChanges, '{Control>}{Enter}{/Control}');
+
+            expect(events).toContain('activate: 1');
+        });
+
+        it('starts a new range after the selection is changed from outside', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns, selectable: true }
+            );
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{Shift>}{ArrowDown}{/Shift}');
+            (root as HTMLLimelTableElement).selection = [];
+            await waitForChanges();
+
+            await pressKeys(waitForChanges, '{Shift>}{ArrowDown}{/Shift}');
+
+            expect(events.at(-1)).toBe('select: 2, 3');
+        });
+
+        it('ticks a range with Shift and the arrow keys, which shrinks when turning back', async () => {
+            const { root, events, waitForChanges } = await renderRecordingTable(
+                { data, columns, selectable: true }
+            );
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowDown}');
+
+            await pressKeys(
+                waitForChanges,
+                '{Shift>}{ArrowDown}{ArrowDown}{ArrowUp}{ArrowUp}{ArrowUp}{/Shift}'
+            );
+
+            expect(events).toEqual([
+                'select: 2, 3',
+                'select: 2, 3, 4',
+                'select: 2, 3',
+                'select: 2',
+                'select: 1, 2',
+            ]);
+        });
+
+        it('keeps the focus on the same cell when the rows come in another order', async () => {
+            const { root, waitForChanges, setProps } = await renderTable({
+                data,
+                columns,
+            });
+            await tabInto(root);
+            await pressKeys(waitForChanges, '{ArrowRight}{ArrowRight}');
+
+            setProps({ data: [...data].reverse() });
+            await waitForChanges();
+
+            expect(describeFocus(root)).toBe('row 4, age');
+        });
+
+        it('keeps the focus at the same place when its row is removed', async () => {
+            const { root, waitForChanges, setProps } = await renderTable({
+                data,
+                columns,
+            });
+            await tabInto(root);
+            await pressKeys(
+                waitForChanges,
+                '{ArrowDown}{ArrowDown}{ArrowRight}'
+            );
+
+            setProps({ data: data.filter((row) => row.id !== 3) });
+            await waitForChanges();
+
+            expect(describeFocus(root)).toBe('row 2, name');
+        });
+
+        it('has the header in the tab order when there are no rows', async () => {
+            const { root } = await renderTable({ data: [], columns });
+
+            await tabInto(root);
+
+            expect(describeFocus(root)).toBe('header, name, button');
+        });
+
+        it('leaves arrow keys with Alt, Control or Command to the browser', async () => {
+            const { root } = await renderTable({ data, columns });
+            getRow(root, 0).focus();
+
+            for (const modifier of ['altKey', 'ctrlKey', 'metaKey']) {
+                const event = new KeyboardEvent('keydown', {
+                    key: 'ArrowDown',
+                    bubbles: true,
+                    cancelable: true,
+                    [modifier]: true,
+                });
+                getRow(root, 0).dispatchEvent(event);
+
+                expect(event.defaultPrevented).toBe(false);
+            }
         });
     });
 
@@ -4754,7 +5717,7 @@ describe.each([
             );
         });
 
-        it('gives a screen reader each aggregate once, as a cell in the last row of the table', async () => {
+        it('gives a screen reader each aggregate once, as a cell in the last row of the grid', async () => {
             await renderTable({
                 data,
                 columns,
@@ -4778,7 +5741,7 @@ describe.each([
                 (node.childIds ?? [])
                     .map((id: string) => byId.get(id))
                     .filter((child: any) => child?.role?.value === role);
-            const table = nodes.find((node) => node.role?.value === 'table');
+            const table = nodes.find((node) => node.role?.value === 'grid');
             const lastRow = childrenOf(table, 'rowgroup')
                 .flatMap((group: any) => childrenOf(group, 'row'))
                 .at(-1);
@@ -4790,7 +5753,9 @@ describe.each([
             );
 
             expect(
-                childrenOf(lastRow, 'cell').map((cell: any) => cell.name?.value)
+                childrenOf(lastRow, 'gridcell').map(
+                    (cell: any) => cell.name?.value
+                )
             ).toEqual(['', '191', '']);
             expect(readAs191).toHaveLength(1);
         });
