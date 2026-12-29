@@ -1,4 +1,4 @@
-import { Component, Element, h, Host, Prop } from '@stencil/core';
+import { Component, Element, forceUpdate, h, Host, Prop } from '@stencil/core';
 import {
     makeEnterClickable,
     removeEnterClickable,
@@ -60,7 +60,16 @@ export class IconButton {
     @Element()
     private host: HTMLLimelIconButtonElement;
 
+    // `tabindex` is not a prop, so a change of it does not render the
+    // component.
+    private readonly tabIndexObserver = new MutationObserver(() =>
+        forceUpdate(this.host)
+    );
+
     public connectedCallback() {
+        this.tabIndexObserver.observe(this.host, {
+            attributeFilter: ['tabindex'],
+        });
         this.initialize();
     }
 
@@ -70,6 +79,7 @@ export class IconButton {
 
     public disconnectedCallback() {
         removeEnterClickable(this.host);
+        this.tabIndexObserver.disconnect();
     }
 
     public componentDidLoad() {
