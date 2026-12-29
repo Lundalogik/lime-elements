@@ -17,3 +17,21 @@ describe('limel-icon-button', () => {
         });
     });
 });
+
+test('limel-icon-button: follows a change of the tabindex of the host', async () => {
+    const { root, waitForChanges } = await render(
+        <limel-icon-button icon="star" label="Star" />
+    );
+    await waitForChanges();
+    const getButton = () => root.shadowRoot.querySelector('button');
+
+    root.setAttribute('tabindex', '-1');
+    await vi.waitFor(() => {
+        expect(getButton().getAttribute('tabindex')).toBe('-1');
+    });
+
+    root.removeAttribute('tabindex');
+    await vi.waitFor(() => {
+        expect(getButton().hasAttribute('tabindex')).toBe(false);
+    });
+});
