@@ -1,12 +1,31 @@
 const CONTROLS = ['button', 'input:not([type="hidden"])', 'select', 'textarea'];
 
-const FOCUSABLE = [
+const OTHER_CONTROLS = [
     'a[href]',
-    ...CONTROLS.map((selector) => `${selector}:not([disabled])`),
     'summary',
     '[contenteditable]:not([contenteditable="false"])',
-    '[tabindex]',
-]
+];
+
+const FOCUSABLE_BY_DEFAULT = [
+    ...CONTROLS.map((selector) => `${selector}:not([disabled])`),
+    ...OTHER_CONTROLS,
+];
+
+/**
+ * Matches the elements that the browser can focus without a `tabindex`,
+ * including those that `getFocusTarget` passes by, and also disabled ones,
+ * which may be enabled later
+ */
+export const NATIVE_CONTROLS = [
+    ...CONTROLS,
+    ...OTHER_CONTROLS,
+    'area[href]',
+    'iframe',
+    'audio[controls]',
+    'video[controls]',
+].join(', ');
+
+const FOCUSABLE = [...FOCUSABLE_BY_DEFAULT, '[tabindex]']
     .map((selector) => `${selector}:not([tabindex="-1"])`)
     .join(', ');
 
@@ -122,6 +141,36 @@ function isSlotInShadowRoot(element: Element): element is HTMLSlotElement {
         typeof (element as HTMLSlotElement).assignedElements === 'function' &&
         'host' in element.getRootNode()
     );
+}
+
+/**
+ * Whether a user can move to the element
+ *
+ * @param element - The element to check
+ * @param tabIndex - The `tabindex` to judge the element by, for a caller that
+ * has changed the attribute of the element itself
+ */
+export function isControl(
+    element: Element,
+    tabIndex = element.getAttribute('tabindex')
+): boolean {
+    if (tabIndex === '-1' || element.matches(':disabled')) {
+        return false;
+    }
+
+    return tabIndex !== null || element.matches(NATIVE_CONTROLS);
+}
+
+/**
+ * The elements to search for what is shown inside `element`: its shadow root,
+ * the elements slotted into it, or its children
+ *
+ * @param element - The element to search inside
+ */
+export function getRenderedChildren(element: Element): Element[] {
+    const children = element.shadowRoot?.children ?? childrenOf(element);
+
+    return [...children].filter((child) => child.localName !== 'limel-tooltip');
 }
 
 function* findAmong(elements: Iterable<Element>, search: Search): Walk {
