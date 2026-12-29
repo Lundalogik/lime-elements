@@ -20,6 +20,7 @@ import {
 } from '../table/table.types';
 import { Layout } from '../table/layout';
 import { Selection } from './selection';
+import { Grid } from './grid';
 import {
     CellView,
     ComponentView,
@@ -127,6 +128,7 @@ const canChangeInPlace = (value: unknown): boolean =>
  * The examples here show what only this table can do, whatever the switch is.
  *
  * @exampleComponent limel-example-table-formatted-totals
+ * @exampleComponent limel-example-table-keyboard
  * @private
  */
 @Component({
@@ -353,13 +355,13 @@ export class Table {
     private widthsHeldWhileLoading: Record<string, number> = {};
     private hasNewRowsToRender = false;
 
-    private focusedRowId: unknown;
+    private grid?: Grid;
     private rowSelection: Selection;
     private currentLoad: TableParams;
     private renderedColumns: Column[] = [];
     private renderedRows: RowData[] = [];
     private stopPointerTracking?: () => void;
-    private rowHadFocus = false;
+    private hadFocus = false;
     private rowIdsWhenPressed: unknown[] = [];
     private changedProps: {
         mode?: boolean;
@@ -372,7 +374,6 @@ export class Table {
     private totalsElement?: HTMLElement;
     private totalsObserver?: ResizeObserver;
     private observedTotals: Element[] = [];
-    private rowInTabOrder: RowData;
     private sortedRows: {
         data: RowData[];
         sorting: ColumnSorter[];
@@ -402,15 +403,15 @@ export class Table {
     public componentWillRender() {
         this.followChangedProps();
         this.leavePageThatNoLongerExists();
-        this.rowHadFocus = this.isOwnRowElement(this.getFocusedElement());
+        this.hadFocus = !!this.grid?.hasFocus();
     }
 
     public componentDidRender() {
         this.renderedColumns = this.orderedColumns;
         this.followRenderedRows();
         this.hasNewRowsToRender = false;
-        this.putOneRowInTabOrder();
-        this.giveFocusBackToRow();
+        this.keepOneStopInTabOrder();
+        this.giveFocusBack();
         this.setUpRowReorder();
         this.keepTotalsBelowTheirColumns();
     }
@@ -424,7 +425,7 @@ export class Table {
                     getRowId(row) === getRowId(this.renderedRows[index])
             );
         if (!isSameOrder) {
-            this.rowSelection?.forgetLastToggledIndex();
+            this.forgetRange();
         }
 
         this.renderedRows = rows;
@@ -433,9 +434,11 @@ export class Table {
     public connectedCallback() {
         this.setUpRowReorder();
         this.keepTotalsBelowTheirColumns();
+        this.grid?.observe();
     }
 
     public disconnectedCallback() {
+        this.grid?.disconnect();
         this.rowReorder?.teardown();
         this.stopPointerTracking?.();
         this.allowHoverEffects();
@@ -576,7 +579,7 @@ export class Table {
             return;
         }
 
-        this.rowSelection?.forgetLastToggledIndex();
+        this.forgetRange();
 
         const knownIds = new Set(oldIds);
         const hasSameRows =
@@ -920,7 +923,7 @@ export class Table {
 
     private setSorting(sorting: ColumnSorter[]) {
         this.currentSorting = sorting;
-        this.rowSelection?.forgetLastToggledIndex();
+        this.forgetRange();
     }
 
     private applySorting(sorting: ColumnSorter[]) {
@@ -1134,18 +1137,35 @@ export class Table {
         event.stopPropagation();
         event.preventDefault();
 
+        this.changeSelection((selection) => {
+            if (event.shiftKey) {
+                selection.toggleSelectionFromLastIndex(index);
+            } else {
+                selection.toggleSelection(index);
+            }
+        });
+    }
+
+    private changeSelection(change: (selection: Selection) => void) {
         if (!this.rowSelection) {
             return;
         }
 
-        if (event.shiftKey) {
-            this.rowSelection.toggleSelectionFromLastIndex(index);
-        } else {
-            this.rowSelection.toggleSelection(index);
-        }
-
+        change(this.rowSelection);
         forceUpdate(this);
         this.select.emit(this.getSelectedRows());
+    }
+
+    private readonly handleGridKeyDown = (event: KeyboardEvent) => {
+        this.grid?.handleKeyDown(event);
+    };
+
+    private readonly handleGridKeyUp = (event: KeyboardEvent) => {
+        this.grid?.handleKeyUp(event);
+    };
+
+    private forgetRange() {
+        this.rowSelection?.forgetRanges();
     }
 
     private readonly handleSelectAll = (event: CustomEvent<boolean>) => {
@@ -1208,112 +1228,44 @@ export class Table {
         this.activate.emit(this.activeRow);
     }
 
-    private getFocusedElement(): HTMLElement | null {
-        const root = this.scrollContainer?.getRootNode() as
-            ShadowRoot | undefined;
+    private keepOneStopInTabOrder() {
+        const table = this.scrollContainer?.querySelector('table');
+        if (!table) {
+            return;
+        }
 
-        return (root?.activeElement as HTMLElement) ?? null;
+        if (this.grid?.table !== table) {
+            this.grid?.disconnect();
+            this.grid = new Grid(table, {
+                getRowId: (index) => getRowId(this.renderedRows[index]),
+                isActiveRow: (index) =>
+                    this.isActiveRow(this.renderedRows[index]),
+                activateRow: (index) =>
+                    this.toggleActiveRow(this.renderedRows[index]),
+                toggleRow: (index) =>
+                    this.changeSelection((selection) =>
+                        selection.toggleSelection(index)
+                    ),
+                extendRange: (from, to) =>
+                    this.changeSelection((selection) =>
+                        selection.extendRange(from, to)
+                    ),
+                endRange: () => this.rowSelection?.endRange(),
+                getViewportHeight: () => table.parentElement.clientHeight,
+            });
+        }
+
+        this.grid.sync();
     }
 
-    private giveFocusBackToRow() {
+    private giveFocusBack() {
         const hasLostFocus =
-            this.rowHadFocus &&
-            !this.getFocusedElement() &&
+            this.hadFocus &&
+            !this.grid.hasFocus() &&
             document.activeElement === document.body;
-        if (!hasLostFocus) {
-            return;
+        if (hasLostFocus) {
+            this.grid.restoreFocus();
         }
-
-        const elements = this.scrollContainer.querySelectorAll<HTMLElement>(
-            ':scope > table > tbody > tr'
-        );
-        for (const element of elements) {
-            const row = this.getRowOfElement(element);
-            if (row && getRowId(row) === this.focusedRowId) {
-                element.focus({ preventScroll: true });
-
-                return;
-            }
-        }
-    }
-
-    private isOwnRowElement(element: HTMLElement | null): boolean {
-        return (
-            !!element?.dataset.index &&
-            !!this.bodyElement &&
-            element.parentElement === this.bodyElement
-        );
-    }
-
-    private getRowOfElement(element: HTMLElement | null): RowData | undefined {
-        if (!this.isOwnRowElement(element)) {
-            return;
-        }
-
-        return this.renderedRows[Number(element.dataset.index)];
-    }
-
-    private readonly handleBodyFocusIn = (event: FocusEvent) => {
-        const element = event.target as HTMLElement;
-        const row = this.getRowOfElement(element);
-        if (!row) {
-            return;
-        }
-
-        this.focusedRowId = getRowId(row);
-        this.rowInTabOrder = row;
-        this.putOneRowInTabOrder();
-    };
-
-    private putOneRowInTabOrder() {
-        const elements =
-            this.scrollContainer?.querySelectorAll<HTMLElement>(
-                ':scope > table > tbody > tr'
-            ) ?? [];
-        for (const element of elements) {
-            const isInTabOrder =
-                this.getRowOfElement(element) === this.rowInTabOrder;
-            const tabIndex = isInTabOrder ? '0' : '-1';
-            if (element.getAttribute('tabindex') !== tabIndex) {
-                element.setAttribute('tabindex', tabIndex);
-            }
-        }
-    }
-
-    private readonly handleBodyKeyDown = (event: KeyboardEvent) => {
-        const element = event.target as HTMLElement;
-        const row = this.getRowOfElement(element);
-        if (!row) {
-            return;
-        }
-
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-            event.preventDefault();
-            const sibling =
-                event.key === 'ArrowDown'
-                    ? element.nextElementSibling
-                    : element.previousElementSibling;
-            (sibling as HTMLElement)?.focus();
-
-            return;
-        }
-
-        if (!(event.key === 'Enter' || event.key === ' ')) {
-            return;
-        }
-
-        event.preventDefault();
-        if (!event.repeat) {
-            this.toggleActiveRow(row);
-        }
-    };
-
-    private getRowInTabOrder(rows: RowData[]): RowData {
-        return (
-            rows.find((row) => getRowId(row) === this.focusedRowId) ??
-            rows.find((row) => this.isActiveRow(row)) ??
-            rows[0]
-        );
     }
 
     private readonly handleBodyMouseDown = (event: MouseEvent) => {
@@ -1608,7 +1560,6 @@ export class Table {
     public render() {
         const columns = this.orderedColumns;
         const { rows, offset } = this.getRowsOnPage();
-        this.rowInTabOrder = this.getRowInTabOrder(rows);
         const data = this.getData();
         const widthStyles = this.getWidthStyles(columns);
         const showEmptyMessage =
@@ -1631,7 +1582,17 @@ export class Table {
                     ref={(element) => (this.scrollContainer = element)}
                     onScroll={this.handleScroll}
                 >
-                    <table aria-busy={this.loading ? 'true' : undefined}>
+                    <table
+                        role="grid"
+                        aria-busy={this.loading ? 'true' : undefined}
+                        aria-multiselectable={
+                            this.rowSelection ? 'true' : undefined
+                        }
+                        onFocusinCapture={(event) =>
+                            this.grid?.handleFocusIn(event)
+                        }
+                        onFocusout={(event) => this.grid?.handleFocusOut(event)}
+                    >
                         <thead>
                             <tr>
                                 {this.renderUtilityHeaders()}
@@ -1643,14 +1604,14 @@ export class Table {
                                     )
                                 )}
                                 {this.hasFillerColumn() && (
-                                    <td class="filler" />
+                                    <td class="filler" role="none" />
                                 )}
                             </tr>
                         </thead>
                         <tbody
                             onClick={this.handleBodyClick}
-                            onKeyDown={this.handleBodyKeyDown}
-                            onFocusin={this.handleBodyFocusIn}
+                            onKeyDown={this.handleGridKeyDown}
+                            onKeyUp={this.handleGridKeyUp}
                             onMouseDown={
                                 this.rowSelection
                                     ? this.handleBodyMouseDown
@@ -1710,7 +1671,7 @@ export class Table {
         return [
             this.movableRows && <td class="drag" />,
             this.rowSelection && (
-                <th class="select">
+                <th class="select" data-column="select">
                     {!this.loading && (
                         <limel-checkbox
                             class="hide-label"
@@ -1740,6 +1701,7 @@ export class Table {
         return (
             <th
                 key={getColumnKey(column)}
+                data-column={getColumnKey(column)}
                 scope="col"
                 data-index={index}
                 aria-sort={sortable ? ariaSort : undefined}
@@ -1804,6 +1766,9 @@ export class Table {
                 data-index={index}
                 data-reorder-id={this.movableRows ? String(index) : undefined}
                 aria-current={this.isActiveRow(row) ? 'true' : undefined}
+                aria-selected={
+                    this.rowSelection ? String(this.isSelected(row)) : undefined
+                }
             >
                 {this.movableRows && (
                     <td class="drag" data-drag-handle>
@@ -1814,7 +1779,7 @@ export class Table {
                     </td>
                 )}
                 {this.rowSelection && (
-                    <td class="select">
+                    <td class="select" data-column="select">
                         <limel-checkbox
                             class="hide-label"
                             checked={this.isSelected(row)}
@@ -1825,7 +1790,7 @@ export class Table {
                 {columns.map((column) =>
                     this.renderCell(column, row, widthStyles.get(column))
                 )}
-                {this.hasFillerColumn() && <td class="filler" />}
+                {this.hasFillerColumn() && <td class="filler" role="none" />}
             </tr>
         );
     }
@@ -1839,7 +1804,11 @@ export class Table {
         const style = { ...widthStyle, textAlign: column.horizontalAlign };
 
         return (
-            <td key={getColumnKey(column)} style={style}>
+            <td
+                key={getColumnKey(column)}
+                data-column={getColumnKey(column)}
+                style={style}
+            >
                 {view.component
                     ? h(view.component.name, {
                           ...view.component.ownProps,

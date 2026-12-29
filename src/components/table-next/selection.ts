@@ -7,6 +7,7 @@
 export class Selection {
     private selectedItems: Set<any>;
     private lastToggledIndex: number;
+    private range?: { anchor: number; end: number };
 
     /**
      * Creates an instance of the Selection class.
@@ -39,7 +40,7 @@ export class Selection {
      */
     set items(items: any[]) {
         this.selectedItems = new Set(items);
-        this.lastToggledIndex = -1;
+        this.forgetRanges();
     }
 
     /**
@@ -81,12 +82,48 @@ export class Selection {
     }
 
     /**
-     * Forgets the last toggled index, so that the next range selection
-     * behaves like `toggleSelection`. Use it when the items have got new
+     * Moves the end of a range of selected items. The items from the anchor
+     * to the old end are removed from the selection, and the items from the
+     * anchor to the new end are added.
+     *
+     * @param anchor - The index where the range starts
+     * @param oldEnd - The index where the range ended before
+     * @param newEnd - The index where the range ends now
+     */
+    public moveRange(anchor: number, oldEnd: number, newEnd: number) {
+        this.setRange(anchor, oldEnd, false);
+        this.setRange(anchor, newEnd, true);
+    }
+
+    /**
+     * Selects a range that grows or shrinks one end at a time, as with Shift
+     * and the arrow keys. A call that starts where the last one ended
+     * continues that range.
+     *
+     * @param from - The index where the end of the range is now
+     * @param to - The index to move the end of the range to
+     */
+    public extendRange(from: number, to: number) {
+        const anchor = this.range?.end === from ? this.range.anchor : from;
+        this.moveRange(anchor, from, to);
+        this.range = { anchor: anchor, end: to };
+    }
+
+    /**
+     * Ends the range of `extendRange`, so that the next one starts anew
+     */
+    public endRange() {
+        this.range = undefined;
+    }
+
+    /**
+     * Forgets where the last range started, both for
+     * `toggleSelectionFromLastIndex` and for `extendRange`. Use it when the items have got new
      * indexes.
      */
-    public forgetLastToggledIndex() {
+    public forgetRanges() {
         this.lastToggledIndex = -1;
+        this.endRange();
     }
 
     /**
@@ -94,12 +131,16 @@ export class Selection {
      */
     public clear() {
         this.selectedItems = new Set();
-        this.lastToggledIndex = -1;
+        this.forgetRanges();
     }
 
     private readonly toggleRange = (fromIndex: number, toIndex: number) => {
+        this.endRange();
         const select = !this.selectedItems.has(this.getDataByIndex(toIndex));
+        this.setRange(fromIndex, toIndex, select);
+    };
 
+    private setRange(fromIndex: number, toIndex: number, select: boolean) {
         const lowerBound = Math.min(fromIndex, toIndex);
         const upperBound = Math.max(fromIndex, toIndex);
         for (let index = lowerBound; index <= upperBound; index++) {
@@ -123,5 +164,5 @@ export class Selection {
         }
 
         this.lastToggledIndex = toIndex;
-    };
+    }
 }
