@@ -1,1 +1,0 @@
-import{r as e,h as i}from"./index-kPrYIki-.js";const r=class{constructor(i){e(this,i),this.value="10000",this.handleChange=e=>{this.value=e.detail+""}}render(){return i("limel-input-field",{key:"6b9bc66c233889e34275608590fb0361d36949a5",label:"Price per unit",prefix:"$",value:this.value,type:"number",onChange:this.handleChange})}};export{r as limel_example_input_field_prefix}
