@@ -1,0 +1,1 @@
+import{r as e,h as t}from"./index-kPrYIki-.js";const r=class{constructor(t){e(this,t),this.items=[{text:"root"},{text:"src"},{text:"components"},{text:"my-component"}]}render(){return t("limel-breadcrumbs",{key:"1865f88dbaa0f9c52e6e48f374ddcdef44c6133d",items:this.items,divider:"/"})}};export{r as limel_example_breadcrumbs_divider}

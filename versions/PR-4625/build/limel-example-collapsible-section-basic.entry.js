@@ -1,0 +1,1 @@
+import{r as e,h as a}from"./index-kPrYIki-.js";const c=class{constructor(a){e(this,a)}render(){return a("limel-collapsible-section",{key:"b43f6dafae608a3abedd9bf5242bb5e2d2a3d003",header:"Header"},a("p",{key:"2eba75c208ef931f988c83117114cdffe6e6cb1d"},"Body"))}};export{c as limel_example_collapsible_section_basic}

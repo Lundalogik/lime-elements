@@ -1,0 +1,1 @@
+import{r as e,h as a}from"./index-kPrYIki-.js";const t=class{constructor(a){e(this,a)}render(){return[a("a",{key:"b26c7188fdf0a08373832d01dfed466d3ea7114c",href:`mailto:${this.value}`},"Email")," · ",a("a",{key:"55984de04c3b2829df67ea8256aebd27d46cfcf5",href:"https://lime.example"},"Website")]}};export{t as limel_example_table_keyboard_contact}

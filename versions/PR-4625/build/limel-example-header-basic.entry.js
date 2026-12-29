@@ -1,0 +1,1 @@
+import{r as e,h as r}from"./index-kPrYIki-.js";const a=class{constructor(r){e(this,r)}render(){return r("limel-header",{key:"3033ba8c8431d10b92f20857bd4c1652e00cd591",icon:"brake_warning",heading:"Useful information",subheading:"Note",supportingText:"Data couldn't be loaded!"})}};export{a as limel_example_header_basic}

@@ -1,0 +1,1 @@
+import{r,h as t}from"./index-kPrYIki-.js";const e=class{constructor(t){r(this,t)}async toMarkdown(){return`[${this.name.replaceAll(/[\\[\]]/g,String.raw`\$&`)}](mailto:${this.email})`}render(){return t("limel-chip",{key:"f82b41e22c0665f67e2f51a46d078196f4bbb652",text:this.name,icon:"user",link:{href:`mailto:${this.email}`}})}};export{e as limel_example_markdown_person_chip}

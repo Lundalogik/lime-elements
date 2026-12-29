@@ -1,0 +1,1 @@
+import{r as e,h as t}from"./index-kPrYIki-.js";const l=class{constructor(t){e(this,t)}render(){return t("limel-button",{key:"6aa061bfd35cb03a4b3d747b2a67b26775578e93",label:"Click me!",onClick:this.onClick})}onClick(){console.log("Button clicked.")}};export{l as limel_example_button_basic}
