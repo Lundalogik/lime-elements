@@ -1,3 +1,11 @@
+## [40.40.11](https://github.com/Lundalogik/lime-elements/compare/v40.40.10...v40.40.11) (2026-12-29)
+
+### Bug Fixes
+
+
+* **icon-button:** follow a change of the tabindex of the host ([cc1eec3](https://github.com/Lundalogik/lime-elements/commit/cc1eec38092baee462a6f03233c6bb392929e04a))
+* **table:** make the new table one tab stop with arrow key navigation ([38820c9](https://github.com/Lundalogik/lime-elements/commit/38820c999d5a9afd5a569b5915260c6bdb69aac2))
+
 ## [40.40.10](https://github.com/Lundalogik/lime-elements/compare/v40.40.9...v40.40.10) (2026-12-28)
 
 ### Bug Fixes
