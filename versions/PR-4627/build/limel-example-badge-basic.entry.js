@@ -1,0 +1,1 @@
+import{r as a,h as e}from"./index-kPrYIki-.js";const r=class{constructor(e){a(this,e)}render(){return e("limel-badge",{key:"d4dc075bac938a00303ba7fe2f160a703c4aa5ca"})}};export{r as limel_example_badge_basic}
