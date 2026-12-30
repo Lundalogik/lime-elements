@@ -4566,6 +4566,54 @@ describe.each([
             expect(describeFocus(root)).toBe('row 2, select, input');
         });
 
+        it('shows in full only the checkbox of the row that has the focus', async () => {
+            const tagName = 'test-cell-with-a-link-in-a-shadow';
+            defineShadowElement(tagName, '<a href="#name">name</a>');
+            const { root, waitForChanges } = await renderTable({
+                data,
+                columns: [
+                    columns[1],
+                    { ...columns[0], component: { name: tagName } },
+                ],
+                selectable: true,
+            });
+            const expectFullOnlyInRow = (rowIndex: number) =>
+                vi.waitFor(() =>
+                    expect(
+                        getRows(root).map(
+                            (_, index) =>
+                                getComputedStyle(getRowCheckbox(root, index))
+                                    .opacity
+                        )
+                    ).toEqual(
+                        data.map((_, index) =>
+                            index === rowIndex ? '1' : '0.3'
+                        )
+                    )
+                );
+            await tabInto(root);
+            await userEvent.hover(root.previousElementSibling);
+
+            expect(describeFocus(root)).toBe('row 0');
+            await expectFullOnlyInRow(0);
+
+            await pressKeys(waitForChanges, '{ArrowDown}{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 1, select, input');
+            await expectFullOnlyInRow(1);
+
+            await pressKeys(waitForChanges, '{ArrowDown}{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 2, age');
+            await expectFullOnlyInRow(2);
+
+            await pressKeys(waitForChanges, '{ArrowDown}{ArrowRight}');
+            expect(describeFocus(root)).toBe('row 3, name, a');
+            await expectFullOnlyInRow(3);
+
+            await userEvent.tab();
+            expect(describeFocus(root)).toBe('outside the table');
+            await expectFullOnlyInRow(-1);
+        });
+
         it('ticks the row once when Shift is released before Space on a checkbox', async () => {
             const { root, events, waitForChanges } = await renderRecordingTable(
                 { data, columns, selectable: true }

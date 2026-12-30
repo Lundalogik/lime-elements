@@ -580,7 +580,10 @@ tbody .select limel-checkbox {
 }
 
 #{$while-rows-stay-in-place} tbody tr:hover .select limel-checkbox,
-:host(.has-selection) tbody .select limel-checkbox {
+:host(.has-selection) tbody .select limel-checkbox,
+tbody tr:focus-visible .select limel-checkbox,
+tbody tr:has(td:focus-visible) .select limel-checkbox,
+tbody tr:has(td > :focus-within) .select limel-checkbox {
     opacity: 1;
 }
 
