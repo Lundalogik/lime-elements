@@ -7478,6 +7478,52 @@ describe.each([
 
             expect(getShownPagination(root).loading).toBe(true);
         });
+
+        describe('a cell whose component draws something tall', () => {
+            const renderTableWithATallCell = async () => {
+                defineElementThatDraws(
+                    'test-cell-that-is-tall',
+                    '<div style="height: 200px">Tall</div>'
+                );
+
+                return renderTable({
+                    data,
+                    columns: [
+                        {
+                            ...columns[0],
+                            component: { name: 'test-cell-that-is-tall' },
+                        },
+                        columns[1],
+                    ],
+                });
+            };
+            const getRowHeight = (root: HTMLElement, rowIndex: number) =>
+                getRow(root, rowIndex).getBoundingClientRect().height;
+
+            it('keeps its row as high as the other rows by default', async () => {
+                const { root } = await renderTableWithATallCell();
+
+                expect(getRowHeight(root, 0)).toBe(36);
+            });
+
+            it('lets its row grow when `--table-max-row-height` is `none`', async () => {
+                const { root, waitForChanges } =
+                    await renderTableWithATallCell();
+                root.style.setProperty('--table-max-row-height', 'none');
+                await waitForChanges();
+
+                expect(getRowHeight(root, 0)).toBeGreaterThanOrEqual(200);
+            });
+
+            it('leaves its row as high as `--table-max-row-height` allows', async () => {
+                const { root, waitForChanges } =
+                    await renderTableWithATallCell();
+                root.style.setProperty('--table-max-row-height', '100px');
+                await waitForChanges();
+
+                expect(getRowHeight(root, 0)).toBe(100);
+            });
+        });
     });
 
     describe('scroll position', () => {
@@ -7700,6 +7746,11 @@ describe.each([
                 ],
                 data: rowsNumbering(30),
                 scrollPosition: target,
+                style: {
+                    width: '600px',
+                    height: '400px',
+                    '--table-max-row-height': 'none',
+                },
             });
             await vi.waitFor(() => {
                 expect(scroller.scrollTop).toBeGreaterThan(0);
