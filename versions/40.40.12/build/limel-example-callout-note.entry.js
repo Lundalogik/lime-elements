@@ -1,0 +1,1 @@
+import{r as t,h as e}from"./index-kPrYIki-.js";const o=class{constructor(e){t(this,e)}render(){return e("limel-callout",{key:"b438356430ba35fb46cde366fb7f40471a45c01a",type:"note"},"You might read this, you might not.")}};export{o as limel_example_callout_note}
