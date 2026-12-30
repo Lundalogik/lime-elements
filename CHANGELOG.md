@@ -1,3 +1,10 @@
+## [40.40.12](https://github.com/Lundalogik/lime-elements/compare/v40.40.11...v40.40.12) (2026-12-30)
+
+### Bug Fixes
+
+
+* **table:** show the row checkbox clearly while its row has focus ([f21d11e](https://github.com/Lundalogik/lime-elements/commit/f21d11eaf27abf65ed8c8d3046758cc3df7a9f1f))
+
 ## [40.40.11](https://github.com/Lundalogik/lime-elements/compare/v40.40.10...v40.40.11) (2026-12-29)
 
 ### Bug Fixes
