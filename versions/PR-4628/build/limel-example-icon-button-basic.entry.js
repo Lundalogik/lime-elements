@@ -1,0 +1,1 @@
+import{r as e,h as o}from"./index-kPrYIki-.js";const t=class{constructor(o){e(this,o)}render(){return[o("limel-icon-button",{key:"bb147656f35e78659c9e40cab60580edaee898f4",label:"Add favourite",icon:"heart_outlined",onClick:this.onClick})]}onClick(){console.log("Button clicked.")}};export{t as limel_example_icon_button_basic}
