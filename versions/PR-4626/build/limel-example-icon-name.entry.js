@@ -1,0 +1,1 @@
+import{r as e,h as r}from"./index-kPrYIki-.js";const a=class{constructor(r){e(this,r)}render(){return r("limel-icon",{key:"be562ae93b035d0b03e41eea9a5f14942b39c705",name:"happy"})}};export{a as limel_example_icon_name}
