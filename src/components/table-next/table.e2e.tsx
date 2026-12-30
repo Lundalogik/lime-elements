@@ -7479,4 +7479,502 @@ describe.each([
             expect(getShownPagination(root).loading).toBe(true);
         });
     });
+
+    describe('scroll position', () => {
+        const wideColumns = () =>
+            Array.from({ length: 12 }, (_, index) => ({
+                field: `field${index}`,
+                title: `Column number ${index}`,
+            }));
+        const rowsNumbering = (length: number) =>
+            Array.from({ length: length }, (_, index) => ({
+                id: index + 1,
+                field0: `Row ${index}`,
+            }));
+        const saved = { top: 300, left: 200 };
+
+        async function renderAtPosition(props: Record<string, any> = {}) {
+            const positions: { top: number; left: number }[] = [];
+            const result = await render(
+                <Table
+                    columns={wideColumns()}
+                    data={rowsNumbering(60)}
+                    scrollPosition={saved}
+                    style={{ width: '600px', height: '400px' }}
+                    onChangeScrollPosition={(event: CustomEvent) => {
+                        positions.push(event.detail);
+                    }}
+                    {...props}
+                ></Table>
+            );
+            const scroller = await vi.waitFor(() => {
+                const element = getScrollContainer(result.root);
+                expect(element, 'the table was not drawn').not.toBeNull();
+
+                return element;
+            });
+
+            return {
+                ...result,
+                scroller: scroller,
+                positions: positions,
+                waitForChanges: () => settle(result.waitForChanges),
+            };
+        }
+
+        const positionOf = (scroller: HTMLElement) => ({
+            top: scroller.scrollTop,
+            left: scroller.scrollLeft,
+        });
+
+        const waitForPosition = (
+            scroller: HTMLElement,
+            position: { top: number; left: number }
+        ) =>
+            vi.waitFor(() => {
+                expect(positionOf(scroller)).toEqual(position);
+            });
+
+        const beforeScrollTopIsSet = (
+            scroller: HTMLElement,
+            callback: () => void
+        ) => {
+            const native = Object.getOwnPropertyDescriptor(
+                Element.prototype,
+                'scrollTop'
+            );
+            Object.defineProperty(scroller, 'scrollTop', {
+                configurable: true,
+                get: () => native.get.call(scroller),
+                set: (value: number) => {
+                    callback();
+                    native.set.call(scroller, value);
+                },
+            });
+        };
+
+        it('starts at the given position, and sends it once', async () => {
+            const { scroller, positions, waitForChanges } =
+                await renderAtPosition();
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual(saved);
+            expect(positions).toEqual([saved]);
+        });
+
+        it('waits for the first rows of a remote table', async () => {
+            const { scroller, positions, setProps, waitForChanges } =
+                await renderAtPosition({
+                    mode: 'remote',
+                    data: [],
+                    loading: true,
+                });
+            await waitForChanges();
+            expect(positionOf(scroller)).toEqual({ top: 0, left: 0 });
+            expect(positions).toEqual([]);
+
+            setProps({ data: rowsNumbering(60), loading: false });
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual(saved);
+            expect(positions).toEqual([saved]);
+        });
+
+        it('does not move again when the position given changes', async () => {
+            const { scroller, setProps, waitForChanges } =
+                await renderAtPosition();
+            await waitForPosition(scroller, saved);
+
+            setProps({
+                scrollPosition: { top: 100, left: 50 },
+                data: rowsNumbering(50),
+            });
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual(saved);
+        });
+
+        it('takes no position that is given after the first rows', async () => {
+            const { scroller, positions, setProps, waitForChanges } =
+                await renderAtPosition({ scrollPosition: undefined });
+            await waitForChanges();
+
+            setProps({ scrollPosition: saved, data: rowsNumbering(50) });
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual({ top: 0, left: 0 });
+            expect(positions).toEqual([]);
+        });
+
+        it('does not draw the table again for a new position', async () => {
+            const data = rowsNumbering(60);
+            const { root, setProps, waitForChanges } = await renderAtPosition({
+                mode: 'remote',
+                data: data,
+            });
+            await waitForChanges();
+
+            data.push({ id: 61, field0: 'Row 60' });
+            setProps({ scrollPosition: { top: 100, left: 50 } });
+            await waitForChanges();
+
+            expect(getRows(root)).toHaveLength(60);
+        });
+
+        it('takes no position that lacks a number, and warns', async () => {
+            const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+            const { scroller, positions, waitForChanges } =
+                await renderAtPosition({ scrollPosition: { top: 300 } });
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual({ top: 0, left: 0 });
+            expect(positions).toEqual([]);
+            expect(warn).toHaveBeenCalledWith(
+                expect.stringContaining('`scrollPosition` has to have')
+            );
+        });
+
+        it('stays where the user scrolled before the first rows', async () => {
+            const { scroller, positions, setProps, waitForChanges } =
+                await renderAtPosition({ mode: 'remote', data: [] });
+            await waitForChanges();
+            scroller.scrollLeft = 50;
+            await waitForChanges();
+
+            setProps({ data: rowsNumbering(60) });
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual({ top: 0, left: 50 });
+            expect(positions).toEqual([{ top: 0, left: 50 }]);
+        });
+
+        it('stays where the user scrolls while it is still on its way', async () => {
+            const { root, scroller, setProps, waitForChanges } =
+                await renderAtPosition({
+                    data: rowsNumbering(30),
+                    scrollPosition: { top: 1500, left: 0 },
+                });
+            await vi.waitFor(() => {
+                expect(scroller.scrollTop).toBeGreaterThan(0);
+            });
+            expect(getRows(root)).toHaveLength(30);
+
+            scroller.scrollTop = 100;
+            await nextFrame();
+            await nextFrame();
+            setProps({ data: rowsNumbering(100) });
+            await waitForChanges();
+
+            expect(scroller.scrollTop).toBe(100);
+        });
+
+        it('goes as far as it can when there are fewer rows, and sends where it got', async () => {
+            const { scroller, positions } = await renderAtPosition({
+                data: rowsNumbering(20),
+                scrollPosition: { top: 100_000, left: 100_000 },
+            });
+
+            await vi.waitFor(() => {
+                expect(positions.length).toBeGreaterThan(0);
+            });
+
+            const furthest = {
+                top: scroller.scrollHeight - scroller.clientHeight,
+                left: scroller.scrollWidth - scroller.clientWidth,
+            };
+            expect(furthest.top).toBeGreaterThan(0);
+            expect(positionOf(scroller)).toEqual(furthest);
+            expect(positions).toEqual([furthest]);
+        });
+
+        it('gets there when the cells grow after the first rows are drawn', async () => {
+            const name = `limel-test-tall-cell-${switchedOn}`;
+            const target = { top: 1500, left: 0 };
+            const { scroller, positions } = await renderAtPosition({
+                columns: [
+                    {
+                        field: 'field0',
+                        title: 'Name',
+                        component: { name: name },
+                    },
+                ],
+                data: rowsNumbering(30),
+                scrollPosition: target,
+            });
+            await vi.waitFor(() => {
+                expect(scroller.scrollTop).toBeGreaterThan(0);
+            });
+            expect(scroller.scrollTop).toBeLessThan(target.top);
+
+            defineElementThatDraws(
+                name,
+                '<div style="height: 100px">Tall</div>'
+            );
+
+            await waitForPosition(scroller, target);
+            await vi.waitFor(() => {
+                expect(positions).toEqual([target]);
+            });
+        });
+
+        it('waits until a hidden table is shown', async () => {
+            const { root, scroller, positions, waitForChanges } =
+                await renderAtPosition({
+                    style: {
+                        width: '600px',
+                        height: '400px',
+                        display: 'none',
+                    },
+                });
+            await waitForChanges();
+            await wait(700);
+            expect(positions).toEqual([]);
+
+            root.style.display = '';
+
+            await waitForPosition(scroller, saved);
+            await vi.waitFor(() => {
+                expect(positions).toEqual([saved]);
+            });
+        });
+
+        it('keeps waiting when hidden while it is still on its way', async () => {
+            const target = { top: 1500, left: 0 };
+            const hidden = {
+                width: '600px',
+                height: '400px',
+                display: 'none',
+            };
+            const { root, scroller, setProps, waitForChanges } =
+                await renderAtPosition({
+                    data: rowsNumbering(30),
+                    scrollPosition: target,
+                    style: hidden,
+                });
+            await waitForChanges();
+            let writes = 0;
+            beforeScrollTopIsSet(scroller, () => {
+                writes += 1;
+                if (writes !== 1) {
+                    return;
+                }
+
+                queueMicrotask(() => {
+                    root.style.display = 'none';
+                });
+            });
+
+            root.style.display = '';
+            await vi.waitFor(() => {
+                expect(writes).toBeGreaterThan(0);
+            });
+            await wait(200);
+            setProps({ data: rowsNumbering(100) });
+            await waitForChanges();
+            root.style.display = '';
+
+            await waitForPosition(scroller, target);
+        });
+
+        it('sends the position once when the last try still moves it', async () => {
+            const { root, scroller, positions, waitForChanges } =
+                await renderAtPosition({
+                    data: rowsNumbering(20),
+                    scrollPosition: { top: 100_000, left: 0 },
+                    style: {
+                        width: '600px',
+                        height: '400px',
+                        display: 'none',
+                    },
+                });
+            await waitForChanges();
+            let writes = 0;
+            beforeScrollTopIsSet(scroller, () => {
+                writes += 1;
+                if (writes !== 30) {
+                    return;
+                }
+
+                const spacer = document.createElement('div');
+                spacer.style.height = '500px';
+                scroller.append(spacer);
+            });
+
+            root.style.display = '';
+            await vi.waitFor(() => {
+                expect(writes).toBe(30);
+            });
+            await wait(200);
+
+            expect(positions).toEqual([positionOf(scroller)]);
+        });
+
+        it('keeps the position it got, also when the object is changed', async () => {
+            const position = { ...saved };
+            const { root, scroller, waitForChanges } = await renderAtPosition({
+                scrollPosition: position,
+                style: { width: '600px', height: '400px', display: 'none' },
+            });
+            await waitForChanges();
+
+            position.top = 100;
+            root.style.display = '';
+
+            await waitForPosition(scroller, saved);
+        });
+
+        it('still waits after being moved while hidden', async () => {
+            const { root, scroller, waitForChanges } = await renderAtPosition({
+                style: { width: '600px', height: '400px', display: 'none' },
+            });
+            await waitForChanges();
+
+            const newParent = document.createElement('div');
+            root.parentElement.append(newParent);
+            newParent.append(root);
+            await waitForChanges();
+            root.style.display = '';
+
+            await waitForPosition(scroller, saved);
+        });
+
+        it('stays at the top when a new page is chosen while it waits', async () => {
+            const { root, scroller, positions, setProps, waitForChanges } =
+                await renderAtPosition({
+                    pageSize: 30,
+                    style: {
+                        width: '600px',
+                        height: '400px',
+                        display: 'none',
+                    },
+                });
+            await waitForChanges();
+
+            setProps({ page: 2 });
+            await waitForChanges();
+            root.style.display = '';
+            await waitForChanges();
+            expect(positionOf(scroller)).toEqual({ top: 0, left: 0 });
+
+            scroller.scrollTop = 50;
+            await waitForChanges();
+            expect(positions).toEqual([{ top: 50, left: 0 }]);
+        });
+
+        it('stays at the top when a header is clicked before the first rows', async () => {
+            const { root, scroller, positions, setProps, waitForChanges } =
+                await renderAtPosition({ mode: 'remote', data: [] });
+            await waitForChanges();
+
+            clickHeader(root, 0);
+            await waitForChanges();
+            setProps({ data: rowsNumbering(60) });
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual({ top: 0, left: 0 });
+            expect(positions).toEqual([{ top: 0, left: 0 }]);
+        });
+
+        it('stays at the top when a page button is clicked before the first rows', async () => {
+            const { root, scroller, positions, setProps, waitForChanges } =
+                await renderAtPosition({
+                    mode: 'remote',
+                    data: [],
+                    pageSize: 30,
+                    totalRows: 90,
+                });
+            await waitForChanges();
+
+            clickPage(root, 2);
+            await waitForChanges();
+            setProps({ data: rowsNumbering(30) });
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual({ top: 0, left: 0 });
+            expect(positions).toEqual([{ top: 0, left: 0 }]);
+        });
+
+        it('says where it is after it has asked for the new page', async () => {
+            const atTop = { top: 0, left: 200 };
+            const events: string[] = [];
+            const { root, scroller, waitForChanges } = await renderAtPosition({
+                mode: 'remote',
+                data: rowsNumbering(30),
+                pageSize: 30,
+                totalRows: 90,
+                scrollPosition: atTop,
+                onChangePage: () => {
+                    events.push('changePage');
+                },
+                onLoad: () => {
+                    events.push('load');
+                },
+                onChangeScrollPosition: () => {
+                    events.push('changeScrollPosition');
+                },
+            });
+            await waitForPosition(scroller, atTop);
+            await waitForChanges();
+            events.length = 0;
+
+            clickPage(root, 2);
+            await waitForChanges();
+
+            expect(events).toEqual([
+                'changePage',
+                'load',
+                'changeScrollPosition',
+            ]);
+        });
+
+        it('starts at the top when the given page no longer exists', async () => {
+            const { scroller, positions, waitForChanges } =
+                await renderAtPosition({ pageSize: 30, page: 5 });
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual({ top: 0, left: 0 });
+            expect(positions).not.toContainEqual(saved);
+        });
+
+        it('goes to the top and says so when the page changes later', async () => {
+            const { scroller, positions, setProps, waitForChanges } =
+                await renderAtPosition({ pageSize: 30 });
+            await waitForPosition(scroller, saved);
+            await waitForChanges();
+
+            setProps({ page: 2 });
+            await waitForChanges();
+
+            expect(positionOf(scroller)).toEqual({ top: 0, left: 200 });
+            expect(positions).toEqual([saved, { top: 0, left: 200 }]);
+        });
+
+        it('goes to the top and says so once when the sorting changes later', async () => {
+            const { root, scroller, positions, waitForChanges } =
+                await renderAtPosition({ mode: 'remote' });
+            await waitForPosition(scroller, saved);
+            await waitForChanges();
+
+            clickHeader(root, 4);
+            await waitForChanges();
+
+            expect(positions).toEqual([saved, { top: 0, left: 200 }]);
+        });
+
+        it('says where it is when the page changes and it is at the top already', async () => {
+            const atTop = { top: 0, left: 200 };
+            const { scroller, positions, setProps, waitForChanges } =
+                await renderAtPosition({
+                    pageSize: 30,
+                    scrollPosition: atTop,
+                });
+            await waitForPosition(scroller, atTop);
+            await waitForChanges();
+
+            setProps({ page: 2 });
+            await waitForChanges();
+
+            expect(positions).toEqual([atTop, atTop]);
+        });
+    });
 });

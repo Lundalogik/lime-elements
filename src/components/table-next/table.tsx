@@ -17,6 +17,7 @@ import {
     ColumnAggregate,
     RowData,
     RowReorderEvent,
+    TableScrollPosition,
 } from '../table/table.types';
 import { Layout } from '../table/layout';
 import { Selection } from './selection';
@@ -38,6 +39,7 @@ import {
     trackDrag,
     trackPointer,
 } from './reorder';
+import { isHidden, ScrollRestore } from './restore-scroll';
 import { DragToReorder, ReorderEvent } from '../../util/drag-to-reorder';
 import { Languages } from '../date-picker/date.types';
 import { GoToPageEvent } from '../pagination/pagination.types';
@@ -286,6 +288,13 @@ export class Table {
     public paginationLocation: 'top' | 'bottom' = 'bottom';
 
     /**
+     * Where to scroll to when the first rows are shown. Changing it later
+     * does nothing, and a scroll by the user before that wins.
+     */
+    @Prop()
+    public scrollPosition?: TableScrollPosition;
+
+    /**
      * Emitted when `mode` is `local` the data is sorted
      */
     @Event()
@@ -340,6 +349,13 @@ export class Table {
     @Event()
     public selectAll: EventEmitter<boolean>;
 
+    /**
+     * Emitted when the table has been scrolled, or has gone to the top for
+     * a new page or sorting
+     */
+    @Event()
+    public changeScrollPosition: EventEmitter<TableScrollPosition>;
+
     @State()
     private currentPage = FIRST_PAGE;
 
@@ -391,6 +407,9 @@ export class Table {
     private readonly warnedAbout = new Set<string>();
     private readonly awaitedComponents = new Set<string>();
     private readonly headerViews = new WeakMap<Column, ComponentView>();
+    private readonly scrollRestore = new ScrollRestore(() =>
+        this.emitScrollPositionUnlessHidden()
+    );
 
     public componentWillLoad() {
         this.warnOnConflictingMovableAndSortable();
@@ -414,6 +433,7 @@ export class Table {
         this.giveFocusBack();
         this.setUpRowReorder();
         this.keepTotalsBelowTheirColumns();
+        this.restoreScrollPosition();
     }
 
     private followRenderedRows() {
@@ -435,6 +455,7 @@ export class Table {
         this.setUpRowReorder();
         this.keepTotalsBelowTheirColumns();
         this.grid?.observe();
+        this.scrollRestore.resume();
     }
 
     public disconnectedCallback() {
@@ -444,6 +465,7 @@ export class Table {
         this.allowHoverEffects();
         this.totalsObserver?.disconnect();
         this.observedTotals = [];
+        this.scrollRestore.pause();
     }
 
     public componentDidLoad() {
@@ -454,6 +476,14 @@ export class Table {
         }
 
         this.emitSort();
+    }
+
+    public componentShouldUpdate(
+        _newValue: unknown,
+        _oldValue: unknown,
+        propName: string
+    ) {
+        return propName !== 'scrollPosition';
     }
 
     @Watch('page')
@@ -776,6 +806,23 @@ export class Table {
         );
     }
 
+    private getScrollPosition(): TableScrollPosition | undefined {
+        const position = this.scrollPosition;
+        if (!position) {
+            return;
+        }
+
+        if (Number.isFinite(position.top) && Number.isFinite(position.left)) {
+            return position;
+        }
+
+        warnOnce(
+            this.warnedAbout,
+            'scrollPosition',
+            '`scrollPosition` has to have a number for both `top` and `left`. It is not used.'
+        );
+    }
+
     private getRowsOnPage(): { rows: RowData[]; offset: number } {
         const rows = this.getRows();
         const pageSize = this.getPageSize();
@@ -863,9 +910,12 @@ export class Table {
     }
 
     private leavePageThatNoLongerExists() {
-        if (this.isAboutToLeavePage()) {
-            this.goToPage(this.getLastPage());
+        if (!this.isAboutToLeavePage()) {
+            return;
         }
+
+        this.scrollRestore.stop();
+        this.goToPage(this.getLastPage());
     }
 
     private isAboutToLeavePage(): boolean {
@@ -957,6 +1007,7 @@ export class Table {
             return;
         }
 
+        this.scrollRestore.stop();
         const keepOtherColumns = event.shiftKey || event.ctrlKey;
         this.applySorting(
             getNextSorting(this.currentSorting, column, keepOtherColumns)
@@ -966,9 +1017,12 @@ export class Table {
     private readonly handleGoToPage = (event: CustomEvent<GoToPageEvent>) => {
         event.stopPropagation();
         const { page, reason } = event.detail;
-        if (reason === 'user' && page !== this.currentPage) {
-            this.goToPage(page);
+        if (reason !== 'user' || page === this.currentPage) {
+            return;
         }
+
+        this.scrollRestore.stop();
+        this.goToPage(page);
     };
 
     private goToPage(page: number) {
@@ -1051,7 +1105,30 @@ export class Table {
     private readonly handleScroll = () => {
         this.scrollTotalsWithTable();
         this.pauseHoverEffects();
+        if (this.scrollRestore.followScroll()) {
+            this.emitScrollPositionUnlessHidden();
+        }
     };
+
+    private restoreScrollPosition() {
+        if (!this.bodyElement?.firstElementChild) {
+            return;
+        }
+
+        this.scrollRestore.start(
+            this.scrollContainer,
+            this.getScrollPosition()
+        );
+    }
+
+    private emitScrollPositionUnlessHidden() {
+        if (isHidden(this.scrollContainer)) {
+            return;
+        }
+
+        const { scrollTop, scrollLeft } = this.scrollContainer;
+        this.changeScrollPosition.emit({ top: scrollTop, left: scrollLeft });
+    }
 
     private pauseHoverEffects() {
         const { scrollTop, dataset } = this.scrollContainer;
@@ -1081,8 +1158,19 @@ export class Table {
     };
 
     private scrollToTop() {
-        if (this.scrollContainer) {
-            this.scrollContainer.scrollTop = 0;
+        if (!this.scrollContainer) {
+            return;
+        }
+
+        const wasAtTop = this.scrollContainer.scrollTop === 0;
+        this.scrollContainer.scrollTop = 0;
+        if (!this.scrollRestore.hasStarted) {
+            return;
+        }
+
+        this.scrollRestore.stop();
+        if (wasAtTop) {
+            queueMicrotask(() => this.emitScrollPositionUnlessHidden());
         }
     }
 

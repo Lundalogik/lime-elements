@@ -139,6 +139,22 @@ export interface ColumnSorter {
 }
 
 /**
+ * How far a table is scrolled, in pixels.
+ * @public
+ */
+export interface TableScrollPosition {
+    /**
+     * How far down the table is scrolled
+     */
+    top: number;
+
+    /**
+     * How far sideways the table is scrolled
+     */
+    left: number;
+}
+
+/**
  * Specifies the current page, and which columns the table is currently sorted on.
  * @public
  */
