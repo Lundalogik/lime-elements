@@ -34,6 +34,7 @@ import {
     ColumnAggregate,
     RowData,
     RowReorderEvent,
+    TableScrollPosition,
 } from './table.types';
 import { ColumnDefinitionFactory, createColumnSorter } from './columns';
 import { isEqual, has } from 'lodash-es';
@@ -210,6 +211,17 @@ export class Table {
     public paginationLocation: 'top' | 'bottom' = 'bottom';
 
     /**
+     * Where to scroll to when the first rows are shown, such as the last
+     * position you got from `changeScrollPosition` before the user left.
+     * Changing it later does nothing, and if the user scrolls before the
+     * rows are shown, the table stays where the user put it.
+     *
+     * Only the table behind the `useNewLimelTable` feature switch uses this.
+     */
+    @Prop()
+    public scrollPosition?: TableScrollPosition;
+
+    /**
      * Emitted when `mode` is `local` the data is sorted
      */
     @Event()
@@ -261,6 +273,18 @@ export class Table {
      */
     @Event()
     public selectAll: EventEmitter<boolean>;
+
+    /**
+     * Emitted when the table has been scrolled, with the position it is at
+     * now. Save it, and give it back as `scrollPosition` to take the user to
+     * the same place. It is also emitted when a new page or sorting takes the
+     * table to the top, even if it is there already, and then after
+     * `changePage` and `load`.
+     *
+     * Only the table behind the `useNewLimelTable` feature switch emits this.
+     */
+    @Event()
+    public changeScrollPosition: EventEmitter<TableScrollPosition>;
 
     @Element()
     private host: HTMLLimelTableElement;
@@ -1306,6 +1330,7 @@ export class Table {
                     selection={this.selection}
                     language={this.language}
                     paginationLocation={this.paginationLocation}
+                    scrollPosition={this.scrollPosition}
                     onActivate={this.handleNewTableActivate}
                 />
             </Host>

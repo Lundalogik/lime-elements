@@ -1032,6 +1032,7 @@ export namespace Components {
         "page": number;
         "pageSize": number;
         "paginationLocation": 'top' | 'bottom';
+        "scrollPosition"?: TableScrollPosition;
         "selectable": boolean;
         "selection": object[];
         "sortableColumns": boolean;
@@ -1054,6 +1055,7 @@ export namespace Components {
         "page": number;
         "pageSize": number;
         "paginationLocation": 'top' | 'bottom';
+        "scrollPosition"?: TableScrollPosition;
         "selectable": boolean;
         "selection": object[];
         "sortableColumns": boolean;
@@ -4078,6 +4080,7 @@ export namespace JSX {
         "onActivate"?: (event: LimelTableCustomEvent<object>) => void;
         "onChangeColumns"?: (event: LimelTableCustomEvent<Column[]>) => void;
         "onChangePage"?: (event: LimelTableCustomEvent<number>) => void;
+        "onChangeScrollPosition"?: (event: LimelTableCustomEvent<TableScrollPosition>) => void;
         "onLoad"?: (event: LimelTableCustomEvent<TableParams>) => void;
         "onReorder"?: (event: LimelTableCustomEvent<RowReorderEvent<unknown>>) => void;
         "onSelect"?: (event: LimelTableCustomEvent<object[]>) => void;
@@ -4086,6 +4089,7 @@ export namespace JSX {
         "page"?: number;
         "pageSize"?: number;
         "paginationLocation"?: 'top' | 'bottom';
+        "scrollPosition"?: TableScrollPosition;
         "selectable"?: boolean;
         "selection"?: object[];
         "sortableColumns"?: boolean;
@@ -4139,6 +4143,7 @@ export namespace JSX {
         "onActivate"?: (event: LimelTableNextCustomEvent<object>) => void;
         "onChangeColumns"?: (event: LimelTableNextCustomEvent<Column[]>) => void;
         "onChangePage"?: (event: LimelTableNextCustomEvent<number>) => void;
+        "onChangeScrollPosition"?: (event: LimelTableNextCustomEvent<TableScrollPosition>) => void;
         "onLoad"?: (event: LimelTableNextCustomEvent<TableParams>) => void;
         "onReorder"?: (event: LimelTableNextCustomEvent<RowReorderEvent<unknown>>) => void;
         "onSelect"?: (event: LimelTableNextCustomEvent<object[]>) => void;
@@ -4147,6 +4152,7 @@ export namespace JSX {
         "page"?: number;
         "pageSize"?: number;
         "paginationLocation"?: 'top' | 'bottom';
+        "scrollPosition"?: TableScrollPosition;
         "selectable"?: boolean;
         "selection"?: object[];
         "sortableColumns"?: boolean;
@@ -5162,6 +5168,12 @@ export type TableFormatter = (value: any, data?: object) => string;
 export interface TableParams {
     page: number;
     sorters?: ColumnSorter[];
+}
+
+// @public
+export interface TableScrollPosition {
+    left: number;
+    top: number;
 }
 
 // @public
