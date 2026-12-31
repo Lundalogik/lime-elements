@@ -1,3 +1,10 @@
+## [40.41.0](https://github.com/Lundalogik/lime-elements/compare/v40.40.12...v40.41.0) (2026-12-31)
+
+### Features
+
+
+* **table:** add `scrollPosition` and `changeScrollPosition` ([020485f](https://github.com/Lundalogik/lime-elements/commit/020485f3b69930448ff61a1eec36331a5d6ef363))
+
 ## [40.40.12](https://github.com/Lundalogik/lime-elements/compare/v40.40.11...v40.40.12) (2026-12-30)
 
 ### Bug Fixes
