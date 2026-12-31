@@ -157,6 +157,8 @@ span.content {
     button[role='tab']:focus-visible & {
         transition-duration: 0.3s;
         box-shadow: var(--shadow-depth-8-focused);
+
+        @include mixins.forced-colors-focus-outline;
     }
 }
 

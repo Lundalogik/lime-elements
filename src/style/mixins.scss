@@ -9,6 +9,13 @@
  * for backward compatibility via copy rules in the Stencil config.
  */
 
+// Forced colors mode removes box shadows. Apply only to the focus indicator.
+@mixin forced-colors-focus-outline {
+    @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+    }
+}
+
 @mixin visualize-keyboard-focus {
     &:focus {
         outline: none;
@@ -17,6 +24,8 @@
     &:focus-visible {
         outline: none;
         box-shadow: var(--shadow-depth-8-focused);
+
+        @include forced-colors-focus-outline;
     }
 }
 
@@ -554,6 +563,8 @@ $clickable-normal-state-transitions: (
     &:focus-visible {
         outline: none;
         transform: scale3d(1.01, 1.01, 1.01);
+
+        @include forced-colors-focus-outline;
     }
 
     &:hover {
