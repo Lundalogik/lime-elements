@@ -76,7 +76,7 @@
     "codemirror": "^5.65.9",
     "cross-env": "^10.1.0",
     "dayjs": "^1.11.23",
-    "diff": "^9.0.0",
+    "diff": "^10.0.1",
     "echarts": "^6.1.0",
     "eslint": "^10.17.0",
     "flatpickr": "^4.6.13",
