@@ -25,6 +25,60 @@ test('emits an event when dock menu is opened', async () => {
     expect(menuOpenSpy).toHaveReceivedEventDetail(item);
 });
 
+describe('menu focus', () => {
+    const item: DockItem = {
+        id: 'tables',
+        label: 'Tables',
+        icon: 'insert_table',
+        dockMenu: { componentName: 'my-custom-menu' },
+    };
+    const openItem = {
+        ...item,
+        dockMenu: { ...item.dockMenu, menuOpen: true },
+    };
+    // Leave room beside the button for the menu to enter the viewport.
+    const renderMenu = (dockItem = item) =>
+        render(
+            <limel-dock-button
+                item={dockItem}
+                style={{ display: 'block', width: '3rem' }}
+            />
+        );
+    const focusedMenu = () =>
+        document.querySelector('limel-popover-surface')?.shadowRoot
+            .activeElement?.localName;
+
+    it('moves into the menu each time the app opens it without a click', async () => {
+        const { root, waitForChanges, setProps } = await renderMenu();
+        await waitForChanges();
+        const trigger = root.querySelector('button');
+        trigger.focus();
+
+        await setProps({ item: openItem });
+        await expect.poll(focusedMenu).toBe('my-custom-menu');
+
+        await setProps({ item });
+        await waitForChanges();
+        trigger.focus();
+        await setProps({ item: openItem });
+        await expect.poll(focusedMenu).toBe('my-custom-menu');
+    });
+
+    it('moves into a menu that is open from the start', async () => {
+        await renderMenu(openItem);
+
+        await expect.poll(focusedMenu).toBe('my-custom-menu');
+    });
+
+    it('moves into the menu when the button is clicked', async () => {
+        const { root, waitForChanges } = await renderMenu();
+        await waitForChanges();
+        root.querySelector('button').click();
+
+        await expect.poll(focusedMenu).toBe('my-custom-menu');
+    });
+});
+
 describe('accessible name', () => {
     const item: DockItem = {
         id: 'tables',

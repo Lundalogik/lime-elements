@@ -1,12 +1,4 @@
-import {
-    Component,
-    Event,
-    EventEmitter,
-    h,
-    Prop,
-    State,
-    Watch,
-} from '@stencil/core';
+import { Component, Event, EventEmitter, h, Prop, State } from '@stencil/core';
 import { DockItem } from '../dock.types';
 import { createRandomString } from '../../../util/random-string';
 import { getBadgeProps } from '../../badge/get-badge-props';
@@ -52,11 +44,8 @@ export class DockButton {
     @Event()
     public menuOpen: EventEmitter<DockItem>;
 
-    /**
-     * Indicated whether the popover that renders a component is open.
-     */
     @State()
-    private isOpen = false;
+    private openedByClick = false;
 
     /**
      * Fired when the popover is closed.
@@ -72,21 +61,13 @@ export class DockButton {
         this.tooltipId = createRandomString();
     }
 
-    public render() {
-        if (this.item?.dockMenu?.componentName) {
-            return this.renderPopover();
-        }
-
-        return this.renderButton(this.handleClick);
-    }
-
-    @Watch('isOpen')
-    public openWatcher() {
-        if (!this.isOpen || this.intersectionObserver) {
+    public componentDidRender() {
+        if (!this.isOpen || !this.customComponentElement) {
+            this.intersectionObserver?.disconnect();
             return;
         }
 
-        this.intersectionObserver = new IntersectionObserver(
+        this.intersectionObserver ??= new IntersectionObserver(
             this.focusCustomComponentElement
         );
         this.intersectionObserver.observe(this.customComponentElement);
@@ -97,13 +78,25 @@ export class DockButton {
         this.intersectionObserver = undefined;
     }
 
+    public render() {
+        if (this.item?.dockMenu?.componentName) {
+            return this.renderPopover();
+        }
+
+        return this.renderButton(this.handleClick);
+    }
+
+    private get isOpen() {
+        return this.openedByClick || this.item?.dockMenu?.menuOpen;
+    }
+
     private renderPopover() {
         const CustomComponent = this.item?.dockMenu.componentName;
 
         return (
             <limel-popover
                 openDirection={this.useMobileLayout ? 'top' : 'right-start'}
-                open={this.isOpen || this.item.dockMenu.menuOpen}
+                open={this.isOpen}
                 onClose={this.onPopoverClose}
             >
                 {this.renderButton(this.openPopover, 'trigger')}
@@ -146,7 +139,7 @@ export class DockButton {
 
     private openPopover = (event: MouseEvent) => {
         event.stopPropagation();
-        this.isOpen = true;
+        this.openedByClick = true;
         this.menuOpen.emit(this.item);
     };
 
@@ -155,7 +148,7 @@ export class DockButton {
     };
 
     private onPopoverClose = () => {
-        this.isOpen = false;
+        this.openedByClick = false;
         this.close.emit();
     };
 
