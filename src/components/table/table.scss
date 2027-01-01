@@ -14,6 +14,7 @@
 
 /*
 * @prop --table-max-column-width: defines a maximum width for columns using standard size units, to prevent the table from growing too wide. Set to `auto` if you do not need this limitation. Defaults to `40rem`.
+* @prop --table-max-row-height: limits how tall the content of a cell can be, which keeps all rows at the same height even when a component in a cell draws something tall. Defaults to the height of a row. Set it to `none` to let a row grow with its content. Only the table behind the `useNewLimelTable` feature switch uses this.
 */
 
 :host(limel-table) {
